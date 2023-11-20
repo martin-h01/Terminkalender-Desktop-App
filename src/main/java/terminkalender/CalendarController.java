@@ -12,8 +12,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-//import org.apache.logging.log4j.LogManager;
-//import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 //import java.awt.*;
 import java.net.URL;
@@ -27,7 +27,7 @@ import java.util.ResourceBundle;
 
 public class CalendarController implements Initializable {
 
-    //private static Logger log = LogManager.getLogger(CalendarController.class);
+    private static Logger log = LogManager.getLogger(CalendarController.class);
 
     @FXML
     private Label CalendarLabel = new Label();

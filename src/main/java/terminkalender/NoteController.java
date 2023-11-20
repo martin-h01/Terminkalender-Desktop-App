@@ -16,7 +16,7 @@ import java.nio.file.Files;
 
 public class NoteController {
 
-    // private static Logger log = LogManager.getLogger(NoteController.class);
+   // private static Logger log = LogManager.getLogger(NoteController.class);
     static FileChooser fileChooser = new FileChooser();
 
     @FXML
@@ -41,15 +41,16 @@ public class NoteController {
         fileChooser.getExtensionFilters().add(extFilter);
 
         //Show save file dialog
-        File file = fileChooser.showSaveDialog(null);
+        File file = fileChooser.showOpenDialog(null);
 
-        if(file != null){
+        if (file != null) {
             try {
-                FileWriter fileWriter = new FileWriter(file);
-                fileWriter.write(textArea.getText());
-                fileWriter.close();
+                // Hier wird der Inhalt der Datei in die TextArea geladen
+                String fileContent = new String(Files.readAllBytes(file.toPath()));
+                textArea.setText(fileContent);
+
             } catch (IOException ex) {
-                //log.error("Fehler beim Speichern der Datei", ex);
+                // log.error("Fehler beim Lesen der Datei", ex);
             }
         }
     }
@@ -63,14 +64,13 @@ public class NoteController {
         //Show save file dialog
         File file = fileChooser.showSaveDialog(null);
 
-        if (file != null) {
+        if(file != null){
             try {
-                // Hier wird der Inhalt der Datei in die TextArea geladen
-                String fileContent = new String(Files.readAllBytes(file.toPath()));
-                textArea.setText(fileContent);
-
+                FileWriter fileWriter = new FileWriter(file);
+                fileWriter.write(textArea.getText());
+                fileWriter.close();
             } catch (IOException ex) {
-                // log.error("Fehler beim Lesen der Datei", ex);
+                //log.error("Fehler beim Speichern der Datei", ex);
             }
         }
     }
