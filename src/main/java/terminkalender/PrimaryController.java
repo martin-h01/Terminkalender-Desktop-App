@@ -6,15 +6,20 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
 
 public class PrimaryController {
 
+    private Logger log = LogManager.getLogger(PrimaryController.class);
+
     @FXML
     private BorderPane view;
     @FXML
     public void viewNote(MouseEvent mouseEvent) {
+        log.info("Notiz fenster aufgerufen!");
 
         try {
             // Laden Sie die page2.fxml-Datei
@@ -27,6 +32,7 @@ public class PrimaryController {
 
             // Setzen Sie die geladene Node zur Mitte der BorderPane
             view.setCenter(page2);
+
 
         } catch (IOException e) {
             e.printStackTrace();
