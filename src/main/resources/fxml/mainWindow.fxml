@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#viewNote" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
+   <left>
+      <VBox prefHeight="626.0" prefWidth="163.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="130.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true">
+               <VBox.margin>
+                  <Insets left="19.0" />
+               </VBox.margin>
+               <image>
+                  <Image url="@../icons/kalender.png" />
+               </image>
+            </ImageView>
+            <Button layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" text="Kalender" />
+            <Button mnemonicParsing="false" prefHeight="39.0" prefWidth="163.0" text="Home">
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Button>
+            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#viewNote" prefHeight="39.0" prefWidth="163.0" text="Notiz" />
+            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="163.0" text="Chat" />
+         </children>
+      </VBox>
+   </left>
+   <top>
+      <Pane prefHeight="74.0" prefWidth="1022.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+         <children>
+            <Label layoutX="428.0" layoutY="8.0" text="Terminkalender" textFill="WHITE">
+               <font>
+                  <Font size="40.0" />
+               </font>
+            </Label>
+            <ImageView fitHeight="32.0" fitWidth="31.0" layoutX="993.0" layoutY="-2.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../icons/exit.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="26.0" fitWidth="29.0" layoutX="967.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../icons/minimieren.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+   </top>
+</BorderPane>
