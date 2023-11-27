@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
@@ -11,7 +12,7 @@
    <children>
       <HBox layoutX="34.0" layoutY="463.0" prefHeight="48.0" prefWidth="658.0">
          <children>
-            <Button mnemonicParsing="false" prefHeight="45.0" prefWidth="180.0" text="Speichern">
+            <Button fx:id="saveButton" mnemonicParsing="false" onMouseClicked="#saveFile" prefHeight="45.0" prefWidth="180.0" text="Speichern">
                <HBox.margin>
                   <Insets right="30.0" />
                </HBox.margin>
@@ -24,7 +25,8 @@
             <Button layoutX="220.0" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#exportFile" prefHeight="45.0" prefWidth="180.0" text="Export" />
          </children>
       </HBox>
-      <TextArea fx:id="textArea" layoutX="34.0" layoutY="24.0" onKeyPressed="#textAreaTyped" prefHeight="405.0" prefWidth="756.0" promptText="Enter txt..." />
-      <Label fx:id="counter" layoutX="34.0" layoutY="433.0" prefHeight="17.0" prefWidth="439.0" style="-fx-font-family: oswald;" />
+      <TextArea fx:id="textArea" layoutX="245.0" layoutY="24.0" onKeyPressed="#textAreaTyped" prefHeight="405.0" prefWidth="545.0" promptText="Enter txt..." />
+      <Label fx:id="counter" layoutX="245.0" layoutY="432.0" prefHeight="17.0" prefWidth="439.0" style="-fx-font-family: oswald;" />
+      <ListView fx:id="listNotes" layoutX="34.0" layoutY="25.0" prefHeight="405.0" prefWidth="180.0" />
    </children>
 </AnchorPane>
