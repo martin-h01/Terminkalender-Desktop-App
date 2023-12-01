@@ -1,11 +1,15 @@
 package terminkalender;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -17,49 +21,78 @@ public class PrimaryController {
 
     @FXML
     private BorderPane view;
+
+    @FXML
+    private ImageView minimizeIcon;
+
+    private double xOffset = 0;
+    private double yOffset = 0;
+
+    private Stage stage = new Stage();
+
+
+
     @FXML
     public void viewNote(MouseEvent mouseEvent) {
-        log.info("Notiz fenster aufgerufen!");
+        log.info("Notizfenster aufgerufen!");
 
         try {
-            // Laden Sie die page2.fxml-Datei
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/noteWindow.fxml"));
             Node page2 = loader.load();
-
-            // Setzen Sie den eigenen Controller für die page2.fxml, wenn notwendig
-            // Page2Controller page2Controller = loader.getController();
-            // page2Controller.initialize(); // Rufen Sie eine Initialisierungsmethode auf, wenn vorhanden
-
-            // Setzen Sie die geladene Node zur Mitte der BorderPane
+            // Setzen geladene Node zur Mitte der BorderPane
             view.setCenter(page2);
-
 
         } catch (IOException e) {
             e.printStackTrace();
-            // Behandeln Sie die IOException entsprechend
+
         }
     }
 
-    public void openCalendar(MouseEvent mouseEvent) {
+
+
+    public void viewCalendar(MouseEvent mouseEvent) {
+
+        log.info("Kalenderansicht aufgerufen!");
 
         try {
-            // Laden Sie die page2.fxml-Datei
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/calendarWindow.fxml"));
             Node page2 = loader.load();
-
-            // Setzen Sie den eigenen Controller für die page2.fxml, wenn notwendig
-            // Page2Controller page2Controller = loader.getController();
-            // page2Controller.initialize(); // Rufen Sie eine Initialisierungsmethode auf, wenn vorhanden
-
-            // Setzen Sie die geladene Node zur Mitte der BorderPane
             view.setCenter(page2);
 
         } catch (IOException e) {
             e.printStackTrace();
-            // Behandeln Sie die IOException entsprechend
+
         }
+    }
 
 
+
+
+    @FXML
+    void closeApp(MouseEvent event) {
+
+        log.info("Anwendung wurde geschlossen.");
+        Platform.exit();
 
     }
+
+
+
+    @FXML
+    void minimizeApp(MouseEvent event) {
+
+        Stage stage = (Stage) minimizeIcon.getScene().getWindow();
+        stage.setIconified(true);
+        log.info("Anwendung wurde minimiert.");
+
+    }
+
+
+
+
+
+
+
+
 }
