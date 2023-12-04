@@ -14,15 +14,14 @@ import java.io.IOException;
 public class start_application extends Application {
 
 
-    PrimaryController pc = new PrimaryController();
+
 
     public start_application() throws IOException {
 
     }
     @Override
     public void start(Stage stage) throws IOException {
-        pc.sync();
-        pc.findcity();
+
         FXMLLoader fxmlLoader = new FXMLLoader(start_application.class.getResource("/fxml/mainWindow.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("Terminkalender");
@@ -32,7 +31,7 @@ public class start_application extends Application {
         stage.show();
     }
     public static void main(String[] args) throws IOException {
-
         launch();
+
     }
 }

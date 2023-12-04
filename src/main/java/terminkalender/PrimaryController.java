@@ -26,15 +26,25 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 
-public class PrimaryController{
+public class PrimaryController implements Initializable {
 
     Key key = new Key();
     String defaultCity;
     private Logger log = LogManager.getLogger(PrimaryController.class);
-    @FXML Text txtregion, txtcountry, txttemp;
-    @FXML private BorderPane view;
-    public PrimaryController() throws IOException{
-    }
+
+    @FXML
+    private Text txtregion;
+
+    @FXML
+    private Text txtcountry;
+
+    @FXML
+    private Text txttemp;
+
+    @FXML
+    private BorderPane view;
+
+  
 
     @FXML
     public void viewNote(MouseEvent mouseEvent) {
@@ -95,51 +105,62 @@ public class PrimaryController{
     }
 
 
-        public void findcity () throws IOException {
-            try {
-                HttpRequest request = HttpRequest.newBuilder()
-                        .uri(URI.create("https://weatherapi-com.p.rapidapi.com/current.json?q=" + defaultCity))
-                        .header("X-RapidAPI-Key", key.key)
-                        .header("X-RapidAPI-Host", "weatherapi-com.p.rapidapi.com")
-                        .method("GET", HttpRequest.BodyPublishers.noBody())
-                        .build();
+    public void findcity() throws IOException {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("https://weatherapi-com.p.rapidapi.com/current.json?q=" + defaultCity))
+                    .header("X-RapidAPI-Key", key.key)
+                    .header("X-RapidAPI-Host", "weatherapi-com.p.rapidapi.com")
+                    .method("GET", HttpRequest.BodyPublishers.noBody())
+                    .build();
 
-                HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
 
-                String cleanedResponse = response.body().toString().replaceAll("[{}\\\",:/]", " ");
+            String cleanedResponse = response.body().toString().replaceAll("[{}\\\",:/]", " ");
 
-                if (cleanedResponse.contains("error")) {
-                    cleanedResponse = "City not found, please make sure you have not mistyped";
-                    System.err.println(cleanedResponse);
-                    return;
-                }
-                System.out.println(cleanedResponse);
-
-                String[] cityInfoArray = cleanedResponse.split("\\s+");
-                System.out.println(Arrays.toString(cityInfoArray));
-
-                String country;
-                String cityname;
-                String temp;
-
-                for (int i = 0; i < cityInfoArray.length - 1; i++) {
-                    if (cityInfoArray[i].equals("name")) {
-                        cityname = cityInfoArray[i + 1];
-                        System.out.println(cityname);
-                        txtregion.setText(cityname);
-                    }
-                    if (cityInfoArray[i].equals("country")) {
-                        country = cityInfoArray[i + 1];
-                        txtcountry.setText(country);
-                    }
-                    if (cityInfoArray[i].equals("temp_c")) {
-                        temp = cityInfoArray[i + 1];
-                        txttemp.setText(temp);
-                        break;
-                    }
-                }
-            } catch (InterruptedException e) {
-                System.err.println("Error");
+            if (cleanedResponse.contains("error")) {
+                cleanedResponse = "City not found, please make sure you have not mistyped";
+                System.err.println(cleanedResponse);
+                return;
             }
+            System.out.println(cleanedResponse);
+
+            String[] cityInfoArray = cleanedResponse.split("\\s+");
+            System.out.println(Arrays.toString(cityInfoArray));
+
+            String country;
+            String cityname;
+            String temp;
+
+            for (int i = 0; i < cityInfoArray.length - 1; i++) {
+                if (cityInfoArray[i].equals("name")) {
+                    cityname = cityInfoArray[i + 1];
+                    System.out.println(cityname);
+                    txtregion.setText(cityname);
+                }
+                if (cityInfoArray[i].equals("country")) {
+                    country = cityInfoArray[i + 1];
+                    txtcountry.setText(country);
+                }
+                if (cityInfoArray[i].equals("temp_c")) {
+                    temp = cityInfoArray[i + 1];
+                    txttemp.setText(temp);
+                    break;
+                }
+            }
+        } catch (InterruptedException e) {
+            System.err.println("Error");
         }
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        try {
+            sync();
+            findcity();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
