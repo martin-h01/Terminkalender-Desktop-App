@@ -1,7 +1,7 @@
 .button{
     -fx-visibility: 0;
     -fx-border-color: 0;
-    -fx-background-color: #002d40;;
+    -fx-background-color: #002d40;
     -fx-font-family: Oswald;
     -fx-text-fill:white;
     -fx-font-size: 17px;

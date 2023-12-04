@@ -90,6 +90,26 @@ public class PrimaryController {
 
 
 
+    @FXML
+    void openChat(MouseEvent event) {
+
+        log.info("Chat aufgerufen!");
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/chatWindow.fxml"));
+            Node page2 = loader.load();
+            view.setCenter(page2);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+
+        }
+
+    }
+
+
+
 
 
 

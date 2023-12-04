@@ -29,7 +29,7 @@
                </VBox.margin>
             </Button>
             <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#viewNote" prefHeight="39.0" prefWidth="163.0" text="Notiz" />
-            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="163.0" text="Chat" />
+            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" text="Chat" />
          </children>
       </VBox>
    </left>
