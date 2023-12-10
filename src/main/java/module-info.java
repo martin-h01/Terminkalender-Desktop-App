@@ -6,6 +6,7 @@ module com.example.terminkalender {
     requires org.kordamp.ikonli.javafx;
     requires org.kordamp.bootstrapfx.core;
     requires org.apache.logging.log4j;
+    requires java.net.http;
 
     opens terminkalender to javafx.fxml;
     exports terminkalender;
