@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -13,21 +14,12 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Arrays;
 
-public class WeatherChange {
-
+public class WeatherChange extends PrimaryController{
         @FXML
-        TextField txtfield1;
-        @FXML
-        TextField txtfield2;
-        @FXML
-        Button searchcity;
-
+        TextField cityTextField;
         Key key = new Key();
-
-        //protected String city;
-        public void findcity(ActionEvent event) throws IOException {
-
-            String city = txtfield1.getText();
+        public void citySubmit(ActionEvent event) throws IOException {
+            String city = cityTextField.getText();
 
             try {
                 HttpRequest request = HttpRequest.newBuilder()
@@ -46,40 +38,45 @@ public class WeatherChange {
                     System.err.println(cleanedResponse);
                     return;
                 }
-                System.out.println(cleanedResponse);
-
-                //int last = cleanedResponse.indexOf("gust_kph") + 7;
-                //System.out.println(last);
-
+                //System.out.println(cleanedResponse);
                 String[] cityInfoArray = cleanedResponse.split("\\s+");
                 System.out.println(Arrays.toString(cityInfoArray));
 
                 String country;
-                String region;
+                String cityname;
                 String temp;
+                String weather;
 
                 for (int i = 0; i < cityInfoArray.length - 1; i++) {
-                    if (cityInfoArray[i].equals("region")) {
-                        region = cityInfoArray[i + 1];
-                        txtfield2.appendText(region + "\n");
+                    if (cityInfoArray[i].equals("name")) {
+                        cityname = cityInfoArray[i + 1];
+                        txtregion.setText(cityname);
                     }
                     if (cityInfoArray[i].equals("country")) {
                         country = cityInfoArray[i + 1];
-                        txtfield2.appendText(country + "\n");
+                        txtcountry.setText(country);
                     }
                     if (cityInfoArray[i].equals("temp_c")) {
                         temp = cityInfoArray[i + 1];
-                        txtfield2.appendText(temp + "\n");
-                        break;
+                        txttemp.setText(temp);
                     }
-                }
+                    if (cityInfoArray[i].equals("text")) {
+                        weather = cityInfoArray[i+1];
+                        System.out.println(weather);}
+
+                    if (cityInfoArray[i].equals("Partly") && cityInfoArray[i+1].equals("Sunny")) {
+                        weather = cityInfoArray[i+1];
+                        System.out.println(weather);
+                        icon.setImage(new Image(getClass().getResource("/weatherIcons/sunny.gif").toString()));
+                    }
+            }
             }catch (InterruptedException e) {
                 System.err.println("Error");
             }
 
             try
             {
-                String filename= "src/main/java/com/example/demo/wetter.txt";
+                String filename= "src/main/java/com/example/demo/weatherlog.txt";
                 FileWriter fw = new FileWriter(filename,true); //the true will append the new data
                 fw.write(city + "\n");//appends the string to the file
                 fw.close();

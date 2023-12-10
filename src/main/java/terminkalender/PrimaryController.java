@@ -5,11 +5,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -26,68 +29,54 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 
-public class PrimaryController implements Initializable {
 
+public class PrimaryController implements Initializable {
+    @FXML ImageView icon;
     Key key = new Key();
     String defaultCity;
     private Logger log = LogManager.getLogger(PrimaryController.class);
-
     @FXML
-    private Text txtregion;
-
-    @FXML
-    private Text txtcountry;
-
-    @FXML
-    private Text txttemp;
-
+    protected Text txtcountry, txttemp, txtregion;
     @FXML
     private BorderPane view;
-
-  
 
     @FXML
     public void viewNote(MouseEvent mouseEvent) {
         log.info("Notiz fenster aufgerufen!");
 
         try {
-            // Laden Sie die page2.fxml-Datei
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/noteWindow.fxml"));
             Node page2 = loader.load();
-
-            // Setzen Sie den eigenen Controller für die page2.fxml, wenn notwendig
-            // Page2Controller page2Controller = loader.getController();
-            // page2Controller.initialize(); // Rufen Sie eine Initialisierungsmethode auf, wenn vorhanden
-
-            // Setzen Sie die geladene Node zur Mitte der BorderPane
             view.setCenter(page2);
-
 
         } catch (IOException e) {
             e.printStackTrace();
-            // Behandeln Sie die IOException entsprechend
+        }
+    }
+    @FXML
+    public void changeCityButton(MouseEvent mouseEvent) {
+        log.info("Change City von Seite");
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/changeCity.fxml"));
+            Node page2 = loader.load();
+            view.setCenter(page2);
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
     public void openCalendar(MouseEvent mouseEvent) {
-
         try {
-            // Laden Sie die page2.fxml-Datei
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/calendarWindow.fxml"));
             Node page2 = loader.load();
-
-            // Setzen Sie den eigenen Controller für die page2.fxml, wenn notwendig
-            // Page2Controller page2Controller = loader.getController();
-            // page2Controller.initialize(); // Rufen Sie eine Initialisierungsmethode auf, wenn vorhanden
-
-            // Setzen Sie die geladene Node zur Mitte der BorderPane
             view.setCenter(page2);
 
         } catch (IOException e) {
-            e.printStackTrace();
-            // Behandeln Sie die IOException entsprechend
         }
     }
+
 
     public void sync() throws IOException {
 
@@ -103,7 +92,6 @@ public class PrimaryController implements Initializable {
         String[] lastCityInTxt = listOfStrings.toArray(new String[0]);
         defaultCity = lastCityInTxt[lastCityInTxt.length - 1];
     }
-
 
     public void findcity() throws IOException {
         try {
@@ -131,11 +119,11 @@ public class PrimaryController implements Initializable {
             String country;
             String cityname;
             String temp;
+            String weather;
 
             for (int i = 0; i < cityInfoArray.length - 1; i++) {
                 if (cityInfoArray[i].equals("name")) {
                     cityname = cityInfoArray[i + 1];
-                    System.out.println(cityname);
                     txtregion.setText(cityname);
                 }
                 if (cityInfoArray[i].equals("country")) {
@@ -145,14 +133,36 @@ public class PrimaryController implements Initializable {
                 if (cityInfoArray[i].equals("temp_c")) {
                     temp = cityInfoArray[i + 1];
                     txttemp.setText(temp);
-                    break;
                 }
+                if (cityInfoArray[i].equals("text")) {
+                    weather = cityInfoArray[i+1];
+                    System.out.println(weather);}
+
+                if (cityInfoArray[i].equals("Partly") && cityInfoArray[i+1].equals("Sunny")) {
+                    weather = cityInfoArray[i+1];
+                    System.out.println(weather);
+                    icon.setImage(new Image(getClass().getResource("/weatherIcons/sunny.gif").toString()));
+                }
+                /*
+//clear, partly cloudy, partly
+
+
+                if (cityInfoArray[i].equals("text") && cityInfoArray[i+1].equals("Sunny")) {
+                    weather = cityInfoArray[i+1];
+                    System.out.println(weather);
+                    icon.setImage(new Image(getClass().getResource("/weatherIcons/sunny.gif").toString()));
+                }
+                else if (cityInfoArray[i].equals("text") && cityInfoArray[i+1].equals("Sunny")) {
+                    weather = cityInfoArray[i+1];
+                    System.out.println(weather);
+                    icon.setImage(new Image(getClass().getResource("/weatherIcons/sunny.gif").toString()));
+                    break;
+                }*/
             }
         } catch (InterruptedException e) {
             System.err.println("Error");
         }
     }
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
@@ -162,5 +172,4 @@ public class PrimaryController implements Initializable {
             throw new RuntimeException(e);
         }
     }
-
 }
