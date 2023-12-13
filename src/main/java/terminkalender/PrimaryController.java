@@ -91,7 +91,7 @@ public class PrimaryController implements Initializable {
     public void sync() throws IOException {
 
         List<String> listOfStrings = new ArrayList<String>();
-        String filename = "src/main/java/terminkalender/weatherlog.txt";
+        String filename = "src/main/resources/weatherlog/weatherlog.txt";
         BufferedReader reader = new BufferedReader(new FileReader(filename));
         String line = reader.readLine();
 
