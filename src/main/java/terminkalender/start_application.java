@@ -15,7 +15,7 @@ public class start_application extends Application {
 
     PrimaryController p = new PrimaryController();
     public start_application() throws IOException {
-
+//comment test for issue
     }
     @Override
     public void start(Stage stage) throws IOException {
