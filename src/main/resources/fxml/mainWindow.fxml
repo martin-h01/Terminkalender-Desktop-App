@@ -12,7 +12,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#viewNote" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
+<BorderPane fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
    <left>
       <VBox prefHeight="626.0" prefWidth="163.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
          <children>
@@ -67,12 +67,12 @@
                   <Font size="40.0" />
                </font>
             </Label>
-            <ImageView fitHeight="32.0" fitWidth="31.0" layoutX="993.0" layoutY="-2.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="closeButton" accessibleRole="BUTTON" blendMode="SRC_ATOP" fitHeight="32.0" fitWidth="31.0" layoutX="993.0" layoutY="-2.0" onMouseClicked="#closeApp" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../icons/exit.png" />
                </image>
             </ImageView>
-            <ImageView fitHeight="26.0" fitWidth="29.0" layoutX="967.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="minimizeIcon" fitHeight="26.0" fitWidth="29.0" layoutX="967.0" onMouseClicked="#minimizeApp" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../icons/minimieren.png" />
                </image>

@@ -1,5 +1,7 @@
 package terminkalender;
 
+
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -7,6 +9,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -31,19 +34,24 @@ import java.util.ResourceBundle;
 
 
 public class PrimaryController implements Initializable {
-    @FXML ImageView icon;
-    Key key = new Key();
-    String defaultCity;
-    private Logger log = LogManager.getLogger(PrimaryController.class);
-    @FXML
-    protected Text txtcountry, txttemp, txtregion;
-    @FXML
-    private BorderPane view;
 
+    Key key = new Key();
+    private Logger log = LogManager.getLogger(PrimaryController.class);
+
+    @FXML protected ImageView closeButton;
+    @FXML protected Button close;
+    @FXML protected ImageView icon, minimizeIcon;
+    @FXML protected Text txtcountry, txttemp, txtregion;
+    @FXML protected BorderPane view;
+
+    String defaultCity;
+    @FXML public void close(ActionEvent event){
+        Stage stage = (Stage) close.getScene().getWindow();
+            stage.close();
+    }
     @FXML
     public void viewNote(MouseEvent mouseEvent) {
         log.info("Notiz fenster aufgerufen!");
-
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/noteWindow.fxml"));
             Node page2 = loader.load();
@@ -59,8 +67,9 @@ public class PrimaryController implements Initializable {
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/changeCity.fxml"));
-            Node page2 = loader.load();
-            view.setCenter(page2);
+            //Scene scene = new Scene(loader.load());
+            Node page = loader.load();
+            view.setCenter(page);
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -74,6 +83,7 @@ public class PrimaryController implements Initializable {
             view.setCenter(page2);
 
         } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
@@ -162,6 +172,19 @@ public class PrimaryController implements Initializable {
         } catch (InterruptedException e) {
             System.err.println("Error");
         }
+    }
+    @FXML
+    void closeApp(MouseEvent event) {
+
+        log.info("Anwendung wurde geschlossen.");
+        Platform.exit();
+    }
+    @FXML
+    void minimizeApp(MouseEvent event) {
+
+        Stage stage = (Stage) minimizeIcon.getScene().getWindow();
+        stage.setIconified(true);
+        log.info("Anwendung wurde minimiert.");
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {

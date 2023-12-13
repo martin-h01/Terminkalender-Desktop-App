@@ -12,11 +12,16 @@ import java.io.IOException;
 
 public class start_application extends Application {
 
+
+    PrimaryController p = new PrimaryController();
     public start_application() throws IOException {
 
     }
     @Override
     public void start(Stage stage) throws IOException {
+
+        //p.sync();
+        //p.findcity();
 
         FXMLLoader fxmlLoader = new FXMLLoader(start_application.class.getResource("/fxml/mainWindow.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
