@@ -1,4 +1,4 @@
-package terminkalender;
+package Controller;
 
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;

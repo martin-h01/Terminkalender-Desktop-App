@@ -9,7 +9,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="525.0" prefWidth="811.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.CalendarController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="525.0" prefWidth="811.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.CalendarController">
     <FlowPane fx:id="calendar" layoutX="14.0" layoutY="112.0" prefHeight="403.0" prefWidth="790.0" />
     <Label fx:id="CalendarLabel" alignment="CENTER" layoutX="19.0" layoutY="11.0" prefHeight="36.0" prefWidth="781.0" text="#### ####">
         <font>
