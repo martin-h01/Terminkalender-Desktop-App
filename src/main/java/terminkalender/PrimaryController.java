@@ -94,7 +94,7 @@ public class PrimaryController implements Initializable {
 
 
     public void readCity() throws IOException { //reads the last entered city in weatherlog.txt
-        
+
         List<String> listOfStrings = new ArrayList<>();
         String filename = "src/main/resources/weatherlog/weatherlog.txt";
 
@@ -121,7 +121,6 @@ public class PrimaryController implements Initializable {
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
 
             var jsonresp = jsonMapper.readValue(response.body(), JsonObjects.class);
-            //var mi = jsonMapper.readValue(response.body(), Condition.class);
             System.out.println(response.body());
 
             log.info("All city information provided by API request" + response.body());

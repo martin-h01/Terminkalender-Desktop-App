@@ -44,8 +44,6 @@ berlin
 
 berlin
 
-nigga
-
 berlin
 
 berlin
@@ -69,3 +67,7 @@ nyc
 nyc
 
 miami
+
+berlin
+
+berlin

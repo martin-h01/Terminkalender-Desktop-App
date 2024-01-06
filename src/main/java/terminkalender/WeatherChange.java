@@ -75,6 +75,5 @@ public class WeatherChange extends PrimaryController implements Initializable {
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
     }
 }
