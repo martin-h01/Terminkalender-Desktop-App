@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="324.0" prefWidth="476.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.RestartApplicationController">
+   <children>
+      <ImageView fx:id="closeButton" accessibleRole="BUTTON" fitHeight="32.0" fitWidth="31.0" layoutX="445.0" onMouseClicked="#closeApp">
+         <image>
+            <Image url="@../icons/exit.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="minimizeIcon" fitHeight="26.0" fitWidth="29.0" layoutX="418.0" layoutY="3.0" onMouseClicked="#minimizeApp">
+         <image>
+            <Image url="@../icons/minimieren.png" />
+         </image>
+      </ImageView>
+      <Text layoutX="8.0" layoutY="96.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Bitte starte die Anwendung erneut, um die Einstellungen zu speichern" wrappingWidth="460.98046875">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Text>
+      <Button fx:id="restart" layoutX="173.0" layoutY="162.0" mnemonicParsing="false" onMouseClicked="#closeApp" prefHeight="44.0" prefWidth="131.0" text="Close" />
+   </children>
+</AnchorPane>

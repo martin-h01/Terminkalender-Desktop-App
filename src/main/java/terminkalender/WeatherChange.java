@@ -2,10 +2,16 @@ package terminkalender;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
+import javafx.stage.Stage;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -14,13 +20,15 @@ import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Arrays;
 import java.util.ResourceBundle;
 
 public class WeatherChange extends PrimaryController implements Initializable {
-    @FXML
-    TextField cityTextField;
+    @FXML TextField cityTextField;
+
+    protected Stage stage;
+    protected Scene scene;
     Key key = new Key();
+    private Logger log = LogManager.getLogger(WeatherChange.class);
     public void citySubmit(ActionEvent event) throws IOException {
         String city = cityTextField.getText();
 
@@ -34,52 +42,20 @@ public class WeatherChange extends PrimaryController implements Initializable {
 
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
 
-            String cleanedResponse = response.body().toString().replaceAll("[{}\\\",:/]", " " );
+            String cleanedResponse = response.body(); //String cleanedResponse = response.body().toString().replaceAll("[{}\\\",:/]", " " );
 
             if(cleanedResponse.contains("error")){
                 cleanedResponse = "City not found, please make sure you have not mistyped";
+                log.info(cleanedResponse);
                 System.err.println(cleanedResponse);
                 return;
-            }
-            //System.out.println(cleanedResponse);
-            String[] cityInfoArray = cleanedResponse.split("\\s+");
-            System.out.println(Arrays.toString(cityInfoArray));
-
-            String country;
-            String cityname;
-            String temp;
-            String weather;
-
-            for (int i = 0; i < cityInfoArray.length - 1; i++) {
-                if (cityInfoArray[i].equals("name")) {
-                    cityname = cityInfoArray[i + 1];
-                    //txtregion.setText(cityname);
-                }
-                if (cityInfoArray[i].equals("country")) {
-                    country = cityInfoArray[i + 1];
-                    //txtcountry.setText(country);
-                }
-                if (cityInfoArray[i].equals("temp_c")) {
-                    temp = cityInfoArray[i + 1];
-                    //txttemp.setText(temp);
-                }
-                if (cityInfoArray[i].equals("text")) {
-                    weather = cityInfoArray[i+1];
-                    System.out.println(weather);}
-
-                if (cityInfoArray[i].equals("Partly") && cityInfoArray[i+1].equals("Sunny")) {
-                    weather = cityInfoArray[i+1];
-                    System.out.println(weather);
-                    icon.setImage(new Image(getClass().getResource("/weatherIcons/sunny.gif").toString()));
-                }
             }
         }catch (InterruptedException e) {
             System.err.println("Error");
         }
-
         try
         {
-            String filename= "src/main/java/terminkalender/weatherlog.txt";
+            String filename= "src/main/resources/weatherlog/weatherlog.txt";
             FileWriter fw = new FileWriter(filename,true); //the true will append the new data
             fw.write("\n" + city + "\n");//appends the string to the file
             fw.close();
@@ -88,27 +64,17 @@ public class WeatherChange extends PrimaryController implements Initializable {
         {
             System.err.println("IOException: " + ioe.getMessage());
         }
+        Parent root = FXMLLoader.load(getClass().getResource("/fxml/restartWindow.fxml"));
+        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.setX(700);
+        stage.setY(300);
+        //stage.centerOnScreen();
+        stage.show();
     }
-
-    public void showcity(String city){
-
-
-
-
-
-
-        /*if (){
-         * show background color
-         * icon on schnee regen sonne etc
-         * grad celcius
-         * region
-         * unten rechts synchronisieren
-         * unten links stadt ändern
-         * */
-    }
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        System.out.println("in weather change");
+
     }
 }
