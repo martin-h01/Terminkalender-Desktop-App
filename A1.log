@@ -1,2 +1,11 @@
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Notiz fenster aufgerufen!
+JavaFX Application Thread INFO  terminkalender.CalendarController - Populate months in the ComboBox: [JANUARY, FEBRUARY, MARCH, APRIL, MAY, JUNE, JULY, AUGUST, SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER]
+JavaFX Application Thread INFO  terminkalender.CalendarController - [JANUARY, FEBRUARY, MARCH, APRIL, MAY, JUNE, JULY, AUGUST, SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER]
+JavaFX Application Thread INFO  terminkalender.CalendarController - Get MonthNumber:December
+JavaFX Application Thread INFO  terminkalender.CalendarController - selected ZonedDate:2023-12-01T00:00+01:00[Europe/Berlin]
+JavaFX Application Thread INFO  terminkalender.CalendarController - daysInMonth:31
+JavaFX Application Thread INFO  terminkalender.CalendarController - startDayofWeek:5
+JavaFX Application Thread INFO  terminkalender.CalendarController - Get MonthNumber:December
+JavaFX Application Thread INFO  terminkalender.CalendarController - selected ZonedDate:2023-12-01T00:00+01:00[Europe/Berlin]
+JavaFX Application Thread INFO  terminkalender.CalendarController - daysInMonth:31
+JavaFX Application Thread INFO  terminkalender.CalendarController - startDayofWeek:5
 JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.

@@ -12,10 +12,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-//import java.awt.*;
 import java.net.URL;
 import java.time.LocalDate;
 
@@ -23,7 +23,11 @@ import java.time.Month;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 public class CalendarController implements Initializable {
 
@@ -33,7 +37,7 @@ public class CalendarController implements Initializable {
     private Label CalendarLabel = new Label();
 
     @FXML
-    private FlowPane calendar;
+    private GridPane calendar;
 
     @FXML
     private ComboBox<String> monthCombo;
@@ -47,13 +51,14 @@ public class CalendarController implements Initializable {
 
     private void monthCombo(){
         // Populate months in the ComboBox
-        monthCombo.getItems().addAll(
-                "January", "February", "March", "April", "May", "June",
-                "July", "August", "September", "October", "November", "December"
-        );
+        List<String> monthNames = Arrays.stream(Month.values())
+                .map(Month::toString)
+                .collect(Collectors.toList());
 
+        monthCombo.getItems().addAll(monthNames);
+        log.info("Populate months in the ComboBox: " + monthNames);
         // Set default value to the current month
-        monthCombo.setValue(ZonedDateTime.now().format(DateTimeFormatter.ofPattern("MMMM")));
+        monthCombo.setValue(ZonedDateTime.now().format(DateTimeFormatter.ofPattern("MMMM", Locale.ENGLISH)));
     }
 
 
@@ -84,22 +89,21 @@ public class CalendarController implements Initializable {
 
         // Create a ZonedDateTime for the selected month and year
         ZonedDateTime selectedDate = ZonedDateTime.of(selectedYear, getMonthNumber(selectedMonth), 1, 0, 0, 0, 0, ZoneId.systemDefault());
-        //log.info("selected ZonedDate:" + selectedDate);
+        log.info("selected ZonedDate:" + selectedDate);
         // Get the maximum number of days in the selected month
         int daysInMonth = selectedDate.getMonth().length(selectedDate.toLocalDate().isLeapYear());
+        log.info("daysInMonth:"+ daysInMonth);
         // Get the day of the week for the first day of the month
         int startDayOfWeek = selectedDate.getDayOfWeek().getValue();
-        //log.info("startDayofWeek:"+ startDayOfWeek);
+        log.info("startDayofWeek:"+ startDayOfWeek);
+
 
         // Create a grid of buttons to represent the calendar days
-        for (int i = 1; i < 6; i++) {
+        for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 7; j++) {
                 StackPane stackPane = new StackPane();
                 Rectangle rectangle = new Rectangle();
-                //Style rectangle
-                rectangle.setFill(Color.TRANSPARENT);
-                rectangle.setStroke(Color.BLACK);
-                rectangle.setStrokeWidth(strokeWidth);
+
 
                 // Calculate the width and height for each rectangle
                 double rectangleWidth = (calendarWidth / 7) - strokeWidth - spacingH;
@@ -108,16 +112,25 @@ public class CalendarController implements Initializable {
                 // Set the size of the rectangle
                 rectangle.setWidth(rectangleWidth);
                 rectangle.setHeight(rectangleHeight);
-
+                //Style rectangle
+                rectangle.setFill(Color.TRANSPARENT);
+                rectangle.setStroke(Color.BLACK);
+                rectangle.setStrokeWidth(strokeWidth);
                 // Add the rectangle to the stackPane
 
                 stackPane.getChildren().add(rectangle);
 
-                // Set the position of the stackPane in the grid
                 GridPane.setConstraints(stackPane, j, i);
+
 
                 // Add the stackPane to the calendar
                 calendar.getChildren().add(stackPane);
+                // Display day numbers inside the rectangles
+                int dayNumber = i * 7 + j - startDayOfWeek + 2;
+                if (dayNumber >= 1 && dayNumber <= daysInMonth) {
+                    Text text = new Text(String.valueOf(dayNumber));
+                    stackPane.getChildren().add(text);
+                }
             }
 
         }
@@ -134,13 +147,20 @@ public class CalendarController implements Initializable {
 
     // Helper method to get the month number from its name
     private int getMonthNumber(String monthName) {
-        return Month.valueOf(monthName.toUpperCase()).getValue();
+
+        log.info("Get MonthNumber:"+monthName);
+        // Convert the month name to uppercase
+        String uppercaseMonthName = monthName.toUpperCase();
+
+        // Use the uppercase month name to get the Month enum
+        return Month.valueOf(uppercaseMonthName).getValue();
     }
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         monthCombo();
+        log.info(monthCombo.getItems());
         yearCombo();
         handleDateSelection();
         drawCalendar();
