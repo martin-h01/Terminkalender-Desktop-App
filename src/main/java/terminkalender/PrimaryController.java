@@ -79,7 +79,7 @@ public class PrimaryController implements Initializable {
             view.setCenter(page);
 
             WeatherChange controller = loader.getController(); //var controller = (WeatherChange)loader.getController();
-            controller.cityInfo(txtcountry, txttemp, txtregion, time);
+            controller.cityInfo(txtcountry, txttemp, txtregion, time, weatherIcon, controller.weatherCondition);
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -151,24 +151,25 @@ public class PrimaryController implements Initializable {
             txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
             time.setText(jsonresp.getLocation().getLocaltime());
 
-            String s = jsonresp.getCurrent().getCondition().getText();
-            System.out.println(s);
-                    if(s.contains("Partly cloudy")){
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/cloudy.gif"));
-                    }
-                    else if(s.contains("Sunny")){ //z.B LA
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/sunny2.gif"));
-                    }
-                    else if(s.contains("Overcast")){ //z.B Moscow
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/overcast.png"));
-                    }
-                    else if(s.contains("Moderate or heavy rain with thunder")){
-                        //weatherIcon.setImage(new Image("file:"));
-                    }
-                    else if(s.contains("Clear")){
+            String weatherCondition = jsonresp.getCurrent().getCondition().getText();
+            System.out.println(weatherCondition);
+                    if(weatherCondition.contains("rain")){
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/rainy.gif"));
+                    }else if(weatherCondition.contains("Clear")){
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/clear.gif"));
+                    }else if(weatherCondition.contains("Cloudy")){
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/partlyCloudy.gif"));
+                    }else if(weatherCondition.contains("thunder")) {
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/thunder.gif"));
+                    }else if(weatherCondition.contains("snow")) {
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/snowy.gif"));
+                    }else if(weatherCondition.contains("Sunny")) {
                         weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/sunny.gif"));
-                    }
-                    else{weatherIcon.setVisible(false);}
+                    }else if(weatherCondition.contains("overcast")) {
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/overcast.gif"));
+                    }else if(weatherCondition.contains("wind")) {
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/windy.gif"));
+                    }else{weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/forecast.gif"));}
 
         } catch (InterruptedException e) {
             System.err.println("Error");

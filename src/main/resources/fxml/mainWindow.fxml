@@ -14,7 +14,7 @@
 
 <BorderPane fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseDragged="#borderpane_dragged" onMousePressed="#borderpane_pressed" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
    <left>
-      <VBox prefHeight="626.0" prefWidth="163.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+      <VBox prefHeight="610.0" prefWidth="140.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
          <children>
             <ImageView fitHeight="130.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true">
                <VBox.margin>
@@ -74,7 +74,7 @@
                   <Image url="@../icons/minimieren.png" />
                </image>
             </ImageView>
-            <Label fx:id="time" layoutX="31.0" layoutY="21.0" prefHeight="33.0" prefWidth="179.0" text="Time" textFill="WHITE">
+            <Label fx:id="time" layoutX="21.0" layoutY="21.0" prefHeight="33.0" prefWidth="179.0" text="Time" textFill="WHITE">
                <font>
                   <Font size="22.0" />
                </font>

@@ -11,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -35,6 +36,8 @@ public class WeatherChange implements Initializable {
 
     @FXML Text txtcountry, txttemp, txtregion;
     @FXML Label time;
+    @FXML protected ImageView weatherIcon;
+    protected String weatherCondition;
 
     private Logger log = LogManager.getLogger(WeatherChange.class);
     public void citySubmit(ActionEvent event) throws IOException {
@@ -64,6 +67,9 @@ public class WeatherChange implements Initializable {
             txtcountry.setText(jsonresp.getLocation().getCountry());
             txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
 
+            String weatherCondition = jsonresp.getCurrent().getCondition().getText();
+            System.out.println(weatherCondition);
+
         }catch (InterruptedException e) {
             System.err.println("Error");
         }
@@ -80,11 +86,13 @@ public class WeatherChange implements Initializable {
             System.err.println("IOException: " + ioe.getMessage());
         }
     }
-    public void cityInfo(Text txtcountry, Text txttemp, Text txtregion, Label time){
+    public void cityInfo(Text txtcountry, Text txttemp, Text txtregion, Label time, ImageView weatherIcon, String weatherCondition){
         this.txtcountry = txtcountry;
         this.txttemp = txttemp;
         this.txtregion = txtregion;
         this.time = time;
+        this.weatherIcon = weatherIcon;
+        this.weatherCondition = weatherCondition;
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
