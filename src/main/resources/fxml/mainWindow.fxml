@@ -74,6 +74,11 @@
                   <Image url="@../icons/minimieren.png" />
                </image>
             </ImageView>
+            <Label fx:id="time" layoutX="31.0" layoutY="21.0" prefHeight="33.0" prefWidth="179.0" text="Time" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
          </children>
       </Pane>
    </top>

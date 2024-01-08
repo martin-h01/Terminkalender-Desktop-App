@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -25,8 +26,6 @@ import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
-import java.util.concurrent.locks.Condition;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class PrimaryController implements Initializable {
@@ -40,6 +39,7 @@ public class PrimaryController implements Initializable {
     @FXML protected ImageView minimizeIcon;
     @FXML protected Text txtcountry, txttemp, txtregion;
     @FXML protected BorderPane view;
+    @FXML protected Label time;
 
     protected String defaultCity;
     protected double ScreenPositionX;
@@ -77,7 +77,7 @@ public class PrimaryController implements Initializable {
             view.setCenter(page);
 
             WeatherChange controller = loader.getController(); //var controller = (WeatherChange)loader.getController();
-            controller.cityInfo(txtcountry, txttemp, txtregion);
+            controller.cityInfo(txtcountry, txttemp, txtregion, time);
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -130,6 +130,7 @@ public class PrimaryController implements Initializable {
             txtregion.setText(jsonresp.getLocation().getName());
             txtcountry.setText(jsonresp.getLocation().getCountry());
             txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
+            time.setText(jsonresp.getLocation().getLocaltime());
 
             String s = jsonresp.getCurrent().getCondition().getText();
             System.out.println(s);
@@ -167,10 +168,10 @@ public class PrimaryController implements Initializable {
         stage.setIconified(true);
         log.info("Anwendung wurde minimiert.");
     }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
-            //weatherIcon.setVisible(false);
             readCity();
             displayCityData();
         } catch (IOException e) {

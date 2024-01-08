@@ -9,6 +9,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -32,7 +33,8 @@ public class WeatherChange implements Initializable {
     ObjectMapper jsonMapper = new ObjectMapper();
     Key key = new Key();
 
-    Text txtcountry, txttemp, txtregion;
+    @FXML Text txtcountry, txttemp, txtregion;
+    @FXML Label time;
 
     private Logger log = LogManager.getLogger(WeatherChange.class);
     public void citySubmit(ActionEvent event) throws IOException {
@@ -80,10 +82,11 @@ public class WeatherChange implements Initializable {
             System.err.println("IOException: " + ioe.getMessage());
         }
     }
-    public void cityInfo(Text txtcountry, Text txttemp, Text txtregion){
+    public void cityInfo(Text txtcountry, Text txttemp, Text txtregion, Label time){
         this.txtcountry = txtcountry;
         this.txttemp = txttemp;
         this.txtregion = txtregion;
+        this.time = time;
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
