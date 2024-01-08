@@ -109,6 +109,7 @@ public class PrimaryController implements Initializable {
             line = reader.readLine();
         }
         String[] lastCityInTxt = listOfStrings.toArray(new String[0]);
+
         defaultCity = lastCityInTxt[lastCityInTxt.length - 1];
     }
 
