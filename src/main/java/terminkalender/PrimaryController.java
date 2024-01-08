@@ -76,6 +76,9 @@ public class PrimaryController implements Initializable {
             Node page = loader.load();
             view.setCenter(page);
 
+            WeatherChange controller = loader.getController(); //var controller = (WeatherChange)loader.getController();
+            controller.cityInfo(txtcountry, txttemp, txtregion);
+
         } catch (IOException e) {
             e.printStackTrace();
         }

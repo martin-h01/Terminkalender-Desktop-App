@@ -1,5 +1,6 @@
 package terminkalender;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,7 +10,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -22,14 +25,18 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ResourceBundle;
 
-public class WeatherChange extends PrimaryController implements Initializable {
+public class WeatherChange implements Initializable {
+
     @FXML TextField cityTextField;
 
-    protected Stage stage;
-    protected Scene scene;
+    ObjectMapper jsonMapper = new ObjectMapper();
     Key key = new Key();
+
+    Text txtcountry, txttemp, txtregion;
+
     private Logger log = LogManager.getLogger(WeatherChange.class);
     public void citySubmit(ActionEvent event) throws IOException {
+
         String city = cityTextField.getText();
 
         try {
@@ -50,9 +57,17 @@ public class WeatherChange extends PrimaryController implements Initializable {
                 System.err.println(cleanedResponse);
                 return;
             }
+            var jsonresp = jsonMapper.readValue(response.body(), JsonObjects.class);
+            txtregion.setText(jsonresp.getLocation().getName());
+            txtcountry.setText(jsonresp.getLocation().getCountry());
+            txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
+
         }catch (InterruptedException e) {
             System.err.println("Error");
         }
+
+
+        //neu eingegebene city in log schreiben
         try
         {
             String filename= "src/main/resources/weatherlog/weatherlog.txt";
@@ -64,16 +79,13 @@ public class WeatherChange extends PrimaryController implements Initializable {
         {
             System.err.println("IOException: " + ioe.getMessage());
         }
-        Parent root = FXMLLoader.load(getClass().getResource("/fxml/restartWindow.fxml"));
-        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setScene(scene);
-        stage.setX(700);
-        stage.setY(300);
-        //stage.centerOnScreen();
-        stage.show();
+    }
+    public void cityInfo(Text txtcountry, Text txttemp, Text txtregion){
+        this.txtcountry = txtcountry;
+        this.txttemp = txttemp;
+        this.txtregion = txtregion;
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-    }
+      }
 }
