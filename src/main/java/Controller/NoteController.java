@@ -112,7 +112,7 @@ public class NoteController implements Initializable{
                 Optional<String> result = dialog.showAndWait();
 
                 if (result.isPresent()) {
-                    String fileName = result.get() + ".txt";
+                    String fileName = result.get();
 
                     // Speichern Sie die Datei im Ordner "notes" im Arbeitsverzeichnis
                     File file = new File("src/main/resources/notes", fileName);
