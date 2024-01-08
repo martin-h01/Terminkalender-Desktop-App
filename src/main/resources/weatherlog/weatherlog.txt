@@ -26,3 +26,9 @@ la
 berlin
 
 nyc
+
+berlin
+
+nyc
+
+amazonas

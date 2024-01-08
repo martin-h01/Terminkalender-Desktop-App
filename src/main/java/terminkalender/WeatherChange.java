@@ -11,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -66,10 +67,28 @@ public class WeatherChange implements Initializable {
             txtregion.setText(jsonresp.getLocation().getName());
             txtcountry.setText(jsonresp.getLocation().getCountry());
             txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
+            time.setText(jsonresp.getLocation().getLocaltime());
 
             String weatherCondition = jsonresp.getCurrent().getCondition().getText();
             System.out.println(weatherCondition);
-
+            if(weatherCondition.contains("rain")){
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/rainy.gif"));
+            }else if(weatherCondition.contains("Clear")){
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/clear.gif"));
+            }else if(weatherCondition.contains("Cloudy")){
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/partlyCloudy.gif"));
+            }else if(weatherCondition.contains("thunder")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/thunder.gif"));
+            }else if(weatherCondition.contains("snow")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/snowy.gif"));
+            }else if(weatherCondition.contains("Sunny")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/sunny.gif"));
+            }else if(weatherCondition.contains("overcast")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/overcast.gif"));
+            }else if(weatherCondition.contains("wind")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/windy.gif"));
+            }else{weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/forecast.gif"));}
+            
         }catch (InterruptedException e) {
             System.err.println("Error");
         }
