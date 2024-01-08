@@ -67,8 +67,6 @@ public class WeatherChange implements Initializable {
         }catch (InterruptedException e) {
             System.err.println("Error");
         }
-
-
         //neu eingegebene city in log schreiben
         try
         {

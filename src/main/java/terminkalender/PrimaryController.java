@@ -17,6 +17,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
@@ -25,6 +26,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.ResourceBundle;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -95,8 +97,12 @@ public class PrimaryController implements Initializable {
         }
     }
 
-
     public void readCity() throws IOException { //reads the last entered city in weatherlog.txt
+
+        Random generator = new Random();
+        String[] randomCityList = {"berlin", "paris", "amsterdam", "barcelona", "lissabon", "brüssel", "tirana", "sofia"
+                , "kopenhagen", "athen", "istanbul", "helsinki", "stockholm", "london"}; //Liste einiger Hauptstädte Europas
+        int randomCity = generator.nextInt(randomCityList.length); //ermöglicht Auswahl eines Zufallsindexes aus dem randomCityList array
 
         List<String> listOfStrings = new ArrayList<>();
         String filename = "src/main/resources/weatherlog/weatherlog.txt";
@@ -109,8 +115,20 @@ public class PrimaryController implements Initializable {
             line = reader.readLine();
         }
         String[] lastCityInTxt = listOfStrings.toArray(new String[0]);
-
-        defaultCity = lastCityInTxt[lastCityInTxt.length - 1];
+        if(listOfStrings.size() == 0){
+            defaultCity = randomCityList[randomCity];
+            //wenn die weatherlog.txt leer ist, dann soll zufällig eine Stadt für die Wetterinformation ausgewählt und angezeigt werden
+            try
+            {
+                FileWriter fw = new FileWriter("src/main/resources/weatherlog/weatherlog.txt",true); //the true will append the new data
+                fw.write("\n" + defaultCity + "\n");
+                fw.close();
+            }
+            catch(IOException ioe)
+            {   System.err.println("IOException: " + ioe.getMessage()); }
+        }else{
+            defaultCity = lastCityInTxt[lastCityInTxt.length - 1]; //ansonsten letzten Wert in der weatherlog.txt auslesen und anzeigen
+        }
     }
 
     public void displayCityData() throws IOException {
