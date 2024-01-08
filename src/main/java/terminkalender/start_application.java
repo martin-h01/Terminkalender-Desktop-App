@@ -1,14 +1,13 @@
 package terminkalender;
 
 import javafx.application.Application;
-import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class start_application extends Application {
 //test issue
@@ -22,7 +21,11 @@ public class start_application extends Application {
         stage.setTitle("Terminkalender");
         stage.initStyle(StageStyle.UNDECORATED);
         stage.setResizable(false);
-        scene.getStylesheets().add(getClass().getResource("/styles/style.css").toExternalForm());
+        scene.getStylesheets().addAll(
+                Objects.requireNonNull(getClass().getResource("/styles/style.css")).toExternalForm(),
+                Objects.requireNonNull(getClass().getResource("/styles/mode.css")).toExternalForm()
+        );
+
         stage.setScene(scene);
         stage.show();
     }

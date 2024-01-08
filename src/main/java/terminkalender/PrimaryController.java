@@ -44,6 +44,9 @@ public class PrimaryController implements Initializable {
     @FXML protected Text txtcountry, txttemp, txtregion;
     @FXML protected BorderPane view;
 
+    @FXML protected Button darkModeButton;
+
+
     String defaultCity;
     @FXML public void close(ActionEvent event){
         Stage stage = (Stage) close.getScene().getWindow();
@@ -75,7 +78,18 @@ public class PrimaryController implements Initializable {
             e.printStackTrace();
         }
     }
-
+    @FXML
+    void toggleDarkMode(ActionEvent event) {
+        if (darkModeButton.getStyleClass().contains("dark-mode")) {
+            // Aktivieren Sie den Dark Mode
+            darkModeButton.getStyleClass().remove("dark-mode");
+            view.getStyleClass().remove("dark-mode");
+        } else {
+            // Deaktivieren Sie den Dark Mode
+            darkModeButton.getStyleClass().add("dark-mode");
+            view.getStyleClass().add("dark-mode");
+        }
+    }
     public void openCalendar(MouseEvent mouseEvent) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/calendarWindow.fxml"));
