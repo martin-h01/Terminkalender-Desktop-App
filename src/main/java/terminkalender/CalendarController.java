@@ -3,6 +3,8 @@ package terminkalender;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 
 import javafx.scene.control.Label;
@@ -47,6 +49,9 @@ public class CalendarController implements Initializable {
 
     @FXML
     private HBox Hbox;
+
+    ZonedDateTime dateFocus;
+    ZonedDateTime today;
 
 
     private void monthCombo(){
@@ -95,10 +100,10 @@ public class CalendarController implements Initializable {
         log.info("daysInMonth:"+ daysInMonth);
         // Get the day of the week for the first day of the month
         int startDayOfWeek = selectedDate.getDayOfWeek().getValue();
-        log.info("startDayofWeek:"+ startDayOfWeek);
+        log.info("startDayOfWeek:"+ startDayOfWeek);
 
 
-        // Create a grid of buttons to represent the calendar days
+        // Create a grid to represent the calendar days
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 7; j++) {
                 StackPane stackPane = new StackPane();
@@ -129,21 +134,22 @@ public class CalendarController implements Initializable {
                 int dayNumber = i * 7 + j - startDayOfWeek + 2;
                 if (dayNumber >= 1 && dayNumber <= daysInMonth) {
                     Text text = new Text(String.valueOf(dayNumber));
+                    // Set padding around the Text element
+                    StackPane.setMargin(text, new Insets(5, 5, 5, 5));
+                    StackPane.setAlignment(text, Pos.TOP_RIGHT);
+
+                    // Check if the current day is today and set a different border color
+                    if (dateFocus != null && dateFocus.getDayOfMonth() == dayNumber) {
+                        rectangle.setStroke(Color.RED); // You can use any color you prefer
+                    } else {
+                        rectangle.setStroke(Color.BLACK);}
+
                     stackPane.getChildren().add(text);
                 }
             }
 
         }
     }
-
-
-
-    // Example method for handling day selection
-    private void handleDaySelection(String selectedDay) {
-        System.out.println("Selected day: " + selectedDay);
-        // You can add your logic for handling the selected day here
-    }
-
 
     // Helper method to get the month number from its name
     private int getMonthNumber(String monthName) {
