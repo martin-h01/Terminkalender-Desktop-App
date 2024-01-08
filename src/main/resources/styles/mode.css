@@ -1,0 +1,11 @@
+/* styles.css */
+
+/* Hinzufügen Sie Dark-Mode-Stile für den Button */
+#Button.dark-mode {
+    -fx-background-color: #555; /* Passen Sie die Hintergrundfarbe für den Dark Mode an */
+    -fx-text-fill: white;
+}
+
+#Button.dark-mode:hover {
+    -fx-font-size: 23px;
+}
