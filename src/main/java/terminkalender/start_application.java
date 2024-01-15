@@ -15,7 +15,7 @@ public class start_application extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        FXMLLoader fxmlLoader = new FXMLLoader(start_application.class.getResource("/fxml/noteWindow.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(start_application.class.getResource("/fxml/mainWindow.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("Terminkalender");
         stage.initStyle(StageStyle.UNDECORATED);

@@ -31,7 +31,9 @@ public class ChatController implements Initializable{
 
         // Hier wird die Nachricht an die DB_Connection übergeben
         try {
-            db.insertMessage("martin_db", "martin", "martin#432", txt_message);
+           // db.insertMessage("martin_db", "martin", "martin#432", txt_message);
+            db.insertMessageAndUpdateTextArea("martin_db", "martin", "martin#432", txt_message);
+
         } catch (SQLException e) {
             e.printStackTrace();
             // Hier kannst du entsprechende Fehlerbehandlung hinzufügen, z.B. eine Fehlermeldung anzeigen
@@ -44,7 +46,6 @@ public class ChatController implements Initializable{
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         db.conn("martin_db", "martin", "martin#432");
-
         // Gebe den Inhalt der DB auf der TextArea aus
         try {
             String tableContent = db.getTableContent("martin_db", "martin", "martin#432");
@@ -54,7 +55,20 @@ public class ChatController implements Initializable{
             // Hier kannst du entsprechende Fehlerbehandlung hinzufügen, z.B. eine Fehlermeldung anzeigen
         }
 
+        db.setTxtArea(txtArea); // Setze die TextArea im DB_Connection
+        updateTextArea(); // Aktualisiere die TextArea zu Beginn
 
+    }
+
+    // Funktion zum Aktualisieren der TextArea mit dem aktuellen Inhalt der Datenbank
+    private void updateTextArea() {
+        try {
+            String tableContent = db.getTableContent("martin_db", "martin", "martin#432");
+            txtArea.setText(tableContent);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            // Hier kannst du entsprechende Fehlerbehandlung hinzufügen, z.B. eine Fehlermeldung anzeigen
+        }
     }
 
 
