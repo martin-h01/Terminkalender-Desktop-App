@@ -1,18 +1,23 @@
 package Backend;
 
-import Controller.ChatController;
+
 import javafx.application.Platform;
 import javafx.scene.control.TextArea;
 
 import java.sql.*;
 
 
+
 public class DB_Connection {
+
+
 
     private TextArea txtArea;
     public void setTxtArea(TextArea txtArea) {
         this.txtArea = txtArea;
     }
+
+
 
 
     public Connection conn(String dbname, String user, String pass) {
@@ -149,6 +154,8 @@ public class DB_Connection {
             }
         });
     }
+
+
 
     }
 

@@ -1,6 +1,8 @@
 package Controller;
 
 import Backend.DB_Connection;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextArea;
@@ -50,6 +52,9 @@ public class ChatController implements Initializable{
         try {
             String tableContent = db.getTableContent("martin_db", "martin", "martin#432");
             txtArea.setText(tableContent);
+            
+
+
         } catch (SQLException e) {
             e.printStackTrace();
             // Hier kannst du entsprechende Fehlerbehandlung hinzufügen, z.B. eine Fehlermeldung anzeigen
@@ -70,6 +75,15 @@ public class ChatController implements Initializable{
             // Hier kannst du entsprechende Fehlerbehandlung hinzufügen, z.B. eine Fehlermeldung anzeigen
         }
     }
-
-
+/*
+    Platform.runLater(() -> {
+        new Thread(() -> {
+            try {
+                db.listenForNewMessages();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }).start();
+    });
+*/
 }

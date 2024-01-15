@@ -8,6 +8,7 @@ module com.example.terminkalender {
     requires org.apache.logging.log4j;
     requires java.net.http;
     requires java.sql;
+    requires org.postgresql.jdbc;
 
     opens terminkalender to javafx.fxml;
     exports terminkalender;
