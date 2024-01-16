@@ -69,6 +69,25 @@ public class PrimaryController implements Initializable {
             e.printStackTrace();
         }
     }
+
+
+
+    @FXML
+    void openChat(MouseEvent event) {
+
+        log.info("Chat wurde geöffnet");
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/chatWindow.fxml"));
+            Node page2 = loader.load();
+            view.setCenter(page2);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
     @FXML
     public void changeCityButton(MouseEvent mouseEvent) {
         log.info("Change City Scene opened");

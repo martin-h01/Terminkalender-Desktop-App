@@ -12,7 +12,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane id="change-city-button" fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseDragged="#borderpane_dragged" onMousePressed="#borderpane_pressed" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
+<BorderPane id="change-city-button" fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseDragged="#borderpane_dragged" onMousePressed="#borderpane_pressed" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
    <left>
       <VBox prefHeight="551.0" prefWidth="148.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
          <children>
@@ -31,7 +31,7 @@
                </VBox.margin>
             </Button>
             <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#viewNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
-            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
+            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
             <AnchorPane prefHeight="270.0" prefWidth="168.0" style="-fx-background-color: #07465C;">
                <children>
                   <Text fx:id="txtregion" fill="WHITE" layoutX="13.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="txtregion" textAlignment="CENTER" wrappingWidth="143.13671875">
