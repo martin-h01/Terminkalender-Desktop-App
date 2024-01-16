@@ -1,10 +1,23 @@
 package terminkalender;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.text.Text;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -13,14 +26,23 @@ import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Arrays;
 import java.util.ResourceBundle;
 
-public class WeatherChange extends PrimaryController implements Initializable {
-    @FXML
-    TextField cityTextField;
+public class WeatherChange implements Initializable {
+
+    @FXML TextField cityTextField;
+
+    ObjectMapper jsonMapper = new ObjectMapper();
     Key key = new Key();
+
+    @FXML Text txtcountry, txttemp, txtregion;
+    @FXML Label time;
+    @FXML protected ImageView weatherIcon;
+    protected String weatherCondition;
+
+    private Logger log = LogManager.getLogger(WeatherChange.class);
     public void citySubmit(ActionEvent event) throws IOException {
+
         String city = cityTextField.getText();
 
         try {
@@ -33,52 +55,47 @@ public class WeatherChange extends PrimaryController implements Initializable {
 
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
 
-            String cleanedResponse = response.body().toString().replaceAll("[{}\\\",:/]", " " );
+            String cleanedResponse = response.body(); //String cleanedResponse = response.body().toString().replaceAll("[{}\\\",:/]", " " );
 
             if(cleanedResponse.contains("error")){
                 cleanedResponse = "City not found, please make sure you have not mistyped";
+                log.info(cleanedResponse);
                 System.err.println(cleanedResponse);
                 return;
             }
-            //System.out.println(cleanedResponse);
-            String[] cityInfoArray = cleanedResponse.split("\\s+");
-            System.out.println(Arrays.toString(cityInfoArray));
+            var jsonresp = jsonMapper.readValue(response.body(), JsonObjects.class);
+            txtregion.setText(jsonresp.getLocation().getName());
+            txtcountry.setText(jsonresp.getLocation().getCountry());
+            txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
+            time.setText(jsonresp.getLocation().getLocaltime());
 
-            String country;
-            String cityname;
-            String temp;
-            String weather;
-
-            for (int i = 0; i < cityInfoArray.length - 1; i++) {
-                if (cityInfoArray[i].equals("name")) {
-                    cityname = cityInfoArray[i + 1];
-                    //txtregion.setText(cityname);
-                }
-                if (cityInfoArray[i].equals("country")) {
-                    country = cityInfoArray[i + 1];
-                    //txtcountry.setText(country);
-                }
-                if (cityInfoArray[i].equals("temp_c")) {
-                    temp = cityInfoArray[i + 1];
-                    //txttemp.setText(temp);
-                }
-                if (cityInfoArray[i].equals("text")) {
-                    weather = cityInfoArray[i+1];
-                    System.out.println(weather);}
-
-                if (cityInfoArray[i].equals("Partly") && cityInfoArray[i+1].equals("Sunny")) {
-                    weather = cityInfoArray[i+1];
-                    System.out.println(weather);
-                    icon.setImage(new Image(getClass().getResource("/weatherIcons/sunny.gif").toString()));
-                }
-            }
+            String weatherCondition = jsonresp.getCurrent().getCondition().getText();
+            System.out.println(weatherCondition);
+            if(weatherCondition.contains("rain")){
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/rainy.gif"));
+            }else if(weatherCondition.contains("Clear")){
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/clear.gif"));
+            }else if(weatherCondition.contains("Cloudy")){
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/partlyCloudy.gif"));
+            }else if(weatherCondition.contains("thunder")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/thunder.gif"));
+            }else if(weatherCondition.contains("snow")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/snowy.gif"));
+            }else if(weatherCondition.contains("Sunny")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/sunny.gif"));
+            }else if(weatherCondition.contains("overcast")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/overcast.gif"));
+            }else if(weatherCondition.contains("wind")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/windy.gif"));
+            }else{weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/forecast.gif"));}
+            
         }catch (InterruptedException e) {
             System.err.println("Error");
         }
-
+        //neu eingegebene city in log schreiben
         try
         {
-            String filename= "src/main/java/terminkalender/weatherlog.txt";
+            String filename= "src/main/resources/weatherlog/weatherlog.txt";
             FileWriter fw = new FileWriter(filename,true); //the true will append the new data
             fw.write("\n" + city + "\n");//appends the string to the file
             fw.close();
@@ -88,26 +105,15 @@ public class WeatherChange extends PrimaryController implements Initializable {
             System.err.println("IOException: " + ioe.getMessage());
         }
     }
-
-    public void showcity(String city){
-
-
-
-
-
-
-        /*if (){
-         * show background color
-         * icon on schnee regen sonne etc
-         * grad celcius
-         * region
-         * unten rechts synchronisieren
-         * unten links stadt ändern
-         * */
+    public void cityInfo(Text txtcountry, Text txttemp, Text txtregion, Label time, ImageView weatherIcon, String weatherCondition){
+        this.txtcountry = txtcountry;
+        this.txttemp = txttemp;
+        this.txtregion = txtregion;
+        this.time = time;
+        this.weatherIcon = weatherIcon;
+        this.weatherCondition = weatherCondition;
     }
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        System.out.println("in weather change");
-    }
+      }
 }
