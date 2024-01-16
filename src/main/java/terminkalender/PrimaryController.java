@@ -7,8 +7,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -85,6 +83,23 @@ public class PrimaryController implements Initializable {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+
+    @FXML
+    void openChat(MouseEvent event) {
+
+        log.info("Chat wurde geöffnet");
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/chatWindow.fxml"));
+            Node page2 = loader.load();
+            view.setCenter(page2);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 
 
@@ -177,6 +192,7 @@ public class PrimaryController implements Initializable {
     void closeApp(MouseEvent event) {
 
         log.info("Anwendung wurde geschlossen.");
+
         Platform.exit();
     }
     @FXML

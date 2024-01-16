@@ -1,9 +1,7 @@
 package terminkalender;
 
 import javafx.scene.layout.BorderPane;
-import terminkalender.PrimaryController;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.layout.AnchorPane;
 
 import java.io.IOException;
 import java.util.Objects;
