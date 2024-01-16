@@ -1,15 +1,11 @@
 package terminkalender;
 
-
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -21,6 +17,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
@@ -28,30 +25,41 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 import java.util.ResourceBundle;
-
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class PrimaryController implements Initializable {
 
+    ObjectMapper jsonMapper = new ObjectMapper();
     Key key = new Key();
     private Logger log = LogManager.getLogger(PrimaryController.class);
 
     @FXML protected ImageView closeButton;
-    @FXML protected Button close;
-    @FXML protected ImageView icon, minimizeIcon;
+    @FXML protected ImageView weatherIcon;
+    @FXML protected ImageView minimizeIcon;
     @FXML protected Text txtcountry, txttemp, txtregion;
     @FXML protected BorderPane view;
+    @FXML protected Label time;
 
-    String defaultCity;
-    @FXML public void close(ActionEvent event){
-        Stage stage = (Stage) close.getScene().getWindow();
-            stage.close();
+    protected String defaultCity;
+    protected double ScreenPositionX;
+    protected double ScreenPositionY;
+    @FXML
+    void borderpane_dragged(MouseEvent event) { //ermöglich das Verschieben des Fensters
+        Stage stage = (Stage) view.getScene().getWindow();
+        stage.setY(event.getScreenY() - ScreenPositionY);
+        stage.setX(event.getScreenX() - ScreenPositionX);
+    }
+    @FXML
+    void borderpane_pressed(MouseEvent event) { //gibt uns die Koordinaten des Zeigers
+        ScreenPositionX = event.getSceneX();
+        ScreenPositionY = event.getSceneY();
     }
     @FXML
     public void viewNote(MouseEvent mouseEvent) {
-        log.info("Notiz fenster aufgerufen!");
+        log.info("Notizfenster aufgerufen!");
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/noteWindow.fxml"));
             Node page2 = loader.load();
@@ -61,15 +69,36 @@ public class PrimaryController implements Initializable {
             e.printStackTrace();
         }
     }
+
+
+
+    @FXML
+    void openChat(MouseEvent event) {
+
+        log.info("Chat wurde geöffnet");
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/chatWindow.fxml"));
+            Node page2 = loader.load();
+            view.setCenter(page2);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
     @FXML
     public void changeCityButton(MouseEvent mouseEvent) {
-        log.info("Change City von Seite");
+        log.info("Change City Scene opened");
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/changeCity.fxml"));
-            //Scene scene = new Scene(loader.load());
             Node page = loader.load();
             view.setCenter(page);
+
+            WeatherChange controller = loader.getController(); //var controller = (WeatherChange)loader.getController();
+            controller.cityInfo(txtcountry, txttemp, txtregion, time, weatherIcon, controller.weatherCondition);
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -87,11 +116,16 @@ public class PrimaryController implements Initializable {
         }
     }
 
+    public void readCity() throws IOException { //reads the last entered city in weatherlog.txt
 
-    public void sync() throws IOException {
+        Random generator = new Random();
+        String[] randomCityList = {"berlin", "paris", "amsterdam", "barcelona", "lissabon", "brüssel", "tirana", "sofia"
+                , "kopenhagen", "athen", "istanbul", "helsinki", "stockholm", "london"}; //Liste einiger Hauptstädte Europas
+        int randomCity = generator.nextInt(randomCityList.length); //ermöglicht Auswahl eines Zufallsindexes aus dem randomCityList array
 
-        List<String> listOfStrings = new ArrayList<String>();
+        List<String> listOfStrings = new ArrayList<>();
         String filename = "src/main/resources/weatherlog/weatherlog.txt";
+
         BufferedReader reader = new BufferedReader(new FileReader(filename));
         String line = reader.readLine();
 
@@ -100,10 +134,23 @@ public class PrimaryController implements Initializable {
             line = reader.readLine();
         }
         String[] lastCityInTxt = listOfStrings.toArray(new String[0]);
-        defaultCity = lastCityInTxt[lastCityInTxt.length - 1];
+        if(listOfStrings.size() == 0){
+            defaultCity = randomCityList[randomCity];
+            //wenn die weatherlog.txt leer ist, dann soll zufällig eine Stadt für die Wetterinformation ausgewählt und angezeigt werden
+            try
+            {
+                FileWriter fw = new FileWriter("src/main/resources/weatherlog/weatherlog.txt",true); //the true will append the new data
+                fw.write("\n" + defaultCity + "\n");
+                fw.close();
+            }
+            catch(IOException ioe)
+            {   System.err.println("IOException: " + ioe.getMessage()); }
+        }else{
+            defaultCity = lastCityInTxt[lastCityInTxt.length - 1]; //ansonsten letzten Wert in der weatherlog.txt auslesen und anzeigen
+        }
     }
 
-    public void findcity() throws IOException {
+    public void displayCityData() throws IOException {
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create("https://weatherapi-com.p.rapidapi.com/current.json?q=" + defaultCity))
@@ -114,61 +161,35 @@ public class PrimaryController implements Initializable {
 
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
 
-            String cleanedResponse = response.body().toString().replaceAll("[{}\\\",:/]", " ");
+            var jsonresp = jsonMapper.readValue(response.body(), JsonObjects.class);
+            System.out.println(response.body());
 
-            if (cleanedResponse.contains("error")) {
-                cleanedResponse = "City not found, please make sure you have not mistyped";
-                System.err.println(cleanedResponse);
-                return;
-            }
-            System.out.println(cleanedResponse);
+            log.info("All city information provided by API request" + response.body());
+            txtregion.setText(jsonresp.getLocation().getName());
+            txtcountry.setText(jsonresp.getLocation().getCountry());
+            txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
+            time.setText(jsonresp.getLocation().getLocaltime());
 
-            String[] cityInfoArray = cleanedResponse.split("\\s+");
-            System.out.println(Arrays.toString(cityInfoArray));
+            String weatherCondition = jsonresp.getCurrent().getCondition().getText();
+            System.out.println(weatherCondition);
+                    if(weatherCondition.contains("rain")){
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/rainy.gif"));
+                    }else if(weatherCondition.contains("Clear")){
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/clear.gif"));
+                    }else if(weatherCondition.contains("Cloudy")){
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/partlyCloudy.gif"));
+                    }else if(weatherCondition.contains("thunder")) {
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/thunder.gif"));
+                    }else if(weatherCondition.contains("snow")) {
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/snowy.gif"));
+                    }else if(weatherCondition.contains("Sunny")) {
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/sunny.gif"));
+                    }else if(weatherCondition.contains("overcast")) {
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/overcast.gif"));
+                    }else if(weatherCondition.contains("wind")) {
+                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/windy.gif"));
+                    }else{weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/forecast.gif"));}
 
-            String country;
-            String cityname;
-            String temp;
-            String weather;
-
-            for (int i = 0; i < cityInfoArray.length - 1; i++) {
-                if (cityInfoArray[i].equals("name")) {
-                    cityname = cityInfoArray[i + 1];
-                    txtregion.setText(cityname);
-                }
-                if (cityInfoArray[i].equals("country")) {
-                    country = cityInfoArray[i + 1];
-                    txtcountry.setText(country);
-                }
-                if (cityInfoArray[i].equals("temp_c")) {
-                    temp = cityInfoArray[i + 1];
-                    txttemp.setText(temp);
-                }
-                if (cityInfoArray[i].equals("text")) {
-                    weather = cityInfoArray[i+1];
-                    System.out.println(weather);}
-
-                if (cityInfoArray[i].equals("Partly") && cityInfoArray[i+1].equals("Sunny")) {
-                    weather = cityInfoArray[i+1];
-                    System.out.println(weather);
-                    icon.setImage(new Image(getClass().getResource("/weatherIcons/sunny.gif").toString()));
-                }
-                /*
-//clear, partly cloudy, partly
-
-
-                if (cityInfoArray[i].equals("text") && cityInfoArray[i+1].equals("Sunny")) {
-                    weather = cityInfoArray[i+1];
-                    System.out.println(weather);
-                    icon.setImage(new Image(getClass().getResource("/weatherIcons/sunny.gif").toString()));
-                }
-                else if (cityInfoArray[i].equals("text") && cityInfoArray[i+1].equals("Sunny")) {
-                    weather = cityInfoArray[i+1];
-                    System.out.println(weather);
-                    icon.setImage(new Image(getClass().getResource("/weatherIcons/sunny.gif").toString()));
-                    break;
-                }*/
-            }
         } catch (InterruptedException e) {
             System.err.println("Error");
         }
@@ -186,11 +207,12 @@ public class PrimaryController implements Initializable {
         stage.setIconified(true);
         log.info("Anwendung wurde minimiert.");
     }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
-            sync();
-            findcity();
+            readCity();
+            displayCityData();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
