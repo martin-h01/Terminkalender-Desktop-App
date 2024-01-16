@@ -9,6 +9,7 @@ module com.example.terminkalender {
     requires java.net.http;
     requires java.sql;
     requires org.postgresql.jdbc;
+    requires com.fasterxml.jackson.databind;
 
     opens terminkalender to javafx.fxml;
     exports terminkalender;
