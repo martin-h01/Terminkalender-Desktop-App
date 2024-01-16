@@ -10,5 +10,7 @@ module com.example.terminkalender {
 
     opens terminkalender to javafx.fxml;
     exports terminkalender;
+    exports Controller;
+    opens Controller to javafx.fxml;
 
 }

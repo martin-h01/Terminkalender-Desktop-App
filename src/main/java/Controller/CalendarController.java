@@ -1,24 +1,18 @@
-package terminkalender;
+package Controller;
 
 
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import terminkalender.CalendarActivity;
 
 import java.io.*;
 import java.net.URL;
@@ -35,7 +29,6 @@ public class CalendarController implements Initializable {
     ZonedDateTime dateFocus;
     ZonedDateTime today = ZonedDateTime.now();
 
-    File activitiesFile = new File("\\activities.dat");
     Map<Integer, List<CalendarActivity>> activitiesMap = new HashMap<>();
 
 
@@ -156,7 +149,8 @@ public class CalendarController implements Initializable {
     }
 
     private Map<Integer, List<CalendarActivity>> loadActivitiesFromFile() {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("C:\\Users\\Adrian\\IdeaProjects\\terminkalender\\src\\main\\java\\terminkalender\\activities.dat"))) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("src/main/java/terminkalender/activities.dat"))) {
+
             log.info("Loaded activities from file");
             return (Map<Integer, List<CalendarActivity>>) ois.readObject();
         } catch (IOException | ClassNotFoundException e) {
@@ -167,7 +161,7 @@ public class CalendarController implements Initializable {
 
 
     private void saveActivitiesToFile(Map<Integer, List<CalendarActivity>> calendarActivityMap) {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("C:\\Users\\Adrian\\IdeaProjects\\terminkalender\\src\\main\\java\\terminkalender\\activities.dat"))) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("src/main/java/terminkalender/activities.dat"))) {
             log.info("Saved activities to file");
             oos.writeObject(calendarActivityMap);
         } catch (IOException e) {
@@ -205,7 +199,6 @@ public class CalendarController implements Initializable {
             Text moreActivities = new Text("...");
             calendarActivityBox.getChildren().add(moreActivities);
 
-            moreActivities.setOnMouseClicked(mouseEvent -> showAllActivitiesDialog(calendarActivities));
         }
 
         calendarActivityBox.setTranslateY((rectangleHeight / 2) * 0.20);
@@ -214,6 +207,7 @@ public class CalendarController implements Initializable {
         calendarActivityBox.setStyle("-fx-background-color:GRAY");
 
         stackPane.setOnMouseClicked(mouseEvent -> showAllActivitiesDialog(calendarActivities));
+        log.info("Clicked on text activity window");
         stackPane.getChildren().add(calendarActivityBox);
     }
 
@@ -315,6 +309,7 @@ public class CalendarController implements Initializable {
         monthCombo();
         yearCombo();
         handleDateSelection();
+        System.out.println("Current Working Directory: " + System.getProperty("user.dir"));
 
 
         // Perform any necessary operations with the loaded activities map
