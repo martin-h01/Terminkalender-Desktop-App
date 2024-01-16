@@ -33,9 +33,11 @@ public class CalendarController implements Initializable {
     private static Logger log = LogManager.getLogger(CalendarController.class);
 
     ZonedDateTime dateFocus;
-    ZonedDateTime today;
+    ZonedDateTime today = ZonedDateTime.now();
 
-    Map<Integer, List<CalendarActivity>> activitiesMap;
+    File activitiesFile = new File("\\activities.dat");
+    Map<Integer, List<CalendarActivity>> activitiesMap = new HashMap<>();
+
 
     @FXML
     private Label CalendarLabel = new Label();
@@ -53,55 +55,50 @@ public class CalendarController implements Initializable {
     private HBox Hbox;
 
 
-
-
-
-    private void monthCombo(){
-        // Populate months in the ComboBox
-        List<String> monthNames = Arrays.stream(Month.values())
-                .map(Month::toString)
-                .collect(Collectors.toList());
-
+    private void monthCombo() {
+        List<String> monthNames = Arrays.stream(Month.values()).map(Month::toString).collect(Collectors.toList());
         monthCombo.getItems().addAll(monthNames);
-        log.info("Populate months in the ComboBox: " + monthNames);
-
-        // Set default value to the current month
+        log.info("Populated months in the ComboBox: " + monthNames);
         monthCombo.setValue(ZonedDateTime.now().format(DateTimeFormatter.ofPattern("MMMM", Locale.ENGLISH)));
+        log.info("Set default month value");
     }
 
 
-    private void yearCombo(){
-        // Populate years in the ComboBox (adjust the range as needed)
+    private void yearCombo() {
         int currentYear = LocalDate.now().getYear();
         yearCombo.getItems().addAll(currentYear - 1, currentYear, currentYear + 1, currentYear + 2, currentYear + 3);
-
-        // Set default value to the current year
         yearCombo.setValue(currentYear);
-
+        log.info("Set default year value");
     }
 
 
     private void drawCalendar() {
         // Clear existing content in the calendar
         calendar.getChildren().clear();
-
-        //
+        log.info("cleared calendar");
+        //Calendar Constraints
         double calendarWidth = calendar.getPrefWidth();
         double calendarHeight = calendar.getPrefHeight();
         double strokeWidth = 1;
         double spacingH = calendar.getHgap();
         double spacingV = calendar.getVgap();
 
-        //List of activities for a given month
-       /* Map<Integer, List<CalendarActivity>> calendarActivityMap = getCalendarActivitiesMonth(dateFocus );*/
+
+        // List of activities for a given month
+        List<CalendarActivity> calendarActivities = getCalendarActivitiesMonth(dateFocus);
+        log.info("Calendar Activities for " + dateFocus.getMonth());
+        log.info(calendarActivities);
 
         // Get the maximum number of days in the selected month
-        int daysInMonth = dateFocus.getMonth().length(dateFocus.toLocalDate().isLeapYear());
-        log.info("daysInMonth:"+ daysInMonth);
+        int monthMaxDate = dateFocus.getMonth().length(dateFocus.toLocalDate().isLeapYear());
+        log.info("daysInMonth:" + monthMaxDate);
 
         // Get the day of the week for the first day of the month
         int startDayOfWeek = dateFocus.getDayOfWeek().getValue();
-        log.info("startDayOfWeek:"+ startDayOfWeek);
+        log.info("startDayOfWeek:" + startDayOfWeek);
+
+
+        int dateOffset = ZonedDateTime.of(dateFocus.getYear(), dateFocus.getMonthValue(), 1, 0, 0, 0, 0, dateFocus.getZone()).getDayOfWeek().getValue();
 
 
         // Create a grid to represent the calendar days
@@ -129,24 +126,26 @@ public class CalendarController implements Initializable {
                 GridPane.setConstraints(stackPane, j, i);
 
 
-                // Display day numbers inside the rectangles
-                int dayNumber = i * 7 + j - startDayOfWeek + 2;
-                if (dayNumber >= 1 && dayNumber <= daysInMonth) {
-                    Text text = new Text(String.valueOf(dayNumber));
-                    // Set padding around the Text element
-                    StackPane.setMargin(text, new Insets(5, 5, 5, 5));
-                    StackPane.setAlignment(text, Pos.TOP_RIGHT);
+                int calculatedDate = (j + 1) + (7 * i);
+                if (calculatedDate > dateOffset) {
+                    int currentDate = calculatedDate - dateOffset;
+                    if (currentDate <= monthMaxDate) {
+                        Text date = new Text(String.valueOf(currentDate));
+                        double textTranslationY = -(rectangleHeight / 2) * 0.75;
+                        date.setTranslateY(textTranslationY);
+                        stackPane.getChildren().add(date);
 
-                    // Check if the current day is today and set a different border color
-                    ZonedDateTime today = ZonedDateTime.now();
-                    ZonedDateTime currentDate = ZonedDateTime.of(dateFocus.getYear(), dateFocus.getMonthValue(), dayNumber, 0, 0, 0, 0, ZoneId.systemDefault());
-                    if (today.toLocalDate().isEqual(currentDate.toLocalDate())) {
-                        rectangle.setStroke(Color.RED); // You can use any color you prefer
-                    } else {
-                        rectangle.setStroke(Color.BLACK);
+                        // Use the calendarActivities directly
+                        List<CalendarActivity> activitiesForDate = calendarActivities.stream().filter(activity -> activity.getDate().getDayOfMonth() == currentDate).collect(Collectors.toList());
+
+                        if (!activitiesForDate.isEmpty()) {
+                            createCalendarActivity(activitiesForDate, rectangleHeight, rectangleWidth, stackPane);
+                        }
+                    }
+                    if (today.getYear() == dateFocus.getYear() && today.getMonth() == dateFocus.getMonth() && today.getDayOfMonth() == currentDate) {
+                        rectangle.setStroke(Color.BLUE);
                     }
 
-                    stackPane.getChildren().add(text);
                 }
 
                 // Add the stackPane to the calendar
@@ -155,8 +154,10 @@ public class CalendarController implements Initializable {
 
         }
     }
+
     private Map<Integer, List<CalendarActivity>> loadActivitiesFromFile() {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("activities.dat"))) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("C:\\Users\\Adrian\\IdeaProjects\\terminkalender\\src\\main\\java\\terminkalender\\activities.dat"))) {
+            log.info("Loaded activities from file");
             return (Map<Integer, List<CalendarActivity>>) ois.readObject();
         } catch (IOException | ClassNotFoundException e) {
             log.error("Error loading activities from file", e);
@@ -165,10 +166,9 @@ public class CalendarController implements Initializable {
     }
 
 
-
-
     private void saveActivitiesToFile(Map<Integer, List<CalendarActivity>> calendarActivityMap) {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("activities.dat"))) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("C:\\Users\\Adrian\\IdeaProjects\\terminkalender\\src\\main\\java\\terminkalender\\activities.dat"))) {
+            log.info("Saved activities to file");
             oos.writeObject(calendarActivityMap);
         } catch (IOException e) {
             log.error("Error saving activities to file", e);
@@ -177,56 +177,128 @@ public class CalendarController implements Initializable {
 
     private Map<Integer, List<CalendarActivity>> createCalendarMap(List<CalendarActivity> calendarActivities) {
         Map<Integer, List<CalendarActivity>> calendarActivityMap = new HashMap<>();
-
-        for (CalendarActivity activity: calendarActivities) {
+        for (CalendarActivity activity : calendarActivities) {
             int activityDate = activity.getDate().getDayOfMonth();
-            if(!calendarActivityMap.containsKey(activityDate)){
-                calendarActivityMap.put(activityDate, List.of(activity));
-            } else {
-                List<CalendarActivity> OldListByDate = calendarActivityMap.get(activityDate);
-
-                List<CalendarActivity> newList = new ArrayList<>(OldListByDate);
-                newList.add(activity);
-                calendarActivityMap.put(activityDate, newList);
-            }
+            calendarActivityMap.computeIfAbsent(activityDate, k -> new ArrayList<>()).add(activity);
         }
-        return  calendarActivityMap;
+        log.info("Created calendar map");
+        return calendarActivityMap;
     }
+
 
     private void createCalendarActivity(List<CalendarActivity> calendarActivities, double rectangleHeight, double rectangleWidth, StackPane stackPane) {
         VBox calendarActivityBox = new VBox();
-        for (int k = 0; k < calendarActivities.size(); k++) {
-            if(k >= 2) {
-                Text moreActivities = new Text("...");
-                calendarActivityBox.getChildren().add(moreActivities);
-                moreActivities.setOnMouseClicked(mouseEvent -> {
-                    //On ... click print all activities for given date
-                    System.out.println(calendarActivities);
-                });
-                break;
-            }
+        int maxActivitiesToShow = 2;
+        int activitiesToShow = Math.min(maxActivitiesToShow, calendarActivities.size());
+
+        for (int k = 0; k < activitiesToShow; k++) {
             Text text = new Text(calendarActivities.get(k).getName() + ", " + calendarActivities.get(k).getDate().toLocalTime());
             calendarActivityBox.getChildren().add(text);
+
             text.setOnMouseClicked(mouseEvent -> {
-                //On Text clicked
-                System.out.println(text.getText());
+                // On Text clicked
+                log.info("Clicked on text: " + text.getText());
             });
         }
+
+        if (calendarActivities.size() > maxActivitiesToShow) {
+            Text moreActivities = new Text("...");
+            calendarActivityBox.getChildren().add(moreActivities);
+
+            moreActivities.setOnMouseClicked(mouseEvent -> showAllActivitiesDialog(calendarActivities));
+        }
+
         calendarActivityBox.setTranslateY((rectangleHeight / 2) * 0.20);
         calendarActivityBox.setMaxWidth(rectangleWidth * 0.8);
         calendarActivityBox.setMaxHeight(rectangleHeight * 0.65);
         calendarActivityBox.setStyle("-fx-background-color:GRAY");
+
+        stackPane.setOnMouseClicked(mouseEvent -> showAllActivitiesDialog(calendarActivities));
         stackPane.getChildren().add(calendarActivityBox);
     }
 
-    private Map<Integer, List<CalendarActivity>> getCalendarActivitiesMonth(ZonedDateTime dateFocus) {
-        List<CalendarActivity> calendarActivities = new ArrayList<>();
-        int year = dateFocus.getYear();
-        int month = dateFocus.getMonth().getValue();
-        return createCalendarMap(calendarActivities);
+
+    private void showAllActivitiesDialog(List<CalendarActivity> calendarActivities) {
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("All Activities for the Day");
+        dialog.setHeaderText("All activities for the selected day:");
+
+        VBox content = new VBox();
+        content.setSpacing(10);
+
+        List<CheckBox> checkBoxes = new ArrayList<>();
+
+        for (CalendarActivity activity : calendarActivities) {
+            CheckBox checkBox = new CheckBox(activity.getName() + ", " + activity.getDate().toLocalTime());
+            checkBoxes.add(checkBox);
+            content.getChildren().add(checkBox);
+        }
+
+        ButtonType deleteButton = new ButtonType("Delete", ButtonBar.ButtonData.OK_DONE);
+        ButtonType closeButton = new ButtonType("Close", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(deleteButton, closeButton);
+
+        dialog.getDialogPane().setContent(content);
+
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == deleteButton) {
+                // Handle Delete button click
+                handleDeleteActivities(checkBoxes, calendarActivities);
+            }
+            return null;
+        });
+
+        dialog.showAndWait();
     }
 
-        // Helper method to get the month number from its name
+    private void handleDeleteActivities(List<CheckBox> checkBoxes, List<CalendarActivity> calendarActivities) {
+        Iterator<CheckBox> checkBoxIterator = checkBoxes.iterator();
+        Iterator<CalendarActivity> activityIterator = calendarActivities.iterator();
+
+        while (checkBoxIterator.hasNext() && activityIterator.hasNext()) {
+            CheckBox checkBox = checkBoxIterator.next();
+            CalendarActivity activity = activityIterator.next();
+
+            if (checkBox.isSelected()) {
+                // Remove the activity if the checkbox is selected
+                removeActivityFromMap(activity);
+            }
+        }
+
+        // Redraw the calendar after removing activities
+        drawCalendar();
+    }
+
+    private void removeActivityFromMap(CalendarActivity activity) {
+        int month = activity.getDate().getMonthValue();
+        List<CalendarActivity> activitiesForDay = activitiesMap.get(month);
+
+        if (activitiesForDay != null) {
+            activitiesForDay.remove(activity);
+
+            // Save activities map to file after removing an activity
+            saveActivitiesToFile(activitiesMap);
+
+            // Update the activitiesMap with the modified list
+            activitiesMap.put(month, activitiesForDay);
+            log.info(activitiesMap.toString());
+        }
+    }
+
+
+    /**
+     * @param dateFocus current Date selected
+     * @return list with activities from the selected date
+     */
+    private List<CalendarActivity> getCalendarActivitiesMonth(ZonedDateTime dateFocus) {
+        int selectedMonth = dateFocus.getMonthValue();
+
+
+        return activitiesMap.getOrDefault(selectedMonth, new ArrayList<>());
+    }
+
+
+    // Helper method to get the month number from its name
     private int getMonthNumber(String monthName) {
         // Convert the month name to uppercase
         String uppercaseMonthName = monthName.toUpperCase();
@@ -238,28 +310,31 @@ public class CalendarController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        // Load activities map from file during initialization
+        activitiesMap = loadActivitiesFromFile();
         monthCombo();
         yearCombo();
         handleDateSelection();
-        drawCalendar();
 
-        // Load activities map from file during initialization
-        activitiesMap = loadActivitiesFromFile();
+
         // Perform any necessary operations with the loaded activities map
     }
 
-        @FXML
+    @FXML
     public void handleDateSelection() {
         // Get the selected month and year from ComboBoxes
         String selectedMonth = monthCombo.getValue();
         int selectedYear = yearCombo.getValue();
 
-
+        // Use the correct order for month, day, and year
         dateFocus = ZonedDateTime.of(selectedYear, getMonthNumber(selectedMonth), 1, 0, 0, 0, 0, ZoneId.systemDefault());
-        log.info("dateFocus:"+ dateFocus);
+        log.info("dateFocus:" + dateFocus);
+
         // Create a formatted string to display
         String formattedDate = String.format("%s %d", selectedMonth, selectedYear);
         CalendarLabel.setText(formattedDate);
+
+        // Pass the appropriate calendarActivityMap to drawCalendar
         drawCalendar();
     }
 
@@ -272,8 +347,9 @@ public class CalendarController implements Initializable {
         dialog.setTitle("Dialog Test");
         dialog.setHeaderText("please specify");
         DialogPane dialogPane = dialog.getDialogPane();
-        dialogPane.getButtonTypes().addAll(ButtonType.OK,ButtonType.CANCEL);
-        TextField textField = new TextField("Day");
+        dialogPane.getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+        TextField textField = new TextField();
+        textField.setPromptText("Enter Activity");
         DatePicker datePicker = new DatePicker(dateFocus.toLocalDate());
 
         //Comboboxes to pick a time
@@ -281,29 +357,34 @@ public class CalendarController implements Initializable {
         ComboBox<Integer> minuteCombo = new ComboBox();
 
         //Populate Comboboxes for Time
-        for (int i = 0; i < 24 ; i++) {
+        for (int i = 0; i < 24; i++) {
             hourCombo.getItems().add(i);
         }
-        for (int i = 0; i < 60 ; i++) {
+        for (int i = 0; i < 60; i++) {
             minuteCombo.getItems().add(i);
         }
         //set Value to current Time
         hourCombo.setValue(LocalTime.now().getHour());
-       minuteCombo.setValue(LocalTime.now().getMinute());
+        minuteCombo.setValue(LocalTime.now().getMinute());
 
-       //add Content to dialogPane
-        dialogPane.setContent(new VBox(8,textField,datePicker,hourCombo,minuteCombo));
+        //add Content to dialogPane
+        dialogPane.setContent(new VBox(8, textField, datePicker, hourCombo, minuteCombo));
 
         //Converts Data to Activity Object on press of the Ok button
         dialog.setResultConverter((ButtonType button) -> {
             if (button == ButtonType.OK) {
                 LocalDate date = datePicker.getValue();
-                LocalTime time = LocalTime.of(hourCombo.getValue(),minuteCombo.getValue());
+                LocalTime time = LocalTime.of(hourCombo.getValue(), minuteCombo.getValue());
 
-                LocalDateTime localDateTime = LocalDateTime.of(date,time);
-              ZonedDateTime dateTime = ZonedDateTime.of(localDateTime,ZoneId.systemDefault());
+                LocalDateTime localDateTime = LocalDateTime.of(date, time);
+                ZonedDateTime dateTime = ZonedDateTime.of(localDateTime, ZoneId.systemDefault());
 
-              CalendarActivity activity = new CalendarActivity(dateTime,textField.getText());
+                CalendarActivity activity = new CalendarActivity(dateTime, textField.getText());
+
+                // Add the activity to the map
+                addActivityToMap(activity);
+
+                log.info("Added activity: " + activity);
 
                 log.info(activity);
                 return activity;
@@ -313,18 +394,34 @@ public class CalendarController implements Initializable {
         });
 
         Optional<CalendarActivity> optionalCalendarActivity = dialog.showAndWait();
-        optionalCalendarActivity.ifPresent((CalendarActivity activity)->{
-            log.info(activity.getName(),activity.getDate());
+        optionalCalendarActivity.ifPresent((CalendarActivity activity) -> {
+            log.info("optional= " + activity.toString());
         });
 
 
-
-
-
-        }
-
-
     }
+
+    private void addActivityToMap(CalendarActivity activity) {
+        int month = activity.getDate().getMonthValue();
+
+        List<CalendarActivity> activitiesForDay = activitiesMap.computeIfAbsent(month, k -> new ArrayList<>());
+
+        // Add the new activity to the list
+        activitiesForDay.add(activity);
+
+        // Save activities map to file after adding a new activity
+        saveActivitiesToFile(activitiesMap);
+
+        // Update the activitiesMap with the modified list
+        activitiesMap.put(month, activitiesForDay);
+        log.info(activitiesMap.toString());
+
+        // Pass the appropriate calendarActivityMap to drawCalendar
+        drawCalendar();
+    }
+
+
+}
 
 
 

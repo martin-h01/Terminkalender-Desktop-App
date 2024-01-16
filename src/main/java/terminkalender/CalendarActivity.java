@@ -1,11 +1,12 @@
 package terminkalender;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 
-public class CalendarActivity {
+public class CalendarActivity implements Serializable {
     private ZonedDateTime date;
     private String name;
 
@@ -14,7 +15,6 @@ public class CalendarActivity {
         this.date = date;
         this.name = name;
     }
-
 
 
     public ZonedDateTime getDate() {
@@ -30,13 +30,12 @@ public class CalendarActivity {
     }
 
 
-
     @Override
     public String toString() {
         return "CalendarActivitiy{" +
-                "date=" + date +
-                ", name='" + name + '\'' +
-                ", serviceNo= " +
-                "}";
+                "date= " + date.getDayOfMonth() + "," + date.getMonth() + "," + date.getYear()
+                + " Name= " + name;
+
     }
 }
+
