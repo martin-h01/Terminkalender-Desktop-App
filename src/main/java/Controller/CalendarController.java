@@ -73,7 +73,7 @@ public class CalendarController implements Initializable {
         //Calendar Constraints
         double calendarWidth = calendar.getPrefWidth();
         double calendarHeight = calendar.getPrefHeight();
-        double strokeWidth = 1;
+        double strokeWidth = 1 ;
         double spacingH = calendar.getHgap();
         double spacingV = calendar.getVgap();
 
@@ -99,23 +99,20 @@ public class CalendarController implements Initializable {
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 7; j++) {
                 StackPane stackPane = new StackPane();
+
+
                 Rectangle rectangle = new Rectangle();
-
-
-                // Calculate the width and height for each rectangle
-                double rectangleWidth = (calendarWidth / 7) - strokeWidth - spacingH;
-                double rectangleHeight = (calendarHeight / 6) - strokeWidth - spacingV;
-
-                // Set the size of the rectangle
-                rectangle.setWidth(rectangleWidth);
-                rectangle.setHeight(rectangleHeight);
-                //Style rectangle
                 rectangle.setFill(Color.TRANSPARENT);
                 rectangle.setStroke(Color.BLACK);
                 rectangle.setStrokeWidth(strokeWidth);
-                // Add the rectangle to the stackPane
+                double rectangleWidth =(calendarWidth/7) - strokeWidth - spacingH;
+                rectangle.setWidth(rectangleWidth);
+                double rectangleHeight = (calendarHeight/6) - strokeWidth - spacingV;
+                rectangle.setHeight(rectangleHeight);
 
                 stackPane.getChildren().add(rectangle);
+
+
 
                 GridPane.setConstraints(stackPane, j, i);
 
@@ -137,7 +134,8 @@ public class CalendarController implements Initializable {
                         }
                     }
                     if (today.getYear() == dateFocus.getYear() && today.getMonth() == dateFocus.getMonth() && today.getDayOfMonth() == currentDate) {
-                        rectangle.setStroke(Color.BLUE);
+                        rectangle.setStrokeWidth(strokeWidth + 0.5);
+                        rectangle.setStroke(Color.RED);
                     }
 
                 }
@@ -335,47 +333,65 @@ public class CalendarController implements Initializable {
     }
 
 
-    @FXML
 
+
+    @FXML
     public void addCalendarActivity(ActionEvent actionEvent) {
-        //open dialog screen to input data for the Activity
+        // Open dialog screen to input data for the Activity
         Dialog<CalendarActivity> dialog = new Dialog<>();
-        dialog.setTitle("Dialog Test");
-        dialog.setHeaderText("please specify");
+        dialog.setTitle("Enter Activity");
+
         DialogPane dialogPane = dialog.getDialogPane();
         dialogPane.getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
         TextField textField = new TextField();
         textField.setPromptText("Enter Activity");
         DatePicker datePicker = new DatePicker(dateFocus.toLocalDate());
 
-        //Comboboxes to pick a time
-        ComboBox<Integer> hourCombo = new ComboBox();
-        ComboBox<Integer> minuteCombo = new ComboBox();
+        // Comboboxes to pick a time
+        ComboBox<Integer> hourCombo = new ComboBox<>();
+        ComboBox<Integer> minuteCombo = new ComboBox<>();
 
-        //Populate Comboboxes for Time
+        // Populate Comboboxes for Time
         for (int i = 0; i < 24; i++) {
             hourCombo.getItems().add(i);
         }
         for (int i = 0; i < 60; i++) {
             minuteCombo.getItems().add(i);
         }
-        //set Value to current Time
+        // Set value to current Time
         hourCombo.setValue(LocalTime.now().getHour());
         minuteCombo.setValue(LocalTime.now().getMinute());
 
-        //add Content to dialogPane
-        dialogPane.setContent(new VBox(8, textField, datePicker, hourCombo, minuteCombo));
+        // Add content to dialogPane
+        VBox content = new VBox(8, textField, datePicker);
 
-        //Converts Data to Activity Object on press of the Ok button
-        dialog.setResultConverter((ButtonType button) -> {
-            if (button == ButtonType.OK) {
+        // Place hour and minute combo boxes in the same line
+        HBox timeBox = new HBox(4, hourCombo, new Label(":"), minuteCombo);
+        content.getChildren().add(timeBox);
+
+        dialogPane.setContent(content);
+
+        // Set up custom button handling
+        Button okButton = (Button) dialogPane.lookupButton(ButtonType.OK);
+        okButton.addEventFilter(ActionEvent.ACTION, event -> {
+            String activityName = textField.getText().trim();
+            if (activityName.isEmpty()) {
+                // Show an alert or message indicating that the activity name cannot be empty
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Warning");
+                alert.setHeaderText(null);
+                alert.setContentText("Activity name cannot be empty!");
+                alert.showAndWait();
+                event.consume(); // Consume the event to prevent the dialog from closing
+            } else {
+                // Proceed with handling the OK button click
                 LocalDate date = datePicker.getValue();
                 LocalTime time = LocalTime.of(hourCombo.getValue(), minuteCombo.getValue());
 
                 LocalDateTime localDateTime = LocalDateTime.of(date, time);
                 ZonedDateTime dateTime = ZonedDateTime.of(localDateTime, ZoneId.systemDefault());
 
-                CalendarActivity activity = new CalendarActivity(dateTime, textField.getText());
+                CalendarActivity activity = new CalendarActivity(dateTime, activityName);
 
                 // Add the activity to the map
                 addActivityToMap(activity);
@@ -383,19 +399,17 @@ public class CalendarController implements Initializable {
                 log.info("Added activity: " + activity);
 
                 log.info(activity);
-                return activity;
-
             }
-            return null;
         });
 
         Optional<CalendarActivity> optionalCalendarActivity = dialog.showAndWait();
         optionalCalendarActivity.ifPresent((CalendarActivity activity) -> {
             log.info("optional= " + activity.toString());
         });
-
-
     }
+
+
+
 
     private void addActivityToMap(CalendarActivity activity) {
         int month = activity.getDate().getMonthValue();
