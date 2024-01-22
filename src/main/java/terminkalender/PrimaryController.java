@@ -10,12 +10,19 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -44,7 +51,7 @@ public class PrimaryController implements Initializable {
     @FXML protected Text txtcountry, txttemp, txtregion;
     @FXML protected BorderPane view;
 
-    @FXML protected Button darkModeButton;
+    @FXML protected ToggleButton darkModeButton;
 
 
     String defaultCity;
@@ -79,17 +86,29 @@ public class PrimaryController implements Initializable {
         }
     }
     @FXML
+    void playSound(ActionEvent event) {
+        SoundThread soundThread = new SoundThread();
+        soundThread.init("/sounds/mouseclick.mp3");
+
+        // Starte einen neuen Thread und führe die run()-Methode darin aus
+        new Thread(soundThread).start();
+    }
+
+    private boolean isDarkMode = false;
+
+    @FXML
     void toggleDarkMode(ActionEvent event) {
-        if (darkModeButton.getStyleClass().contains("dark-mode")) {
-            // Aktivieren Sie den Dark Mode
-            darkModeButton.getStyleClass().remove("dark-mode");
-            view.getStyleClass().remove("dark-mode");
+        isDarkMode = !isDarkMode; // Umschalten zwischen Dark Mode und Light Mode
+
+        if (isDarkMode) {
+            view.getStylesheets().clear(); // Lösche alle vorher geladenen Stylesheets
+            view.getStylesheets().add(getClass().getResource("/styles/mode.css").toExternalForm());
         } else {
-            // Deaktivieren Sie den Dark Mode
-            darkModeButton.getStyleClass().add("dark-mode");
-            view.getStyleClass().add("dark-mode");
+            view.getStylesheets().clear(); // Lösche alle vorher geladenen Stylesheets
+            view.getStylesheets().add(getClass().getResource("/styles/style.css").toExternalForm());
         }
     }
+
     public void openCalendar(MouseEvent mouseEvent) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/calendarWindow.fxml"));
@@ -210,3 +229,5 @@ public class PrimaryController implements Initializable {
         }
     }
 }
+
+
