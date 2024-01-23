@@ -1,7 +1,3 @@
-JavaFX Application Thread INFO  terminkalender.SoundThread - Soundfile not found at: /sounds/mouseclick.mp3
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Change City von Seite
+JavaFX Application Thread INFO  terminkalender.SoundThread - Soundfile not found at: /sounds/mouseclick.wav
 Thread-4 INFO  terminkalender.SoundThread - Music is now playing
-JavaFX Application Thread INFO  terminkalender.SoundThread - Soundfile not found at: /sounds/mouseclick.mp3
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Change City von Seite
-Thread-5 INFO  terminkalender.SoundThread - Music is now playing
 JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.
