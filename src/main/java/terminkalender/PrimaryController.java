@@ -22,6 +22,7 @@ import org.apache.logging.log4j.Logger;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.URL;
 import java.net.http.HttpClient;
@@ -81,7 +82,9 @@ public class PrimaryController implements Initializable {
     @FXML
     void playSound(ActionEvent event) {
         SoundThread soundThread = new SoundThread();
-        soundThread.init("/sounds/mouseclick.mp3");
+        soundThread.init("/sounds/mouseclick.wav");
+
+
 
         // Starte einen neuen Thread und führe die run()-Methode darin aus
         new Thread(soundThread).start();

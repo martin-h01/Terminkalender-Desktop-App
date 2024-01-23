@@ -2,11 +2,10 @@ package terminkalender;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.FloatControl;
+
+import javax.sound.sampled.*;
 import java.io.File;
+import java.io.IOException;
 
 public class SoundThread implements  Runnable{
     final static Logger logger = LogManager.getLogger(SoundThread.class);
@@ -20,19 +19,24 @@ public class SoundThread implements  Runnable{
                 AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicSource);
                 this.clip = AudioSystem.getClip();
                 this.clip.open(audioInputStream);
-                logger.info("Music was not loaded");
+                logger.info("Music loaded successfully");
 
                 // Get the volume control from the clip
                 this.volumeControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
-
             } else {
-                logger.info("Soundfile not found");
-
+                logger.info("Soundfile not found at: " + filePath);
             }
+        } catch (LineUnavailableException e) {
+            logger.error("LineUnavailableException: " + e.getMessage());
+        } catch (IOException e) {
+            logger.error("IOException: " + e.getMessage());
+        } catch (UnsupportedAudioFileException e) {
+            logger.error("UnsupportedAudioFileException: " + e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("Exception: " + e.getMessage());
         }
     }
+
 
     @Override
     public void run() {
