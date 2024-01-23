@@ -81,7 +81,7 @@ public class PrimaryController implements Initializable {
     @FXML
     void playSound(ActionEvent event) {
         SoundThread soundThread = new SoundThread();
-        soundThread.init("/sounds/mouseclick.wav");
+        soundThread.init("/sounds/mouseclick.mp3");
 
         // Starte einen neuen Thread und führe die run()-Methode darin aus
         new Thread(soundThread).start();
