@@ -7,8 +7,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.Image;
@@ -17,11 +15,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.FloatControl;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -88,7 +81,7 @@ public class PrimaryController implements Initializable {
     @FXML
     void playSound(ActionEvent event) {
         SoundThread soundThread = new SoundThread();
-        soundThread.init("/sounds/mouseclick.mp3");
+        soundThread.init("/sounds/mouseclick.wav");
 
         // Starte einen neuen Thread und führe die run()-Methode darin aus
         new Thread(soundThread).start();

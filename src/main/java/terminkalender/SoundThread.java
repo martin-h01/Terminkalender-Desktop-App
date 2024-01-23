@@ -37,10 +37,15 @@ public class SoundThread implements  Runnable{
     @Override
     public void run() {
         logger.info("Music is now playing");
-        clip.stop();
-        clip.setFramePosition(0); // setzt Wiedergabe der Audiodatei vor Start auf 0
-        clip.start();
+
+        // Überprüfen, ob der Clip bereits gestartet wurde
+        if (clip != null && !clip.isRunning()) {
+            clip.setFramePosition(0); // setzt Wiedergabe der Audiodatei vor Start auf 0
+            clip.start();
+        }
     }
+
+
 
 
     public void setVolume(float volume) {
@@ -53,6 +58,6 @@ public class SoundThread implements  Runnable{
     }
 
     public void setVolumeToDefault() {
-        setVolume(0.80f); // Setze die Lautstärke auf 25% anhand einer logarithmischen Skala
+        setVolume(0.80f);
     }
 }
