@@ -15,9 +15,9 @@ public class SoundThread implements  Runnable{
 
     public void init(InputStream inputStream) {
         try {
-            // Verwende BufferedInputStream für Markierung und Zurücksetzen
+            // Use of BufferedInputStream for mark and resolve
             BufferedInputStream bufferedInput = new BufferedInputStream(inputStream);
-            bufferedInput.mark(Integer.MAX_VALUE);  // Setze die Markierung
+            bufferedInput.mark(Integer.MAX_VALUE);  // mark
 
             AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(bufferedInput);
             this.clip = AudioSystem.getClip();
@@ -38,9 +38,9 @@ public class SoundThread implements  Runnable{
     public void run() {
         logger.info("Music is now playing");
 
-        // Überprüfen, ob der Clip bereits gestartet wurde
+        // check if clip was already startet
         if (clip != null && !clip.isRunning()) {
-            clip.setFramePosition(0); // setzt Wiedergabe der Audiodatei vor Start auf 0
+            clip.setFramePosition(0); // sets audiofile on zero before starting it
             clip.start();
         }
     }

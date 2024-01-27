@@ -44,7 +44,6 @@ public class PrimaryController implements Initializable {
     @FXML protected ImageView icon, minimizeIcon;
     @FXML protected Text txtcountry, txttemp, txtregion;
     @FXML protected BorderPane view;
-
     @FXML protected ToggleButton darkModeButton;
 
 
@@ -84,10 +83,10 @@ public class PrimaryController implements Initializable {
     void playSound(ActionEvent event) {
         SoundThread soundThread = new SoundThread();
 
-        // Lade die Sounddatei über einen InputStream
+        // load the soundfile
         InputStream input = getClass().getResourceAsStream("/sounds/mouseclick.wav");
 
-        // Starte einen neuen Thread und führe die run()-Methode darin aus
+        // start a new thread and run it
         new Thread(() -> {
             soundThread.init(input);
             soundThread.run();
@@ -105,7 +104,7 @@ public class PrimaryController implements Initializable {
             view.getStylesheets().clear(); // Delete previous Stylesheets
             view.getStylesheets().add(getClass().getResource("/styles/Darkmode.css").toExternalForm());
         } else {
-            view.getStylesheets().clear(); // Lösche alle vorher geladenen Stylesheets
+            view.getStylesheets().clear(); // Delete previous Stylesheets
             view.getStylesheets().add(getClass().getResource("/styles/Lightmode.css").toExternalForm());
         }
     }
