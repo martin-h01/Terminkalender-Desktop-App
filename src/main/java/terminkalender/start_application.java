@@ -22,7 +22,7 @@ public class start_application extends Application {
         stage.initStyle(StageStyle.UNDECORATED);
         stage.setResizable(false);
         scene.getStylesheets().addAll(
-                Objects.requireNonNull(getClass().getResource("/styles/style.css")).toExternalForm()
+                Objects.requireNonNull(getClass().getResource("/styles/Lightmode.css")).toExternalForm()
 
         );
 

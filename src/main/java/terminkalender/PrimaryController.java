@@ -79,29 +79,34 @@ public class PrimaryController implements Initializable {
             e.printStackTrace();
         }
     }
+
     @FXML
     void playSound(ActionEvent event) {
         SoundThread soundThread = new SoundThread();
-        soundThread.init("/sounds/mouseclick.wav");
 
-
+        // Lade die Sounddatei über einen InputStream
+        InputStream input = getClass().getResourceAsStream("/sounds/mouseclick.wav");
 
         // Starte einen neuen Thread und führe die run()-Methode darin aus
-        new Thread(soundThread).start();
+        new Thread(() -> {
+            soundThread.init(input);
+            soundThread.run();
+        }).start();
     }
+
 
     private boolean isDarkMode = false;
 
     @FXML
     void toggleDarkMode(ActionEvent event) {
-        isDarkMode = !isDarkMode; // Umschalten zwischen Dark Mode und Light Mode
+        isDarkMode = !isDarkMode; // change between Darkmode and Lightmode
 
         if (isDarkMode) {
-            view.getStylesheets().clear(); // Lösche alle vorher geladenen Stylesheets
-            view.getStylesheets().add(getClass().getResource("/styles/mode.css").toExternalForm());
+            view.getStylesheets().clear(); // Delete previous Stylesheets
+            view.getStylesheets().add(getClass().getResource("/styles/Darkmode.css").toExternalForm());
         } else {
             view.getStylesheets().clear(); // Lösche alle vorher geladenen Stylesheets
-            view.getStylesheets().add(getClass().getResource("/styles/style.css").toExternalForm());
+            view.getStylesheets().add(getClass().getResource("/styles/Lightmode.css").toExternalForm());
         }
     }
 

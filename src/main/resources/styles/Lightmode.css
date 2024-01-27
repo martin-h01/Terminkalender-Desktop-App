@@ -1,0 +1,32 @@
+.button{
+    -fx-visibility: 0;
+    -fx-border-color: transparent;
+    -fx-background-color: #002d40;;
+    -fx-font-family: Oswald;
+    -fx-text-fill:white;
+    -fx-font-size: 17px;
+}
+
+.button:hover{
+-fx-font-size:23px;
+}
+#UpperLeft {
+
+          -fx-background-color: #002d40;
+
+
+      }
+
+
+
+
+#Weather {
+
+                   -fx-background-color: yellow;
+
+
+               }
+ #darkModeButton {
+                                                                     -fx-background-color: #77E8FA;
+                                                                     -fx-text-fill: white;
+                                                                 }

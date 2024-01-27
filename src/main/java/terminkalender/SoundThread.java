@@ -4,38 +4,34 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import javax.sound.sampled.*;
-import java.io.File;
+import java.io.BufferedInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 
 public class SoundThread implements  Runnable{
     final static Logger logger = LogManager.getLogger(SoundThread.class);
     private Clip clip;
     private FloatControl volumeControl;
 
-    public void init(String filePath) {
+    public void init(InputStream inputStream) {
         try {
-            File musicSource = new File(filePath);
-            if (musicSource.exists()) {
-                AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicSource);
-                this.clip = AudioSystem.getClip();
-                this.clip.open(audioInputStream);
-                logger.info("Music loaded successfully");
+            // Verwende BufferedInputStream für Markierung und Zurücksetzen
+            BufferedInputStream bufferedInput = new BufferedInputStream(inputStream);
+            bufferedInput.mark(Integer.MAX_VALUE);  // Setze die Markierung
 
-                // Get the volume control from the clip
-                this.volumeControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
-            } else {
-                logger.info("Soundfile not found at: " + filePath);
-            }
-        } catch (LineUnavailableException e) {
-            logger.error("LineUnavailableException: " + e.getMessage());
-        } catch (IOException e) {
-            logger.error("IOException: " + e.getMessage());
-        } catch (UnsupportedAudioFileException e) {
-            logger.error("UnsupportedAudioFileException: " + e.getMessage());
-        } catch (Exception e) {
-            logger.error("Exception: " + e.getMessage());
+            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(bufferedInput);
+            this.clip = AudioSystem.getClip();
+            this.clip.open(audioInputStream);
+            logger.info("Music loaded successfully");
+
+            // Get the volume control from the clip
+            this.volumeControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+        } catch (LineUnavailableException | IOException | UnsupportedAudioFileException e) {
+            logger.error("Exception during audio file loading: " + e.getMessage(), e);
         }
     }
+
+
 
 
     @Override

@@ -6,9 +6,9 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="view"  maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="625.0" prefWidth="1085.0"   xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
+<BorderPane fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="625.0" prefWidth="1085.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
    <left>
-      <VBox prefHeight="626.0" prefWidth="163.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+      <VBox fx:id="UpperLeft" prefHeight="626.0" prefWidth="163.0" BorderPane.alignment="CENTER">
          <children>
             <ImageView fitHeight="130.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true">
                <VBox.margin>
@@ -18,15 +18,15 @@
                   <Image url="@../icons/kalender.png" />
                </image>
             </ImageView>
-            <Button layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onMouseClicked="#openCalendar" onAction="#playSound" prefHeight="39.0" prefWidth="163.0" text="Kalender" />
-            <Button mnemonicParsing="false" prefHeight="39.0" prefWidth="163.0" text="Home">
+            <Button layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" text="Kalender" />
+            <Button mnemonicParsing="false" onAction="#playSound" prefHeight="39.0" prefWidth="163.0" text="Home">
                <VBox.margin>
                   <Insets />
                </VBox.margin>
             </Button>
-            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#viewNote" prefHeight="39.0" prefWidth="163.0" text="Notiz" />
-            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="163.0" text="Chat" />
-            <AnchorPane  prefHeight="264.0" prefWidth="163.0" style="-fx-background-color: yellow;">
+            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#viewNote" prefHeight="39.0" prefWidth="163.0" text="Notiz" />
+            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onAction="#playSound" prefHeight="39.0" prefWidth="163.0" text="Chat" />
+            <AnchorPane fx:id="Weather" prefHeight="264.0" prefWidth="163.0">
                <children>
                   <Text fx:id="txtregion" layoutX="10.0" layoutY="172.0" strokeType="OUTSIDE" strokeWidth="0.0" text="txtregion" textAlignment="RIGHT" wrappingWidth="160.13671875">
                      <font>
@@ -54,9 +54,9 @@
       </VBox>
    </left>
    <top>
-      <Pane prefHeight="74.0" prefWidth="1022.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+      <Pane fx:id="TopPane" prefHeight="74.0" prefWidth="1022.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
          <children>
-            <ToggleButton fx:id="darkModeButton" layoutX="-10.0" layoutY="1.0"  onAction="#toggleDarkMode" text=" " />
+            <ToggleButton fx:id="darkModeButton" layoutX="957.0" layoutY="30.0" onAction="#toggleDarkMode" text="Darkmode" textFill="#111111" />
             <Label layoutX="428.0" layoutY="8.0" text="Terminkalender" textFill="WHITE">
                <font>
                   <Font size="40.0" />

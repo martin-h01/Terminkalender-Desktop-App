@@ -12,7 +12,7 @@
    <children>
       <HBox layoutX="34.0" layoutY="463.0" prefHeight="48.0" prefWidth="658.0">
          <children>
-            <Button fx:id="saveButton" mnemonicParsing="false" onMouseClicked="#saveFile" prefHeight="45.0" prefWidth="180.0" text="Speichern">
+            <Button fx:id="saveButton" mnemonicParsing="false" onMouseClicked="#saveFile"  prefHeight="45.0" prefWidth="180.0" text="Speichern">
                <HBox.margin>
                   <Insets right="30.0" />
                </HBox.margin>

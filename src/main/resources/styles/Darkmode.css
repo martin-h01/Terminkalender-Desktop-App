@@ -11,9 +11,9 @@
 .button{
              -fx-visibility: 0;
              -fx-border-color: transparent;
-             -fx-background-color: #44245E;
+             -fx-background-color: #8968CD;
              -fx-font-family: Oswald;
-             -fx-text-fill:#4aa9e0;
+             -fx-text-fill: #002d55;
              -fx-font-size: 17px;
          }
 
@@ -27,8 +27,18 @@
 .label {
     -fx-text-fill: #4aa9e0;
 }
-
+#UpperLeft {
+                            -fx-background-color:#8968CD;
+                        }
 
 .button:hover{
 -fx-font-size:23px;
 }
+ #Weather {
+                                      -fx-background-color: #4aa9e0;
+                                  }
+
+#darkModeButton {
+                                                      -fx-background-color: #8968CD;
+                                                      -fx-text-fill: #4aa9e0;
+                                                  }
