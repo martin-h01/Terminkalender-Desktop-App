@@ -1,3 +1,28 @@
-JavaFX Application Thread INFO  terminkalender.PrimaryController - All city information provided by API request{"location":{"name":"Berlin","region":"Berlin","country":"Germany","lat":52.52,"lon":13.4,"tz_id":"Europe/Berlin","localtime_epoch":1704757673,"localtime":"2024-01-09 0:47"},"current":{"last_updated_epoch":1704757500,"last_updated":"2024-01-09 00:45","temp_c":-9.0,"temp_f":15.8,"is_day":0,"condition":{"text":"Clear","icon":"//cdn.weatherapi.com/weather/64x64/night/113.png","code":1000},"wind_mph":6.9,"wind_kph":11.2,"wind_degree":50,"wind_dir":"NE","pressure_mb":1037.0,"pressure_in":30.62,"precip_mm":0.0,"precip_in":0.0,"humidity":79,"cloud":0,"feelslike_c":-14.5,"feelslike_f":6.0,"vis_km":10.0,"vis_miles":6.0,"uv":1.0,"gust_mph":10.7,"gust_kph":17.2}}
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Change City Scene opened
+JavaFX Application Thread INFO  Controller.CalendarController - Loaded activities from file
+JavaFX Application Thread INFO  Controller.CalendarController - Populated months in the ComboBox: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+JavaFX Application Thread INFO  Controller.CalendarController - Set default year value
+JavaFX Application Thread INFO  Controller.CalendarController - dateFocus:2024-01-01T00:00+01:00[Europe/Berlin]
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - Calendar Activities for JANUARY
+JavaFX Application Thread INFO  Controller.CalendarController - [CalendarActivitiy{date= 1,JANUARY,2024 Name= 123456789, CalendarActivitiy{date= 1,JANUARY,2024 Name= 1234567891, CalendarActivitiy{date= 1,JANUARY,2024 Name= 123]
+JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:31
+JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:1
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - Clicked on text activity window
+JavaFX Application Thread INFO  Controller.CalendarController - Clicked on text: 123456..., 18:22
+JavaFX Application Thread INFO  Controller.CalendarController - Saved activities to file
+JavaFX Application Thread INFO  Controller.CalendarController - {1=[CalendarActivitiy{date= 1,JANUARY,2024 Name= 1234567891, CalendarActivitiy{date= 1,JANUARY,2024 Name= 123]}
+JavaFX Application Thread INFO  Controller.CalendarController - Saved activities to file
+JavaFX Application Thread INFO  Controller.CalendarController - {1=[CalendarActivitiy{date= 1,JANUARY,2024 Name= 123]}
+JavaFX Application Thread INFO  Controller.CalendarController - Saved activities to file
+JavaFX Application Thread INFO  Controller.CalendarController - {1=[]}
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - Calendar Activities for JANUARY
+JavaFX Application Thread INFO  Controller.CalendarController - []
+JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:31
+JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:1
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Change City von Seite
 JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.
