@@ -1,0 +1,28 @@
+JavaFX Application Thread INFO  Controller.CalendarController - Loaded activities from file
+JavaFX Application Thread INFO  Controller.CalendarController - Populated months in the ComboBox: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+JavaFX Application Thread INFO  Controller.CalendarController - Set default year value
+JavaFX Application Thread INFO  Controller.CalendarController - dateFocus:2024-01-01T00:00+01:00[Europe/Berlin]
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - Calendar Activities for JANUARY
+JavaFX Application Thread INFO  Controller.CalendarController - [CalendarActivitiy{date= 1,JANUARY,2024 Name= 123456789, CalendarActivitiy{date= 1,JANUARY,2024 Name= 1234567891, CalendarActivitiy{date= 1,JANUARY,2024 Name= 123]
+JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:31
+JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:1
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - Clicked on text activity window
+JavaFX Application Thread INFO  Controller.CalendarController - Clicked on text: 123456..., 18:22
+JavaFX Application Thread INFO  Controller.CalendarController - Saved activities to file
+JavaFX Application Thread INFO  Controller.CalendarController - {1=[CalendarActivitiy{date= 1,JANUARY,2024 Name= 1234567891, CalendarActivitiy{date= 1,JANUARY,2024 Name= 123]}
+JavaFX Application Thread INFO  Controller.CalendarController - Saved activities to file
+JavaFX Application Thread INFO  Controller.CalendarController - {1=[CalendarActivitiy{date= 1,JANUARY,2024 Name= 123]}
+JavaFX Application Thread INFO  Controller.CalendarController - Saved activities to file
+JavaFX Application Thread INFO  Controller.CalendarController - {1=[]}
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  Controller.CalendarController - Calendar Activities for JANUARY
+JavaFX Application Thread INFO  Controller.CalendarController - []
+JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:31
+JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:1
+JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Change City von Seite
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.
