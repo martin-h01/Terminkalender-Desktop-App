@@ -83,10 +83,10 @@ public class PrimaryController implements Initializable {
     void playSound(ActionEvent event) {
         SoundThread soundThread = new SoundThread();
 
-        // load the soundfile
+        // Laden der Sounddatei
         InputStream input = getClass().getResourceAsStream("/sounds/mouseclick.wav");
 
-        // start a new thread and run it
+        // Starten und ausführen des neuen threads
         new Thread(() -> {
             soundThread.init(input);
             soundThread.run();
@@ -98,13 +98,13 @@ public class PrimaryController implements Initializable {
 
     @FXML
     void toggleDarkMode(ActionEvent event) {
-        isDarkMode = !isDarkMode; // change between Darkmode and Lightmode
+        isDarkMode = !isDarkMode; // Wechsel zwischen Darkmode und Lightmode
 
         if (isDarkMode) {
-            view.getStylesheets().clear(); // Delete previous Stylesheets
+            view.getStylesheets().clear();
             view.getStylesheets().add(getClass().getResource("/styles/Darkmode.css").toExternalForm());
         } else {
-            view.getStylesheets().clear(); // Delete previous Stylesheets
+            view.getStylesheets().clear();
             view.getStylesheets().add(getClass().getResource("/styles/Lightmode.css").toExternalForm());
         }
     }

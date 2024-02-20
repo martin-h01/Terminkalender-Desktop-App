@@ -54,7 +54,7 @@
       </VBox>
    </left>
    <top>
-      <Pane fx:id="TopPane" prefHeight="74.0" prefWidth="1022.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+      <Pane id="TopPane" fx:id="TopPane" prefHeight="74.0" prefWidth="1022.0"  BorderPane.alignment="CENTER">
          <children>
             <ToggleButton fx:id="darkModeButton" layoutX="957.0" layoutY="30.0" onAction="#toggleDarkMode" text="Darkmode" textFill="#111111" />
             <Label layoutX="428.0" layoutY="8.0" text="Terminkalender" textFill="WHITE">
