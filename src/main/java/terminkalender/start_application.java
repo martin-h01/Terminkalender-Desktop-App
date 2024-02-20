@@ -20,7 +20,7 @@ public class start_application extends Application{
         stage.setTitle("Terminkalender");
         stage.initStyle(StageStyle.UNDECORATED);
         stage.setResizable(false);
-        scene.getStylesheets().add(getClass().getResource("/styles/style.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("/styles/Lightmode.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
     }
