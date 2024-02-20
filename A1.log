@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 JavaFX Application Thread INFO  terminkalender.PrimaryController - All city information provided by API request{"location":{"name":"Stuttgart","region":"Baden-Wurttemberg","country":"Germany","lat":48.77,"lon":9.18,"tz_id":"Europe/Berlin","localtime_epoch":1708433469,"localtime":"2024-02-20 13:51"},"current":{"last_updated_epoch":1708433100,"last_updated":"2024-02-20 13:45","temp_c":9.0,"temp_f":48.2,"is_day":1,"condition":{"text":"Partly cloudy","icon":"//cdn.weatherapi.com/weather/64x64/day/116.png","code":1003},"wind_mph":15.0,"wind_kph":24.1,"wind_degree":300,"wind_dir":"WNW","pressure_mb":1029.0,"pressure_in":30.39,"precip_mm":0.01,"precip_in":0.0,"humidity":57,"cloud":75,"feelslike_c":7.0,"feelslike_f":44.6,"vis_km":10.0,"vis_miles":6.0,"uv":2.0,"gust_mph":19.5,"gust_kph":31.3}}
 JavaFX Application Thread INFO  terminkalender.PrimaryController - Notizfenster aufgerufen!
 JavaFX Application Thread INFO  Controller.CalendarController - Loaded activities from file
@@ -24,4 +25,6 @@ JavaFX Application Thread INFO  Controller.CalendarController - []
 JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:29
 JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:4
 JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
+=======
+>>>>>>> 160af6511a139fcdf24fc50d3fb01b0a7b8f35a0
 JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.

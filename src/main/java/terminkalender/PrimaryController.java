@@ -92,6 +92,7 @@ public class PrimaryController implements Initializable {
     public void changeCityButton(MouseEvent mouseEvent) {
         log.info("Change City Scene opened");
 
+<<<<<<< HEAD
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/changeCity.fxml"));
             Node page = loader.load();
@@ -102,6 +103,31 @@ public class PrimaryController implements Initializable {
 
         } catch (IOException e) {
             e.printStackTrace();
+=======
+        // Laden der Sounddatei
+        InputStream input = getClass().getResourceAsStream("/sounds/mouseclick.wav");
+
+        // Starten und ausführen des neuen threads
+        new Thread(() -> {
+            soundThread.init(input);
+            soundThread.run();
+        }).start();
+    }
+
+
+    private boolean isDarkMode = false;
+
+    @FXML
+    void toggleDarkMode(ActionEvent event) {
+        isDarkMode = !isDarkMode; // Wechsel zwischen Darkmode und Lightmode
+
+        if (isDarkMode) {
+            view.getStylesheets().clear();
+            view.getStylesheets().add(getClass().getResource("/styles/Darkmode.css").toExternalForm());
+        } else {
+            view.getStylesheets().clear();
+            view.getStylesheets().add(getClass().getResource("/styles/Lightmode.css").toExternalForm());
+>>>>>>> 160af6511a139fcdf24fc50d3fb01b0a7b8f35a0
         }
     }
 

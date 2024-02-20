@@ -16,6 +16,7 @@ public class SoundThread implements  Runnable{
     public void init(InputStream inputStream) {
         try {
             // Use of BufferedInputStream for mark and resolve
+            //  BufferedInputStream für mark and resolve
             BufferedInputStream bufferedInput = new BufferedInputStream(inputStream);
             bufferedInput.mark(Integer.MAX_VALUE);  // mark
 
@@ -25,6 +26,7 @@ public class SoundThread implements  Runnable{
             logger.info("Music loaded successfully");
 
             // Get the volume control from the clip
+            // Volumenkontrolle
             this.volumeControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
         } catch (LineUnavailableException | IOException | UnsupportedAudioFileException e) {
             logger.error("Exception during audio file loading: " + e.getMessage(), e);
@@ -41,6 +43,7 @@ public class SoundThread implements  Runnable{
         // check if clip was already startet
         if (clip != null && !clip.isRunning()) {
             clip.setFramePosition(0); // sets audiofile on zero before starting it
+            clip.setFramePosition(0); // Audiodatei wird vor Start auf 0 gesetzt
             clip.start();
         }
     }
