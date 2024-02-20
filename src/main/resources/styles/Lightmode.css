@@ -34,6 +34,7 @@
  }
 
  //design for the dark mode button itself
+ //Design für den darkmodebutton
  #darkModeButton {
     -fx-background-color: #77E8FA;
     -fx-text-fill: white;

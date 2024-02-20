@@ -41,6 +41,7 @@ public class SoundThread implements  Runnable{
         logger.info("Music is now playing");
 
         // check if clip was already startet
+        // Überprüfung ob der Clip schon gestartet wurde
         if (clip != null && !clip.isRunning()) {
             clip.setFramePosition(0); // sets audiofile on zero before starting it
             clip.setFramePosition(0); // Audiodatei wird vor Start auf 0 gesetzt
