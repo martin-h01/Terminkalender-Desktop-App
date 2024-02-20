@@ -62,6 +62,7 @@
       </VBox>
    </left>
    <top>
+<<<<<<< HEAD
       <Pane prefHeight="74.0" prefWidth="1022.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
 =======
       <Pane id="TopPane" fx:id="TopPane" prefHeight="74.0" prefWidth="1022.0"  BorderPane.alignment="CENTER">

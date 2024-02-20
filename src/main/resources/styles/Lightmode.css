@@ -1,7 +1,5 @@
-// This css file is for the design of the lightmode (loaded when starting the application)
 // Design des Lightmodes (wird beim starten der Applikation direkt geladen)
 
-//design for all buttons
 //Design aller Buttons
 .button{
     -fx-visibility: 0;
@@ -16,7 +14,6 @@
     -fx-font-size:23px;
 }
 
-// design for the left part of the Pane
 // Design des Rahmens
 #TopPane{
     -fx-background-color: #002d40;
@@ -27,13 +24,11 @@
     -fx-background-color: #002d40;
 }
 
-//design for the weather part
 //Design der Wetteranzeige
 #Weather {
     -fx-background-color: yellow;
  }
 
- //design for the dark mode button itself
  //Design für den darkmodebutton
  #darkModeButton {
     -fx-background-color: #77E8FA;
