@@ -17,5 +17,7 @@ module com.example.terminkalender {
     opens Backend to javafx.fxml;
     exports Controller;
     opens Controller to javafx.fxml;
+    exports WeatherJSON;
+    opens WeatherJSON to javafx.fxml;
 
 }

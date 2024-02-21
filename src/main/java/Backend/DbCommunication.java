@@ -1,6 +1,9 @@
 package Backend;
 
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.sql.*;
 
 
@@ -8,6 +11,7 @@ import java.sql.*;
 public class DbCommunication {
 
     private Connection databaseConnection;
+    private Logger log = LogManager.getLogger(DbCommunication.class);
 
     public DbCommunication(String dbname, String user, String pass) {
         setDatabaseConnection(dbname, user, pass);
@@ -19,9 +23,9 @@ public class DbCommunication {
             Class.forName("org.postgresql.Driver");
             conn = DriverManager.getConnection("jdbc:postgresql://81.169.186.129:5432/" + dbname, user, pass);
             if (conn != null) {
-                System.out.println("Verbindung zur Datenbank erfolgreich!");
+             log.info("Verbindung zur Datenbank erfolgreich!");
             } else {
-                System.out.println("Verbindung fehlgeschlagen");
+               log.info("Verbindung fehlgeschlagen");
             }
 
 
@@ -49,7 +53,7 @@ public class DbCommunication {
 
              */
         } catch (Exception e) {
-            System.out.println(e);
+          log.error(e);
         }
         this.databaseConnection = conn;
     }
@@ -84,7 +88,9 @@ public class DbCommunication {
         try {
 
             // SQL-Query zum Abrufen des Inhalts der Tabelle
-            String selectQuery = "SELECT * FROM test_chat";
+            String selectQuery = "SELECT *\n" + "FROM test_chat\n" +
+                    "WHERE datum >= NOW() - INTERVAL '24 hours'\n" +
+                    "ORDER BY datum DESC;";
             try (Statement stmt = this.databaseConnection.createStatement();
                  ResultSet rs = stmt.executeQuery(selectQuery)) {
 
@@ -101,7 +107,7 @@ public class DbCommunication {
                 }
             }
         } catch (Exception e) {
-            System.out.println(e);}
+          log.error(e);}
 
         return tableContent.toString();
     }
@@ -110,6 +116,7 @@ public class DbCommunication {
     public void insertMessage(String message) throws SQLException {
         try {
             // SQL-Query für den Insert
+            log.info("Chatnachricht wurde gesendet");
             String insertQuery = "INSERT INTO test_chat (nachricht, datum) VALUES (?, ?)";
             try (PreparedStatement preparedStatement = databaseConnection.prepareStatement(insertQuery)) {
                 preparedStatement.setString(1, message);
@@ -120,7 +127,7 @@ public class DbCommunication {
             // Nach dem Einfügen einer Nachricht aktualisiere die TextArea direkt
             //updateTextArea(dbname, user, pass);
         } catch (Exception e) {
-            System.out.println(e);
+           log.error(e);
         }
 
 

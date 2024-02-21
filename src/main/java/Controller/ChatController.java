@@ -16,14 +16,10 @@ import java.util.ResourceBundle;
 public class ChatController implements Initializable{
 
     public DbCommunication dbCommunication;
-
     String txt_message;
 
-    @FXML
-    private TextField txtfield;
-
-    @FXML
-    private TextArea txtArea;
+    @FXML private TextField txtfield;
+    @FXML private TextArea txtArea;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {

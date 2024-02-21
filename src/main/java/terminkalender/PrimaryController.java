@@ -1,5 +1,7 @@
 package terminkalender;
 
+import WeatherJSON.JsonObjects;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -28,7 +30,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.ResourceBundle;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class PrimaryController implements Initializable {
 
@@ -46,19 +47,37 @@ public class PrimaryController implements Initializable {
     protected String defaultCity;
     protected double ScreenPositionX;
     protected double ScreenPositionY;
-    @FXML
-    void borderpane_dragged(MouseEvent event) { //ermöglich das Verschieben des Fensters
-        Stage stage = (Stage) view.getScene().getWindow();
-        stage.setY(event.getScreenY() - ScreenPositionY);
-        stage.setX(event.getScreenX() - ScreenPositionX);
+
+
+    /************************************************** Navigationsleiste-Methoden ***********************************************************/
+    public void openCalendar(MouseEvent mouseEvent) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/calendarWindow.fxml"));
+            Node page2 = loader.load();
+            view.setCenter(page2);
+
+        } catch (IOException e) {
+            log.error("Öffnen des Kalenders fehlgeschlagen",e);
+        }
     }
+
     @FXML
-    void borderpane_pressed(MouseEvent event) { //gibt uns die Koordinaten des Zeigers
-        ScreenPositionX = event.getSceneX();
-        ScreenPositionY = event.getSceneY();
+    void openChat(MouseEvent event) {
+
+        log.info("Chat wurde geöffnet");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/chatWindow.fxml"));
+            Node page2 = loader.load();
+            view.setCenter(page2);
+
+        } catch (IOException e) {
+            log.error("Öffnen des Chats fehlgeschlagen",e);
+        }
+
     }
+
     @FXML
-    public void viewNote(MouseEvent mouseEvent) {
+    public void openNote(MouseEvent mouseEvent) {
         log.info("Notizfenster aufgerufen!");
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/noteWindow.fxml"));
@@ -66,32 +85,40 @@ public class PrimaryController implements Initializable {
             view.setCenter(page2);
 
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("Öffnen des Notizfensters fehlgeschlagen",e);;
         }
     }
 
-
-
     @FXML
-    void openChat(MouseEvent event) {
+    void closeApp(MouseEvent event) {
 
-        log.info("Chat wurde geöffnet");
+        log.info("Anwendung wurde geschlossen.");
+        Platform.exit();
+    }
+    @FXML
+    void minimizeApp(MouseEvent event) {
 
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/chatWindow.fxml"));
-            Node page2 = loader.load();
-            view.setCenter(page2);
+        Stage stage = (Stage) minimizeIcon.getScene().getWindow();
+        stage.setIconified(true);
+        log.info("Anwendung wurde minimiert.");
+    }
 
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
+    @FXML // Programmfenster verschiebbar
+    void borderpane_dragged(MouseEvent event) {
+        Stage stage = (Stage) view.getScene().getWindow();
+        stage.setY(event.getScreenY() - ScreenPositionY);
+        stage.setX(event.getScreenX() - ScreenPositionX);
+    }
+    @FXML // Hole Mauszeigerposition
+    void borderpane_pressed(MouseEvent event) {
+        ScreenPositionX = event.getSceneX();
+        ScreenPositionY = event.getSceneY();
     }
 
     @FXML
     public void changeCityButton(MouseEvent mouseEvent) {
-        log.info("Change City Scene opened");
 
+        log.info("Change City Scene opened");
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/changeCity.fxml"));
             Node page = loader.load();
@@ -101,20 +128,11 @@ public class PrimaryController implements Initializable {
             controller.cityInfo(txtcountry, txttemp, txtregion, time, weatherIcon, controller.weatherCondition);
 
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("Ändern der Stadt fehlgeschlagen!",e);
         }
     }
 
-    public void openCalendar(MouseEvent mouseEvent) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/calendarWindow.fxml"));
-            Node page2 = loader.load();
-            view.setCenter(page2);
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+   /*********************************************************** Wetter-API Logik ****************************************************************************/
 
     public void readCity() throws IOException { //reads the last entered city in weatherlog.txt
 
@@ -191,22 +209,10 @@ public class PrimaryController implements Initializable {
                     }else{weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/forecast.gif"));}
 
         } catch (InterruptedException e) {
-            System.err.println("Error");
+            log.error("Ausgabe der Wetterdaten fehlgeschlagen!",e);
         }
     }
-    @FXML
-    void closeApp(MouseEvent event) {
 
-        log.info("Anwendung wurde geschlossen.");
-        Platform.exit();
-    }
-    @FXML
-    void minimizeApp(MouseEvent event) {
-
-        Stage stage = (Stage) minimizeIcon.getScene().getWindow();
-        stage.setIconified(true);
-        log.info("Anwendung wurde minimiert.");
-    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {

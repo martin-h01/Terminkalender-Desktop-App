@@ -1,4 +1,4 @@
-package terminkalender;
+package WeatherJSON;
 import com.fasterxml.jackson.annotation.*;
 
 public class JsonObjects {

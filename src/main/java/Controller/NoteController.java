@@ -25,19 +25,10 @@ public class NoteController implements Initializable{
     static FileChooser fileChooser = new FileChooser();
     private String selectedFileName;
 
-    @FXML
-    private Button saveButton;
-
-    @FXML
-    private ListView<String> listNotes;
-
-    @FXML
-    private TextArea textArea;
-
-    @FXML
-    private Label counter;
-
-
+    @FXML private Button saveButton;
+    @FXML private ListView<String> listNotes;
+    @FXML private TextArea textArea;
+    @FXML private Label counter;
 
     @FXML
     public void textAreaTyped(KeyEvent event) {
@@ -65,9 +56,10 @@ public class NoteController implements Initializable{
                 // Hier wird der Inhalt der Datei in die TextArea geladen
                 String fileContent = new String(Files.readAllBytes(file.toPath()));
                 textArea.setText(fileContent);
+                log.info("Datei erforgreich importiert!");
 
             } catch (IOException ex) {
-                // log.error("Fehler beim Lesen der Datei", ex);
+                log.error("Fehler beim Lesen der Datei", ex);
             }
         }
     }
@@ -89,8 +81,9 @@ public class NoteController implements Initializable{
                 FileWriter fileWriter = new FileWriter(file);
                 fileWriter.write(textArea.getText());
                 fileWriter.close();
+
             } catch (IOException ex) {
-                //log.error("Fehler beim Speichern der Datei", ex);
+                log.error("Fehler beim Speichern der Datei", ex);
             }
         }
     }
@@ -120,6 +113,7 @@ public class NoteController implements Initializable{
                     try (FileWriter writer = new FileWriter(file)) {
                         writer.write(content);
                         listNotes.getItems().add(file.getName());
+                        log.info("Datei erfolgreich gespeichert");
                         textArea.deleteText(0,textArea.getLength()); //Eingabefeld zurücksetzen nachdem Speichern einer Datei
                     } catch (IOException e) {
                         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -212,6 +206,7 @@ public class NoteController implements Initializable{
                 listNotes.getItems().remove(selectedFileName);
                 textArea.clear();
                 saveButton.setText("Speichern");
+                log.info(selectedFileName + " Textdatei erfolgreich gelöscht");
             } catch (IOException ex) {
                 ex.printStackTrace();
 
