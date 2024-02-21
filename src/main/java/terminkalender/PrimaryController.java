@@ -47,18 +47,18 @@ public class PrimaryController implements Initializable {
     protected double ScreenPositionX;
     protected double ScreenPositionY;
     @FXML
-    void borderpane_dragged(MouseEvent event) { //ermöglich das Verschieben des Fensters
+    void borderpane_dragged(MouseEvent event) { //ermöglicht das Verschieben des Fensters
         Stage stage = (Stage) view.getScene().getWindow();
         stage.setY(event.getScreenY() - ScreenPositionY);
         stage.setX(event.getScreenX() - ScreenPositionX);
     }
     @FXML
-    void borderpane_pressed(MouseEvent event) { //gibt uns die Koordinaten des Zeigers
+    void borderpane_pressed(MouseEvent event) { //gibt die Koordinaten des Zeigers zurück
         ScreenPositionX = event.getSceneX();
         ScreenPositionY = event.getSceneY();
     }
     @FXML
-    public void viewNote(MouseEvent mouseEvent) {
+    public void viewNote(MouseEvent mouseEvent) { //öffnet das Notizfenster
         log.info("Notizfenster aufgerufen!");
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/noteWindow.fxml"));
@@ -70,10 +70,8 @@ public class PrimaryController implements Initializable {
         }
     }
 
-
-
     @FXML
-    void openChat(MouseEvent event) {
+    void openChat(MouseEvent event) { //öffnet das Chatfenster
 
         log.info("Chat wurde geöffnet");
 
@@ -85,12 +83,11 @@ public class PrimaryController implements Initializable {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
 
     @FXML
-    public void changeCityButton(MouseEvent mouseEvent) {
-        log.info("Change City Scene opened");
+    public void changeCityButton(MouseEvent mouseEvent) { //öffnet durch Buttonclick das Fenster zum Ändern der Stadt
+        log.info("Stadt ändern Fenster geöffnet");
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/changeCity.fxml"));
@@ -105,7 +102,9 @@ public class PrimaryController implements Initializable {
         }
     }
 
-    public void openCalendar(MouseEvent mouseEvent) {
+    public void openCalendar(MouseEvent mouseEvent) { //öffnet das Kalenderfenster
+        log.info("Kalender Fenster geöffnet");
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/calendarWindow.fxml"));
             Node page2 = loader.load();
@@ -116,11 +115,11 @@ public class PrimaryController implements Initializable {
         }
     }
 
-    public void readCity() throws IOException { //reads the last entered city in weatherlog.txt
+    public void readCity() throws IOException { //liest den letzten Eintrag/Zeile in der weatherlog.txt
 
         Random generator = new Random();
-        String[] randomCityList = {"berlin", "paris", "amsterdam", "barcelona", "lissabon", "brüssel", "tirana", "sofia"
-                , "kopenhagen", "athen", "istanbul", "helsinki", "stockholm", "london"}; //Liste einiger Hauptstädte Europas
+        String[] randomCityList = {"berlin", "paris", "amsterdam", "barcelona", "lissabon", "brüssel", "tirana", "sofia", "kopenhagen", "athen", "istanbul", "helsinki", "stockholm", "london"};
+        //Liste einiger Hauptstädte Europas aus den zufällig ausgewählt wird, wenn die Applikation zum ersten Mal ausgeführt wird/die weatherog.txt leer ist
         int randomCity = generator.nextInt(randomCityList.length); //ermöglicht Auswahl eines Zufallsindexes aus dem randomCityList array
 
         List<String> listOfStrings = new ArrayList<>();
@@ -136,17 +135,17 @@ public class PrimaryController implements Initializable {
         String[] lastCityInTxt = listOfStrings.toArray(new String[0]);
         if(listOfStrings.size() == 0){
             defaultCity = randomCityList[randomCity];
-            //wenn die weatherlog.txt leer ist, dann soll zufällig eine Stadt für die Wetterinformation ausgewählt und angezeigt werden
+            //wenn die weatherlog.txt leer ist, dann soll zufällig eine Stadt für die Wetterinformation ausgewählt und der Variable defaultCity zugewiesen werden
             try
             {
-                FileWriter fw = new FileWriter("src/main/resources/weatherlog/weatherlog.txt",true); //the true will append the new data
+                FileWriter fw = new FileWriter("src/main/resources/weatherlog/weatherlog.txt",true); //"true" ermöglicht es neue Daten anzuhängen
                 fw.write("\n" + defaultCity + "\n");
                 fw.close();
             }
             catch(IOException ioe)
             {   System.err.println("IOException: " + ioe.getMessage()); }
         }else{
-            defaultCity = lastCityInTxt[lastCityInTxt.length - 1]; //ansonsten letzten Wert in der weatherlog.txt auslesen und anzeigen
+            defaultCity = lastCityInTxt[lastCityInTxt.length - 1]; //falls weatherlog.txt nicht leer ist, letzten Wert in der weatherlog.txt auslesen und anzeigen
         }
     }
 
@@ -164,7 +163,7 @@ public class PrimaryController implements Initializable {
             var jsonresp = jsonMapper.readValue(response.body(), JsonObjects.class);
             System.out.println(response.body());
 
-            log.info("All city information provided by API request" + response.body());
+            log.info("Alle über die API erhaltenen Stadtinformationen: " + response.body());
             txtregion.setText(jsonresp.getLocation().getName());
             txtcountry.setText(jsonresp.getLocation().getCountry());
             txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
