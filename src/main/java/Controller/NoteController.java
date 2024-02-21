@@ -1,5 +1,6 @@
 package Controller;
 
+import Interface.NoteControllerInterface;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -20,7 +21,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
-public class NoteController implements Initializable{
+public class NoteController implements Initializable, NoteControllerInterface {
     private static Logger log = LogManager.getLogger(NoteController.class);
     static FileChooser fileChooser = new FileChooser();
     private String selectedFileName;

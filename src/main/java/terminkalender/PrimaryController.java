@@ -1,5 +1,7 @@
 package terminkalender;
 
+import Interface.NavigationController;
+import Interface.WeatherService;
 import WeatherJSON.JsonObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.application.Platform;
@@ -31,7 +33,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.ResourceBundle;
 
-public class PrimaryController implements Initializable {
+public class PrimaryController implements Initializable, WeatherService, NavigationController {
 
     ObjectMapper jsonMapper = new ObjectMapper();
     Key key = new Key();
@@ -62,7 +64,7 @@ public class PrimaryController implements Initializable {
     }
 
     @FXML
-    void openChat(MouseEvent event) {
+    public void openChat(MouseEvent event) {
 
         log.info("Chat wurde geöffnet");
         try {
@@ -90,13 +92,13 @@ public class PrimaryController implements Initializable {
     }
 
     @FXML
-    void closeApp(MouseEvent event) {
+    public void closeApp(MouseEvent event) {
 
         log.info("Anwendung wurde geschlossen.");
         Platform.exit();
     }
     @FXML
-    void minimizeApp(MouseEvent event) {
+    public void minimizeApp(MouseEvent event) {
 
         Stage stage = (Stage) minimizeIcon.getScene().getWindow();
         stage.setIconified(true);
@@ -104,13 +106,13 @@ public class PrimaryController implements Initializable {
     }
 
     @FXML // Programmfenster verschiebbar
-    void borderpane_dragged(MouseEvent event) {
+    public void borderpane_dragged(MouseEvent event) {
         Stage stage = (Stage) view.getScene().getWindow();
         stage.setY(event.getScreenY() - ScreenPositionY);
         stage.setX(event.getScreenX() - ScreenPositionX);
     }
     @FXML // Hole Mauszeigerposition
-    void borderpane_pressed(MouseEvent event) {
+    public void borderpane_pressed(MouseEvent event) {
         ScreenPositionX = event.getSceneX();
         ScreenPositionY = event.getSceneY();
     }

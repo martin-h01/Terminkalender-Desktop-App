@@ -1,6 +1,7 @@
 package Backend;
 
 
+import Interface.ChatInterface;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -8,7 +9,7 @@ import java.sql.*;
 
 
 
-public class DbCommunication {
+public class DbCommunication implements ChatInterface {
 
     private Connection databaseConnection;
     private Logger log = LogManager.getLogger(DbCommunication.class);

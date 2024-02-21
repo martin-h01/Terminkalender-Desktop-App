@@ -13,7 +13,7 @@ import java.net.URL;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
 
-public class ChatController implements Initializable{
+public class ChatController implements Initializable {
 
     public DbCommunication dbCommunication;
     String txt_message;
@@ -23,7 +23,7 @@ public class ChatController implements Initializable{
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        // todo marting: try catch mit eigener log message
+
         this.dbCommunication = new DbCommunication("martin_db", "martin", "martin#432");
         reloadTextArea();
 
