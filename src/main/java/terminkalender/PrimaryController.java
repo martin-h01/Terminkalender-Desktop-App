@@ -150,8 +150,10 @@ public class PrimaryController implements Initializable {
             log.info("Ausgelesene Stadt aus der weatherlog.txt: " + defaultCity);
         }
     }
+    public void cityInfo(String city){
 
-    public void displayCityData() throws IOException { //macht den Abruf zur Wetter API
+    }
+    public void displayCityData() throws IOException { //macht den Abruf zur Wetter API und setzt die Parameter enstsprechend der Stadt
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create("https://weatherapi-com.p.rapidapi.com/current.json?q=" + defaultCity))
@@ -161,10 +163,10 @@ public class PrimaryController implements Initializable {
                     .build();
 
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+            log.info("Alle über die API erhaltenen Stadtinformationen: " + response.body());
 
             var jsonresp = jsonMapper.readValue(response.body(), JsonObjects.class);
 
-            log.info("Alle über die API erhaltenen Stadtinformationen: " + response.body());
             txtregion.setText(jsonresp.getLocation().getName()); //die labels,die mit den Daten aus der API Response
             txtcountry.setText(jsonresp.getLocation().getCountry()); //aktualisiert werden und links in der Applikation angezeigt werden
             txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
