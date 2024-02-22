@@ -1,86 +1,9 @@
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Ausgelesene Stadt aus der weatherlog.txt: berlin
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Alle über die API erhaltenen Stadtinformationen: {"location":{"name":"Berlin","region":"Berlin","country":"Germany","lat":52.52,"lon":13.4,"tz_id":"Europe/Berlin","localtime_epoch":1708602630,"localtime":"2024-02-22 12:50"},"current":{"last_updated_epoch":1708602300,"last_updated":"2024-02-22 12:45","temp_c":10.0,"temp_f":50.0,"is_day":1,"condition":{"text":"Light rain","icon":"//cdn.weatherapi.com/weather/64x64/day/296.png","code":1183},"wind_mph":13.6,"wind_kph":22.0,"wind_degree":210,"wind_dir":"SSW","pressure_mb":994.0,"pressure_in":29.35,"precip_mm":0.19,"precip_in":0.01,"humidity":87,"cloud":75,"feelslike_c":7.7,"feelslike_f":45.9,"vis_km":10.0,"vis_miles":6.0,"uv":2.0,"gust_mph":15.2,"gust_kph":24.5}}
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Light rain
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Notizfenster aufgerufen!
-Thread-3 ERROR terminkalender.SoundThread - Exception during audio file loading: Stream closed
-java.io.IOException: Stream closed
-	at java.io.BufferedInputStream.getInIfOpen(BufferedInputStream.java:169) ~[?:?]
-	at java.io.BufferedInputStream.fill(BufferedInputStream.java:291) ~[?:?]
-	at java.io.BufferedInputStream.implRead(BufferedInputStream.java:325) ~[?:?]
-	at java.io.BufferedInputStream.read(BufferedInputStream.java:312) ~[?:?]
-	at com.sun.media.sound.RIFFReader.read(RIFFReader.java:128) ~[?:?]
-	at com.sun.media.sound.RIFFReader.<init>(RIFFReader.java:63) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioFileFormatImpl(WaveExtensibleFileReader.java:172) ~[?:?]
-	at com.sun.media.sound.SunFileReader.getAudioFileFormat(SunFileReader.java:54) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioInputStream(WaveExtensibleFileReader.java:259) ~[?:?]
-	at javax.sound.sampled.AudioSystem.getAudioInputStream(AudioSystem.java:1008) ~[?:?]
-	at terminkalender.SoundThread.init(SoundThread.java:21) ~[classes/:?]
-	at terminkalender.PrimaryController.lambda$playSound$0(PrimaryController.java:71) ~[classes/:?]
-	at java.lang.Thread.run(Thread.java:1583) [?:?]
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Ausgelesene Stadt aus der weatherlog.txt: köln
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Alle über die API erhaltenen Stadtinformationen: {"location":{"name":"Köln An Der Elbe","region":"Stredocesky kraj","country":"Tschechien","lat":50.02,"lon":15.2,"tz_id":"Europe/Prague","localtime_epoch":1708604008,"localtime":"2024-02-22 13:13"},"current":{"last_updated_epoch":1708603200,"last_updated":"2024-02-22 13:00","temp_c":9.0,"temp_f":48.2,"is_day":1,"condition":{"text":"Sunny","icon":"//cdn.weatherapi.com/weather/64x64/day/113.png","code":1000},"wind_mph":15.0,"wind_kph":24.1,"wind_degree":140,"wind_dir":"SE","pressure_mb":1001.0,"pressure_in":29.56,"precip_mm":0.39,"precip_in":0.02,"humidity":76,"cloud":0,"feelslike_c":6.0,"feelslike_f":42.9,"vis_km":10.0,"vis_miles":6.0,"uv":2.0,"gust_mph":17.0,"gust_kph":27.4}}
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Sunny
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Chat wurde geöffnet
+Thread-3 INFO  terminkalender.SoundThread - Sound erfolgreich abgespielt
 Thread-3 INFO  terminkalender.SoundThread - Music is now playing
-Thread-4 ERROR terminkalender.SoundThread - Exception during audio file loading: Stream closed
-java.io.IOException: Stream closed
-	at java.io.BufferedInputStream.getInIfOpen(BufferedInputStream.java:169) ~[?:?]
-	at java.io.BufferedInputStream.fill(BufferedInputStream.java:291) ~[?:?]
-	at java.io.BufferedInputStream.implRead(BufferedInputStream.java:325) ~[?:?]
-	at java.io.BufferedInputStream.read(BufferedInputStream.java:312) ~[?:?]
-	at com.sun.media.sound.RIFFReader.read(RIFFReader.java:128) ~[?:?]
-	at com.sun.media.sound.RIFFReader.<init>(RIFFReader.java:63) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioFileFormatImpl(WaveExtensibleFileReader.java:172) ~[?:?]
-	at com.sun.media.sound.SunFileReader.getAudioFileFormat(SunFileReader.java:54) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioInputStream(WaveExtensibleFileReader.java:259) ~[?:?]
-	at javax.sound.sampled.AudioSystem.getAudioInputStream(AudioSystem.java:1008) ~[?:?]
-	at terminkalender.SoundThread.init(SoundThread.java:21) ~[classes/:?]
-	at terminkalender.PrimaryController.lambda$playSound$0(PrimaryController.java:71) ~[classes/:?]
-	at java.lang.Thread.run(Thread.java:1583) [?:?]
-Thread-4 INFO  terminkalender.SoundThread - Music is now playing
-Thread-5 ERROR terminkalender.SoundThread - Exception during audio file loading: Stream closed
-java.io.IOException: Stream closed
-	at java.io.BufferedInputStream.getInIfOpen(BufferedInputStream.java:169) ~[?:?]
-	at java.io.BufferedInputStream.fill(BufferedInputStream.java:291) ~[?:?]
-	at java.io.BufferedInputStream.implRead(BufferedInputStream.java:325) ~[?:?]
-	at java.io.BufferedInputStream.read(BufferedInputStream.java:312) ~[?:?]
-	at com.sun.media.sound.RIFFReader.read(RIFFReader.java:128) ~[?:?]
-	at com.sun.media.sound.RIFFReader.<init>(RIFFReader.java:63) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioFileFormatImpl(WaveExtensibleFileReader.java:172) ~[?:?]
-	at com.sun.media.sound.SunFileReader.getAudioFileFormat(SunFileReader.java:54) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioInputStream(WaveExtensibleFileReader.java:259) ~[?:?]
-	at javax.sound.sampled.AudioSystem.getAudioInputStream(AudioSystem.java:1008) ~[?:?]
-	at terminkalender.SoundThread.init(SoundThread.java:21) ~[classes/:?]
-	at terminkalender.PrimaryController.lambda$playSound$0(PrimaryController.java:71) ~[classes/:?]
-	at java.lang.Thread.run(Thread.java:1583) [?:?]
-Thread-5 INFO  terminkalender.SoundThread - Music is now playing
 JavaFX Application Thread INFO  terminkalender.PrimaryController - Notizfenster aufgerufen!
-Thread-6 ERROR terminkalender.SoundThread - Exception during audio file loading: Stream closed
-java.io.IOException: Stream closed
-	at java.io.BufferedInputStream.getInIfOpen(BufferedInputStream.java:169) ~[?:?]
-	at java.io.BufferedInputStream.fill(BufferedInputStream.java:291) ~[?:?]
-	at java.io.BufferedInputStream.implRead(BufferedInputStream.java:325) ~[?:?]
-	at java.io.BufferedInputStream.read(BufferedInputStream.java:312) ~[?:?]
-	at com.sun.media.sound.RIFFReader.read(RIFFReader.java:128) ~[?:?]
-	at com.sun.media.sound.RIFFReader.<init>(RIFFReader.java:63) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioFileFormatImpl(WaveExtensibleFileReader.java:172) ~[?:?]
-	at com.sun.media.sound.SunFileReader.getAudioFileFormat(SunFileReader.java:54) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioInputStream(WaveExtensibleFileReader.java:259) ~[?:?]
-	at javax.sound.sampled.AudioSystem.getAudioInputStream(AudioSystem.java:1008) ~[?:?]
-	at terminkalender.SoundThread.init(SoundThread.java:21) ~[classes/:?]
-	at terminkalender.PrimaryController.lambda$playSound$0(PrimaryController.java:71) ~[classes/:?]
-	at java.lang.Thread.run(Thread.java:1583) [?:?]
-Thread-6 INFO  terminkalender.SoundThread - Music is now playing
-Thread-7 ERROR terminkalender.SoundThread - Exception during audio file loading: Stream closed
-java.io.IOException: Stream closed
-	at java.io.BufferedInputStream.getInIfOpen(BufferedInputStream.java:169) ~[?:?]
-	at java.io.BufferedInputStream.fill(BufferedInputStream.java:291) ~[?:?]
-	at java.io.BufferedInputStream.implRead(BufferedInputStream.java:325) ~[?:?]
-	at java.io.BufferedInputStream.read(BufferedInputStream.java:312) ~[?:?]
-	at com.sun.media.sound.RIFFReader.read(RIFFReader.java:128) ~[?:?]
-	at com.sun.media.sound.RIFFReader.<init>(RIFFReader.java:63) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioFileFormatImpl(WaveExtensibleFileReader.java:172) ~[?:?]
-	at com.sun.media.sound.SunFileReader.getAudioFileFormat(SunFileReader.java:54) ~[?:?]
-	at com.sun.media.sound.WaveExtensibleFileReader.getAudioInputStream(WaveExtensibleFileReader.java:259) ~[?:?]
-	at javax.sound.sampled.AudioSystem.getAudioInputStream(AudioSystem.java:1008) ~[?:?]
-	at terminkalender.SoundThread.init(SoundThread.java:21) ~[classes/:?]
-	at terminkalender.PrimaryController.lambda$playSound$0(PrimaryController.java:71) ~[classes/:?]
-	at java.lang.Thread.run(Thread.java:1583) [?:?]
-Thread-7 INFO  terminkalender.SoundThread - Music is now playing
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.
+Thread-4 INFO  terminkalender.SoundThread - Sound erfolgreich abgespielt
+Thread-4 INFO  terminkalender.SoundThread - Music is now playing

@@ -202,7 +202,7 @@ public class PrimaryController implements Initializable {
             time.setText(jsonresp.getLocation().getLocaltime());
 
             String weatherCondition = jsonresp.getCurrent().getCondition().getText();
-            log.info(weatherCondition);
+            log.info("Wetterzustand für Gifanzeige: " + weatherCondition);
                     if(weatherCondition.contains("rain")){
                         weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/rainy.gif"));
                     }else if(weatherCondition.contains("Clear")){

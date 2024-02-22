@@ -42,8 +42,8 @@ public class WeatherChange implements Initializable {
 
     private Logger log = LogManager.getLogger(WeatherChange.class);
     public void citySubmit(ActionEvent event) throws IOException {
-
         String city = cityTextField.getText();
+        log.info("Eingegebene Stadt: " + city);
 
         try {
             HttpRequest request = HttpRequest.newBuilder()
@@ -55,22 +55,23 @@ public class WeatherChange implements Initializable {
 
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
 
-            String cleanedResponse = response.body(); //String cleanedResponse = response.body().toString().replaceAll("[{}\\\",:/]", " " );
+            String cleanedResponse = response.body();
 
             if(cleanedResponse.contains("error")){
-                cleanedResponse = "City not found, please make sure you have not mistyped";
+                cleanedResponse = "Stadt wurde nicht gefunden, stelle bitte sicher, dass du dich nicht vertippt hast";
                 log.info(cleanedResponse);
-                System.err.println(cleanedResponse);
                 return;
             }
+
             var jsonresp = jsonMapper.readValue(response.body(), JsonObjects.class);
+            log.info("Gefundene Stadt: " + jsonresp.getLocation().getName());
             txtregion.setText(jsonresp.getLocation().getName());
             txtcountry.setText(jsonresp.getLocation().getCountry());
             txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
             time.setText(jsonresp.getLocation().getLocaltime());
 
             String weatherCondition = jsonresp.getCurrent().getCondition().getText();
-            System.out.println(weatherCondition);
+            log.info("Wetterzustand für Gifanzeige: " + weatherCondition);
             if(weatherCondition.contains("rain")){
                 weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/rainy.gif"));
             }else if(weatherCondition.contains("Clear")){
@@ -90,14 +91,14 @@ public class WeatherChange implements Initializable {
             }else{weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/forecast.gif"));}
             
         }catch (InterruptedException e) {
-            System.err.println("Error");
+            System.err.println("Wetterdetails konnten nicht geladen werden");
+            log.info("Laden der Wetterdaten fehlgeschlagen");
         }
-        //neu eingegebene city in log schreiben
         try
         {
             String filename= "src/main/resources/weatherlog/weatherlog.txt";
-            FileWriter fw = new FileWriter(filename,true); //the true will append the new data
-            fw.write("\n" + city + "\n");//appends the string to the file
+            FileWriter fw = new FileWriter(filename,true); //"true" ermöglicht es neue Daten anzuhängen
+            fw.write("\n" + city + "\n");
             fw.close();
         }
         catch(IOException ioe)
