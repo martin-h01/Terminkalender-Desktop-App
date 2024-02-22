@@ -29,17 +29,17 @@ public class CalendarController implements Initializable, CalendarInterface {
     private static Logger log = LogManager.getLogger(CalendarController.class);
     ZonedDateTime dateFocus;
     ZonedDateTime today = ZonedDateTime.now();
-    Map<Integer, List<CalendarActivity>> activitiesMap;
+    Map<Integer, List<CalendarActivity>> activitiesMap = new HashMap<>();
 
 
     @FXML
-    private Label CalendarLabel = new Label();
+    private Label calendarLabel = new Label();
     @FXML
-    private GridPane calendar;
+    private GridPane calendar = new GridPane();
     @FXML
-    private ComboBox<GermanMonth> monthCombo;
+    private ComboBox<GermanMonth> monthCombo = new ComboBox<>();
     @FXML
-    private ComboBox<Integer> yearCombo;
+    private ComboBox<Integer> yearCombo= new ComboBox<>();
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
         // Load activities map from file during initialization
@@ -76,7 +76,7 @@ public class CalendarController implements Initializable, CalendarInterface {
 
         // Create a formatted string to display
         String formattedDate = String.format("%s %d", selectedMonth, selectedYear);
-        CalendarLabel.setText(formattedDate);
+        calendarLabel.setText(formattedDate);
 
         // Pass the appropriate calendarActivityMap to drawCalendar
         drawCalendar();
@@ -92,7 +92,6 @@ public class CalendarController implements Initializable, CalendarInterface {
 
     public void drawCalendar() {
         clearExistingContent();
-        log.info("cleared calendar");
 
         double calendarWidth = calendar.getPrefWidth();
         double calendarHeight = calendar.getPrefHeight();
@@ -364,18 +363,24 @@ public class CalendarController implements Initializable, CalendarInterface {
     @FXML
     public void addCalendarActivity(ActionEvent actionEvent) {
         // Open dialog screen to input data for the Activity
-        Dialog<CalendarActivity> dialog = new Dialog<>();
+        Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Enter Activity");
 
         DialogPane dialogPane = dialog.getDialogPane();
         dialogPane.getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
         TextField textField = new TextField();
+        textField.setId("activityNameField");
         textField.setPromptText("Enter Activity");
-        DatePicker datePicker = new DatePicker(dateFocus.toLocalDate());
+
+        DatePicker datePicker = new DatePicker(LocalDate.now());
+        datePicker.setId("activityDate");
 
         // Comboboxes to pick a time
         ComboBox<Integer> hourCombo = new ComboBox<>();
+        hourCombo.setId("hourCombo");
         ComboBox<Integer> minuteCombo = new ComboBox<>();
+        minuteCombo.setId("minuteCombo");
 
         // Populate Comboboxes for Time
         for (int i = 0; i < 24; i++) {
@@ -399,6 +404,7 @@ public class CalendarController implements Initializable, CalendarInterface {
 
         // Set up custom button handling
         Button okButton = (Button) dialogPane.lookupButton(ButtonType.OK);
+
         okButton.addEventFilter(ActionEvent.ACTION, event -> {
             String activityName = textField.getText().trim();
             if (activityName.isEmpty()) {
@@ -428,11 +434,19 @@ public class CalendarController implements Initializable, CalendarInterface {
             }
         });
 
-        Optional<CalendarActivity> optionalCalendarActivity = dialog.showAndWait();
-        optionalCalendarActivity.ifPresent((CalendarActivity activity) -> {
-            log.info("optional= " + activity.toString());
-        });
+        Optional<ButtonType> result = dialog.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            String activityName = textField.getText().trim();
+            LocalDate date = datePicker.getValue();
+            LocalTime time = LocalTime.of(hourCombo.getValue(), minuteCombo.getValue());
+            LocalDateTime localDateTime = LocalDateTime.of(date, time);
+            ZonedDateTime dateTime = ZonedDateTime.of(localDateTime, ZoneId.systemDefault());
+            CalendarActivity activity = new CalendarActivity(dateTime, activityName);
+            addActivityToMap(activity);
+            log.info("Added activity: " + activity);
+        }
     }
+
 
 
     public void addActivityToMap(CalendarActivity activity) {
@@ -455,4 +469,31 @@ public class CalendarController implements Initializable, CalendarInterface {
     }
 
 
+    public Label getCalendarLabel() {
+        return calendarLabel;
+    }
+
+    public GridPane getCalendar() {
+        return  calendar;
+    }
+
+    public ZonedDateTime getDateFocus() {
+        return dateFocus;
+    }
+
+    public ZonedDateTime getToday() {
+        return today;
+    }
+
+    public ComboBox<GermanMonth> getMonthCombo() {
+        return monthCombo;
+    }
+
+    public ComboBox<Integer> getYearCombo() {
+        return yearCombo;
+    }
+
+    public Map<Integer, List<CalendarActivity>> getActivities() {
+        return activitiesMap;
+    }
 }

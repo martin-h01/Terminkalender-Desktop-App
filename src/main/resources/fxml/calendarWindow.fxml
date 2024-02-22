@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Text?>
 
 <AnchorPane fx:id="calendarWindow" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="525.0" prefWidth="811.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.CalendarController">
-    <Label fx:id="CalendarLabel" alignment="CENTER" layoutX="19.0" layoutY="-8.0" prefHeight="36.0" prefWidth="781.0" text="#### ####">
+    <Label fx:id="calendarLabel" alignment="CENTER" layoutX="19.0" layoutY="-8.0" prefHeight="36.0" prefWidth="781.0" text="#### ####">
         <font>
             <Font size="25.0" />
         </font>

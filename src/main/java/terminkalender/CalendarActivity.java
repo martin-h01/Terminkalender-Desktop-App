@@ -1,18 +1,22 @@
 package terminkalender;
 
 import java.io.Serializable;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
+import java.time.*;
 
 public class CalendarActivity implements Serializable {
     private ZonedDateTime date;
     private String name;
 
 
+
+
     public CalendarActivity(ZonedDateTime date, String name) {
         this.date = date;
+        this.name = name;
+    }
+    public CalendarActivity(LocalDate date, String name,int hour,int minute) {
+        LocalTime time = LocalTime.of(hour, minute);
+        this.date = ZonedDateTime.of(date,time,ZoneId.systemDefault());
         this.name = name;
     }
 
