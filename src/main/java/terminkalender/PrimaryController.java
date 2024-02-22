@@ -135,6 +135,7 @@ public class PrimaryController implements Initializable {
         String[] lastCityInTxt = listOfStrings.toArray(new String[0]);
         if(listOfStrings.size() == 0){
             defaultCity = randomCityList[randomCity];
+            log.info("Zufällig ausgewählte Stadt: " + defaultCity);
             //wenn die weatherlog.txt leer ist, dann soll zufällig eine Stadt für die Wetterinformation ausgewählt und der Variable defaultCity zugewiesen werden
             try
             {
@@ -146,10 +147,11 @@ public class PrimaryController implements Initializable {
             {   System.err.println("IOException: " + ioe.getMessage()); }
         }else{
             defaultCity = lastCityInTxt[lastCityInTxt.length - 1]; //falls weatherlog.txt nicht leer ist, letzten Wert in der weatherlog.txt auslesen und anzeigen
+            log.info("Ausgelesene Stadt aus der weatherlog.txt: " + defaultCity);
         }
     }
 
-    public void displayCityData() throws IOException {
+    public void displayCityData() throws IOException { //macht den Abruf zur Wetter API
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create("https://weatherapi-com.p.rapidapi.com/current.json?q=" + defaultCity))
@@ -161,16 +163,15 @@ public class PrimaryController implements Initializable {
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
 
             var jsonresp = jsonMapper.readValue(response.body(), JsonObjects.class);
-            System.out.println(response.body());
 
             log.info("Alle über die API erhaltenen Stadtinformationen: " + response.body());
-            txtregion.setText(jsonresp.getLocation().getName());
-            txtcountry.setText(jsonresp.getLocation().getCountry());
+            txtregion.setText(jsonresp.getLocation().getName()); //die labels,die mit den Daten aus der API Response
+            txtcountry.setText(jsonresp.getLocation().getCountry()); //aktualisiert werden und links in der Applikation angezeigt werden
             txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
             time.setText(jsonresp.getLocation().getLocaltime());
 
             String weatherCondition = jsonresp.getCurrent().getCondition().getText();
-            System.out.println(weatherCondition);
+            log.info(weatherCondition);
                     if(weatherCondition.contains("rain")){
                         weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/rainy.gif"));
                     }else if(weatherCondition.contains("Clear")){
@@ -194,13 +195,12 @@ public class PrimaryController implements Initializable {
         }
     }
     @FXML
-    void closeApp(MouseEvent event) {
-
-        log.info("Anwendung wurde geschlossen.");
+    void closeApp(MouseEvent event) { //durch drücken des roten "Schließen" Button oben rechts in der Applikation, wird diese geschlossen
         Platform.exit();
+        log.info("Anwendung wurde geschlossen.");
     }
     @FXML
-    void minimizeApp(MouseEvent event) {
+    void minimizeApp(MouseEvent event) { //durch drücken des gelben "Minimieren" Button oben rechts in der Applikation, wird diese geschlossen
 
         Stage stage = (Stage) minimizeIcon.getScene().getWindow();
         stage.setIconified(true);
