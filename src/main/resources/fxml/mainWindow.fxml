@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -12,7 +13,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane id="change-city-button" fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseDragged="#borderpane_dragged" onMousePressed="#borderpane_pressed" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
+<BorderPane id="change-city-button" fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseDragged="#borderpane_dragged" onMousePressed="#borderpane_pressed" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
    <left>
       <VBox prefHeight="551.0" prefWidth="148.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
          <children>
@@ -24,14 +25,14 @@
                   <Image url="@../icons/kalender.png" />
                </image>
             </ImageView>
-            <Button layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Kalender" />
-            <Button mnemonicParsing="false" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Home">
+            <Button layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Kalender" />
+            <Button mnemonicParsing="false" onAction="#playSound" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Home">
                <VBox.margin>
                   <Insets />
                </VBox.margin>
             </Button>
-            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#viewNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
-            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
+            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#viewNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
+            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
             <AnchorPane prefHeight="270.0" prefWidth="168.0" style="-fx-background-color: #07465C;">
                <children>
                   <Text fx:id="txtregion" fill="WHITE" layoutX="13.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="txtregion" textAlignment="CENTER" wrappingWidth="143.13671875">
@@ -49,9 +50,9 @@
                         <Font size="14.0" />
                      </font>
                   </Text>
-                  <Button layoutX="1.0" layoutY="223.0" mnemonicParsing="false" onMouseClicked="#changeCityButton" prefHeight="25.0" prefWidth="165.0" styleClass="change-city-button" text="Change City" />
+                  <Button layoutX="1.0" layoutY="223.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#changeCityButton" prefHeight="25.0" prefWidth="165.0" styleClass="change-city-button" text="Stadt ändern" />
                   <ImageView id="weatherICON" fx:id="weatherIcon" fitHeight="97.0" fitWidth="94.0" layoutX="39.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label fx:id="time" layoutX="5.0" layoutY="198.0" prefHeight="26.0" prefWidth="163.0" text="Time" textAlignment="CENTER" textFill="WHITE">
+                  <Label fx:id="time" layoutX="5.0" layoutY="198.0" prefHeight="26.0" prefWidth="163.0" text="Zeit" textAlignment="CENTER" textFill="WHITE">
                      <font>
                         <Font size="14.0" />
                      </font>
@@ -79,6 +80,7 @@
                   <Image url="@../icons/minimieren.png" />
                </image>
             </ImageView>
+            <ToggleButton layoutX="904.0" layoutY="37.0" mnemonicParsing="false" onAction="#toggleDarkMode" text="ToggleButton" />
          </children>
       </Pane>
    </top>

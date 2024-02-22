@@ -27,10 +27,8 @@ public class SoundThread {
 
         } catch (UnsupportedAudioFileException e) {
             throw new RuntimeException(e);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } catch (LineUnavailableException e) {
-            throw new RuntimeException(e);
+        } catch (LineUnavailableException | IOException e) {
+            log.error("Exception during audio file loading: " + e.getMessage(), e);
         }
     }
 
