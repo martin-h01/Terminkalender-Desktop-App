@@ -9,9 +9,9 @@ import java.sql.SQLException;
 import static org.junit.jupiter.api.Assertions.*;
 
 class DbCommunicationTest {
-    private static final String DB_NAME = "db_name";
-    private static final String DB_USER = "db_user";
-    private static final String DB_PASS = "db_password";
+    private static final String DB_NAME = "your_db_name";
+    private static final String DB_USER = "your_db_user";
+    private static final String DB_PASS = "your_db_password";
     private static final String DB_HOST = "81.169.186.129";
     private static final int DB_PORT = 5432;
 

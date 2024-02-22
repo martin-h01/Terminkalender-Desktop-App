@@ -1,12 +1,10 @@
 package Backend;
 
-
 import Interface.ChatInterface;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.sql.*;
-
 
 
 public class DbCommunication implements ChatInterface {
@@ -24,65 +22,18 @@ public class DbCommunication implements ChatInterface {
             Class.forName("org.postgresql.Driver");
             conn = DriverManager.getConnection("jdbc:postgresql://81.169.186.129:5432/" + dbname, user, pass);
             if (conn != null) {
-             log.info("Verbindung zur Datenbank erfolgreich!");
+                log.info("Verbindung zur Datenbank erfolgreich!");
             } else {
-               log.info("Verbindung fehlgeschlagen");
+                log.info("Verbindung fehlgeschlagen");
             }
 
-
-            /*
-
-            // ----------------------------------------------------KONSOLEN-AUSGABE-----------------------------------------------
-            String querry = "SELECT * FROM test_chat";
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(querry);
-            int colums = rs.getMetaData().getColumnCount();
-            for (int i = 1; i <= colums; i++)
-                System.out.print(String.format("%-15s       ", rs.getMetaData().getColumnLabel(i)));
-
-            System.out.println();
-            System.out.println("------------------------------------------");
-
-            while (rs.next()) {
-                for (int i = 1; i <= colums; i++)
-                    System.out.print(String.format("%-15s  ", rs.getString(i)));
-                System.out.println();
-            }
-
-            rs.close();
-            stmt.close();
-
-             */
         } catch (Exception e) {
-          log.error(e);
+            log.error(e);
         }
         this.databaseConnection = conn;
     }
 
-    /*
 
-    // Füge diese Methode hinzu, um eine Nachricht in die Tabelle einzufügen
-    public void insertMessage(String dbname, String user, String pass, String message) throws SQLException {
-        Connection conn = null;
-        try {
-            conn = conn(dbname, user, pass);
-
-            // SQL-Query für den Insert
-            String insertQuery = "INSERT INTO test_chat (nachricht, datum) VALUES (?, ?)";
-            try (PreparedStatement preparedStatement = conn.prepareStatement(insertQuery)) {
-                preparedStatement.setString(1, message);
-                preparedStatement.setTimestamp(2, new Timestamp(System.currentTimeMillis()));
-                preparedStatement.executeUpdate();
-            }
-        } catch (Exception e) {
-            System.out.println(e);
-        } finally {
-            if (conn != null) {
-                conn.close();
-            }
-        }
-    }
-*/
     public String getTableContent() throws SQLException {
         StringBuilder tableContent = new StringBuilder();
 
@@ -108,7 +59,8 @@ public class DbCommunication implements ChatInterface {
                 }
             }
         } catch (Exception e) {
-          log.error(e);}
+            log.error(e);
+        }
 
         return tableContent.toString();
     }
@@ -128,11 +80,16 @@ public class DbCommunication implements ChatInterface {
             // Nach dem Einfügen einer Nachricht aktualisiere die TextArea direkt
             //updateTextArea(dbname, user, pass);
         } catch (Exception e) {
-           log.error(e);
+            log.error(e);
         }
 
 
     }
+
+
+
+
+
 }
 
 
