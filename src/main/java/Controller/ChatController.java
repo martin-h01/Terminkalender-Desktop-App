@@ -76,7 +76,7 @@ public class ChatController implements Initializable {
             txtArea.setText(tableContent);
         } catch (SQLException e) {
             e.printStackTrace();
-            // Hier kannst du entsprechende Fehlerbehandlung hinzufügen, z.B. eine Fehlermeldung anzeigen
+
         }
     }
 }

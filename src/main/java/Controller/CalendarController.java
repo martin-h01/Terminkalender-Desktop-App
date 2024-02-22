@@ -1,6 +1,7 @@
 package Controller;
 
 
+import Interface.CalendarInterface;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -23,7 +24,7 @@ import java.time.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class CalendarController implements Initializable {
+public class CalendarController implements Initializable, CalendarInterface {
 
     private static Logger log = LogManager.getLogger(CalendarController.class);
     ZonedDateTime dateFocus;
@@ -89,7 +90,7 @@ public class CalendarController implements Initializable {
     }
 
 
-    private void drawCalendar() {
+    public void drawCalendar() {
         clearExistingContent();
         log.info("cleared calendar");
 
@@ -329,7 +330,7 @@ public class CalendarController implements Initializable {
         drawCalendar();
     }
 
-    private void removeActivityFromMap(CalendarActivity activity) {
+    public void removeActivityFromMap(CalendarActivity activity) {
         int month = activity.getDate().getMonthValue();
         List<CalendarActivity> activitiesForDay = activitiesMap.get(month);
 
@@ -434,7 +435,7 @@ public class CalendarController implements Initializable {
     }
 
 
-    private void addActivityToMap(CalendarActivity activity) {
+    public void addActivityToMap(CalendarActivity activity) {
         int month = activity.getDate().getMonthValue();
 
         List<CalendarActivity> activitiesForDay = activitiesMap.computeIfAbsent(month, k -> new ArrayList<>());

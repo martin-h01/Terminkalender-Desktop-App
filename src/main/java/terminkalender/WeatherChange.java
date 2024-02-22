@@ -1,5 +1,6 @@
 package terminkalender;
 
+import Interface.WeatherService;
 import WeatherJSON.JsonObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.event.ActionEvent;
@@ -22,7 +23,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ResourceBundle;
 
-public class WeatherChange implements Initializable {
+public class WeatherChange implements Initializable, WeatherService {
 
     @FXML TextField cityTextField;
 

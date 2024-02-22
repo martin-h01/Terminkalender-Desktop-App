@@ -1,7 +1,7 @@
 package terminkalender;
 
 import Interface.NavigationController;
-import Interface.WeatherService;
+import Interface.WeatherOutput;
 import WeatherJSON.JsonObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.application.Platform;
@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.ResourceBundle;
 
-public class PrimaryController implements Initializable, WeatherService, NavigationController {
+public class PrimaryController implements Initializable, WeatherOutput, NavigationController {
 
     ObjectMapper jsonMapper = new ObjectMapper();
     Key key = new Key();
