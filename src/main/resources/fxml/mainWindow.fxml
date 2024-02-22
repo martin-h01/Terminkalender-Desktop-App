@@ -1,21 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane id="change-city-button" fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseDragged="#borderpane_dragged" onMousePressed="#borderpane_pressed" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
+<BorderPane id="change-city-button" fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseDragged="#borderpane_dragged" onMousePressed="#borderpane_pressed" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
    <left>
-      <VBox prefHeight="551.0" prefWidth="148.0" BorderPane.alignment="CENTER">
+      <VBox id="TopLeft" prefHeight="551.0" prefWidth="148.0" BorderPane.alignment="CENTER">
          <children>
             <ImageView fitHeight="130.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true">
                <VBox.margin>
@@ -75,7 +68,7 @@
                   <Image url="@../icons/exit.png" />
                </image>
             </ImageView>
-            <ImageView fx:id="minimizeIcon" fitHeight="26.0" fitWidth="29.0" layoutX="967.0" onMouseClicked="#minimizeApp" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="minimizeIcon" fitHeight="26.0" fitWidth="29.0" layoutX="967.0"  onMouseClicked="#minimizeApp" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../icons/minimieren.png" />
                </image>

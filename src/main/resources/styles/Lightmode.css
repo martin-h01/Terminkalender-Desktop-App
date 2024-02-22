@@ -1,0 +1,59 @@
+ // Design des Lightmodes
+
+ // Design der Buttons
+
+
+.button{
+    -fx-visibility: 0;
+    -fx-border-color: 0;
+    -fx-background-color: #002d40;
+    -fx-font-family: Oswald;
+    -fx-text-fill:white;
+    -fx-font-size: 17px;
+
+}
+
+
+.change-city-button:hover{
+    -fx-border-color: white;
+    -fx-border-radius: 6px;
+}
+
+note-buttons:hover{
+    -fx-border-color: #FFFFFF;
+    -fx-border-width: 0 0 1 0;
+    -fx-underline: true;
+}
+
+.menu-buttons:hover{
+    -fx-font-size:19px;
+}
+
+ // Design des Rahmens
+
+   #TopPane {
+        -fx-background-color: #002d40;
+    }
+
+ //Design der Wetteranzeige
+
+   #weather {
+          -fx-background-color: #002d40;
+      }
+
+ //Design des linken Teils des Rahmens
+   #TopLeft {
+      -fx-background-color:#002d40;
+  }
+
+ //Design des Darkmodebuttons
+
+    #darkModeButton {
+        -fx-background-color: #002d40;
+        -fx-text-fill: white;
+        }
+
+    #darkModeButton:hover{
+                             -fx-border-color: white;
+                             -fx-border-radius: 6px;
+                         }

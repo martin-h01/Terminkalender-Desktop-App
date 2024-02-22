@@ -1,12 +1,8 @@
 package terminkalender;
 
 import javafx.application.Application;
-import javafx.event.EventHandler;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
@@ -20,7 +16,7 @@ public class start_application extends Application{
         stage.setTitle("Terminkalender");
         stage.initStyle(StageStyle.UNDECORATED);
         stage.setResizable(false);
-        scene.getStylesheets().add(getClass().getResource("/styles/style.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("/styles/Lightmode.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
     }

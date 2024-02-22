@@ -1,9 +1,7 @@
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Ausgelesene Stadt aus der weatherlog.txt: köln
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Alle über die API erhaltenen Stadtinformationen: {"location":{"name":"Köln An Der Elbe","region":"Stredocesky kraj","country":"Tschechien","lat":50.02,"lon":15.2,"tz_id":"Europe/Prague","localtime_epoch":1708604008,"localtime":"2024-02-22 13:13"},"current":{"last_updated_epoch":1708603200,"last_updated":"2024-02-22 13:00","temp_c":9.0,"temp_f":48.2,"is_day":1,"condition":{"text":"Sunny","icon":"//cdn.weatherapi.com/weather/64x64/day/113.png","code":1000},"wind_mph":15.0,"wind_kph":24.1,"wind_degree":140,"wind_dir":"SE","pressure_mb":1001.0,"pressure_in":29.56,"precip_mm":0.39,"precip_in":0.02,"humidity":76,"cloud":0,"feelslike_c":6.0,"feelslike_f":42.9,"vis_km":10.0,"vis_miles":6.0,"uv":2.0,"gust_mph":17.0,"gust_kph":27.4}}
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Sunny
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Chat wurde geöffnet
-Thread-3 INFO  terminkalender.SoundThread - Sound erfolgreich abgespielt
-Thread-3 INFO  terminkalender.SoundThread - Music is now playing
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Ausgelesene Stadt aus der weatherlog.txt: valencia
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Alle über die API erhaltenen Stadtinformationen: {"location":{"name":"Valencia","region":"Carabobo","country":"Venezuela","lat":10.18,"lon":-68.0,"tz_id":"America/Caracas","localtime_epoch":1708608099,"localtime":"2024-02-22 9:21"},"current":{"last_updated_epoch":1708607700,"last_updated":"2024-02-22 09:15","temp_c":22.0,"temp_f":71.6,"is_day":1,"condition":{"text":"Sunny","icon":"//cdn.weatherapi.com/weather/64x64/day/113.png","code":1000},"wind_mph":2.2,"wind_kph":3.6,"wind_degree":90,"wind_dir":"E","pressure_mb":1016.0,"pressure_in":30.0,"precip_mm":0.0,"precip_in":0.0,"humidity":65,"cloud":0,"feelslike_c":24.6,"feelslike_f":76.2,"vis_km":10.0,"vis_miles":6.0,"uv":6.0,"gust_mph":7.2,"gust_kph":11.6}}
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Wetterzustand für Gifanzeige: Sunny
 JavaFX Application Thread INFO  terminkalender.PrimaryController - Notizfenster aufgerufen!
 Thread-4 INFO  terminkalender.SoundThread - Sound erfolgreich abgespielt
 Thread-4 INFO  terminkalender.SoundThread - Music is now playing
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.

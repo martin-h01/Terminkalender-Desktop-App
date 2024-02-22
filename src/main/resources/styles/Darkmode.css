@@ -1,11 +1,5 @@
 // Design des Darkmodes (erstmaliges Laden nach Klick auf Darkmodebutton)
 
-//Design des Zentrums
-
-  #view{
-      -fx-background-color: #333333;
-  }
-
 //Design aller Buttons
   .button{
       -fx-visibility: 0;
@@ -16,9 +10,7 @@
       -fx-font-size: 17px;
   }
 
-.button:hover{
-    -fx-font-size:23px;
-}
+
 
 //Design des Rahmens
   #TopPane {
@@ -32,17 +24,24 @@
    }
 
 //Design des linken Teils des Rahmens
-  #UpperLeft {
+  #TopLeft {
       -fx-background-color:#121212;
   }
 
 //Design der Wetteranzeige
-  #Weather {
-      -fx-background-color: #334173;
+
+  #weather {
+      -fx-background-color: #121212;
   }
 
 //Design des Darkmodebuttons
+
   #darkModeButton {
-      -fx-background-color: #333333;
+      -fx-background-color: #121212;
       -fx-text-fill:#6171A9;
       }
+
+//Design des Zentrums
+
+  #change-city-button{
+      -fx-background-color: #333333;}
