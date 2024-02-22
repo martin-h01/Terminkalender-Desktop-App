@@ -32,7 +32,6 @@ public class SoundThread {
         }
     }
 
-    //@Override
     public void run() {
         log.info("Music is now playing");
 

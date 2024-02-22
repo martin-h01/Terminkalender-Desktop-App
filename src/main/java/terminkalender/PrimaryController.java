@@ -101,9 +101,7 @@ public class PrimaryController implements Initializable {
 
     @FXML
     void openChat(MouseEvent event) { //öffnet das Chatfenster
-
         log.info("Chat wurde geöffnet");
-
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/chatWindow.fxml"));
             Node page2 = loader.load();
@@ -117,7 +115,6 @@ public class PrimaryController implements Initializable {
     @FXML
     public void changeCityButton(MouseEvent mouseEvent) { //öffnet durch Buttonclick das Fenster zum Ändern der Stadt
         log.info("Stadt ändern Fenster geöffnet");
-
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/changeCity.fxml"));
             Node page = loader.load();
@@ -133,7 +130,6 @@ public class PrimaryController implements Initializable {
 
     public void openCalendar(MouseEvent mouseEvent) { //öffnet das Kalenderfenster
         log.info("Kalender Fenster geöffnet");
-
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/calendarWindow.fxml"));
             Node page2 = loader.load();
@@ -232,7 +228,6 @@ public class PrimaryController implements Initializable {
     }
     @FXML
     void minimizeApp(MouseEvent event) { //durch drücken des gelben "Minimieren" Button oben rechts in der Applikation, wird diese geschlossen
-
         Stage stage = (Stage) minimizeIcon.getScene().getWindow();
         stage.setIconified(true);
         log.info("Anwendung wurde minimiert.");
