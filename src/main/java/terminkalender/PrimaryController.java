@@ -1,11 +1,13 @@
 package terminkalender;
 
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -15,10 +17,7 @@ import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.net.URI;
 import java.net.URL;
 import java.net.http.HttpClient;
@@ -42,10 +41,12 @@ public class PrimaryController implements Initializable {
     @FXML protected Text txtcountry, txttemp, txtregion;
     @FXML protected BorderPane view;
     @FXML protected Label time;
+    @FXML protected ToggleButton darkModeButton;
 
     protected String defaultCity;
     protected double ScreenPositionX;
     protected double ScreenPositionY;
+    protected boolean isDarkMode = false;
     @FXML
     void borderpane_dragged(MouseEvent event) { //ermöglicht das Verschieben des Fensters
         Stage stage = (Stage) view.getScene().getWindow();
@@ -57,6 +58,34 @@ public class PrimaryController implements Initializable {
         ScreenPositionX = event.getSceneX();
         ScreenPositionY = event.getSceneY();
     }
+
+    @FXML
+    void playSound(ActionEvent event) {
+        SoundThread soundThread = new SoundThread();
+
+        // load the soundfile
+        InputStream input = getClass().getResourceAsStream("/sounds/mouseclick.wav");
+
+        // start a new thread and run it
+        new Thread(() -> {
+            soundThread.init(input);
+            soundThread.run();
+        }).start();
+    }
+
+    @FXML
+    void toggleDarkMode(ActionEvent event) {
+        isDarkMode = !isDarkMode; // change between Darkmode and Lightmode
+
+        if (isDarkMode) {
+            view.getStylesheets().clear(); // Delete previous Stylesheets
+            view.getStylesheets().add(getClass().getResource("/styles/Darkmode.css").toExternalForm());
+        } else {
+            view.getStylesheets().clear(); // Delete previous Stylesheets
+            view.getStylesheets().add(getClass().getResource("/styles/Lightmode.css").toExternalForm());
+        }
+    }
+
     @FXML
     public void viewNote(MouseEvent mouseEvent) { //öffnet das Notizfenster
         log.info("Notizfenster aufgerufen!");
