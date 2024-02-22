@@ -36,16 +36,15 @@ public class SoundThread {
     public void run() {
         log.info("Music is now playing");
 
-        // check if clip was already startet
+        // Überprüfung ob Clip gestartet wurde
         if (clip != null && !clip.isRunning()) {
-            clip.setFramePosition(0); // sets audiofile on zero before starting it
+            clip.setFramePosition(0); // Audiodatei wird vor start auf null gesetzt
             clip.start();
         }
     }
 
     public void setVolume(float volume) {
         if (volumeControl != null) {
-            // Set the volume using a logarithmic scale (0.0 to 1.0)
             float dB = (float) (Math.log10(volume) * 20);
             volumeControl.setValue(dB);
         }
