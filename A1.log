@@ -1,1 +1,4 @@
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Notiz fenster aufgerufen!
+Thread-4 INFO  terminkalender.SoundThread - Music loaded successfully
+Thread-4 INFO  terminkalender.SoundThread - Music is now playing
 JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.

@@ -3,7 +3,7 @@
 //Design des Zentrums
 
 #view{
-    -fx-background-color: #000000;
+    -fx-background-color: #333333;
 }
 
 //Design aller Buttons
@@ -12,7 +12,7 @@
     -fx-border-color: transparent;
     -fx-background-color: #121212;
     -fx-font-family: Oswald;
-    -fx-text-fill: #334173;
+    -fx-text-fill: #6171A9;
     -fx-font-size: 17px;
  }
 
@@ -28,7 +28,7 @@
 
 // Design der Überschrift TERMINKALENDER
 .label {
-    -fx-text-fill: #334173;
+    -fx-text-fill: #6171A9;
 }
 
 //Design des linken Teils des Rahmens
@@ -43,6 +43,6 @@
 
 //Design des Darkmodebuttons
 #darkModeButton {
-    -fx-background-color: #000000;
-    -fx-text-fill: #334173;
+    -fx-background-color: #333333;
+    -fx-text-fill: #6171A9;
  }
