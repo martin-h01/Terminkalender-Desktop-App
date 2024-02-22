@@ -218,6 +218,17 @@ public class PrimaryController implements Initializable, WeatherService, Navigat
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/calendarWindow.fxml"));
+        Node page2 = null;
+        try {
+            page2 = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        view.setCenter(page2);
+
+
         try {
             readCity();
             displayCityData();
