@@ -1,22 +1,11 @@
-JavaFX Application Thread INFO  Controller.CalendarController - Loaded activities from file
+JavaFX Application Thread INFO  Controller.CalendarController - Aktivitäten aus der Datei geladen
 JavaFX Application Thread INFO  Controller.CalendarController - Populated months in the ComboBox: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
 JavaFX Application Thread INFO  Controller.CalendarController - Set default year value
 JavaFX Application Thread INFO  Controller.CalendarController - dateFocus:2024-02-01T00:00+01:00[Europe/Berlin]
 JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  Controller.CalendarController - Calendar Activities for FEBRUARY
-JavaFX Application Thread INFO  Controller.CalendarController - [CalendarActivitiy{date= 29,FEBRUARY,2024 Name= asd]
-JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:29
-JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:4
-JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  Controller.CalendarController - Clicked on text activity window
-JavaFX Application Thread INFO  terminkalender.PrimaryController - All city information provided by API request{"location":{"name":"Coari Amazonas","region":"Amazonas","country":"Brazil","lat":-4.11,"lon":-63.14,"tz_id":"America/Manaus","localtime_epoch":1708692909,"localtime":"2024-02-23 8:55"},"current":{"last_updated_epoch":1708692300,"last_updated":"2024-02-23 08:45","temp_c":26.3,"temp_f":79.3,"is_day":1,"condition":{"text":"Sunny","icon":"//cdn.weatherapi.com/weather/64x64/day/113.png","code":1000},"wind_mph":5.1,"wind_kph":8.3,"wind_degree":73,"wind_dir":"ENE","pressure_mb":1010.0,"pressure_in":29.83,"precip_mm":0.0,"precip_in":0.0,"humidity":69,"cloud":8,"feelslike_c":28.1,"feelslike_f":82.5,"vis_km":10.0,"vis_miles":6.0,"uv":10.0,"gust_mph":7.6,"gust_kph":12.2}}
-JavaFX Application Thread INFO  Controller.CalendarController - Clicked on text: asd, 13:44
-JavaFX Application Thread INFO  Controller.CalendarController - Saved activities to file
-JavaFX Application Thread INFO  Controller.CalendarController - {2=[]}
-JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  Controller.CalendarController - Calendar Activities for FEBRUARY
+JavaFX Application Thread INFO  Controller.CalendarController - Kalenderaktivitäten für FEBRUARY
 JavaFX Application Thread INFO  Controller.CalendarController - []
-JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:29
-JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:4
+JavaFX Application Thread INFO  Controller.CalendarController - Tage im Monat:29
+JavaFX Application Thread INFO  Controller.CalendarController - Starttag der Woche:4
 JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.
+JavaFX Application Thread INFO  terminkalender.PrimaryController - All city information provided by API request{"location":{"name":"Coari Amazonas","region":"Amazonas","country":"Brazil","lat":-4.11,"lon":-63.14,"tz_id":"America/Manaus","localtime_epoch":1708700221,"localtime":"2024-02-23 10:57"},"current":{"last_updated_epoch":1708699500,"last_updated":"2024-02-23 10:45","temp_c":31.7,"temp_f":89.1,"is_day":1,"condition":{"text":"Sunny","icon":"//cdn.weatherapi.com/weather/64x64/day/113.png","code":1000},"wind_mph":6.3,"wind_kph":10.1,"wind_degree":69,"wind_dir":"ENE","pressure_mb":1011.0,"pressure_in":29.84,"precip_mm":0.0,"precip_in":0.0,"humidity":49,"cloud":5,"feelslike_c":34.2,"feelslike_f":93.5,"vis_km":10.0,"vis_miles":6.0,"uv":11.0,"gust_mph":7.6,"gust_kph":12.2}}
