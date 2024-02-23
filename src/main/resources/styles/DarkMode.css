@@ -4,7 +4,7 @@
   .button{
       -fx-visibility: 0;
       -fx-border-color: transparent;
-      -fx-background-color: #121212;
+      -fx-background-color: rgba(0, 0, 0, 0.43);
       -fx-font-family: Oswald;
       -fx-text-fill: #6171A9;
       -fx-font-size: 17px;
@@ -14,7 +14,7 @@
 
 //Design des Rahmens
   #TopPane {
-      -fx-background-color: #121212;
+      -fx-background-color: rgba(0, 0, 0, 0.43);
   }
 
 
@@ -25,13 +25,13 @@
 
 //Design des linken Teils des Rahmens
   #TopLeft {
-      -fx-background-color:#121212;
+      -fx-background-color: rgba(0, 0, 0, 0.43);
   }
 
 //Design der Wetteranzeige
 
   #weather {
-      -fx-background-color: #121212;
+      -fx-background-color: rgba(0, 0, 0, 0.43);
   }
 
 //Design des Darkmodebuttons
