@@ -24,9 +24,9 @@
                   <Image url="@../icons/kalender.png" />
                </image>
             </ImageView>
-            <Button layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Kalender" />
-            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#openNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
-            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
+            <Button layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Kalender" />
+            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
+            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
             <AnchorPane prefHeight="302.0" prefWidth="168.0" style="-fx-background-color: #07465C;">
                <children>
                   <Text fx:id="txtregion" fill="WHITE" layoutX="13.0" layoutY="156.0" strokeType="OUTSIDE" strokeWidth="0.0" text="txtregion" textAlignment="CENTER" wrappingWidth="143.13671875">
@@ -44,7 +44,7 @@
                         <Font size="14.0" />
                      </font>
                   </Text>
-                  <Button layoutX="1.0" layoutY="262.0" mnemonicParsing="false" onMouseClicked="#changeCityButton" prefHeight="25.0" prefWidth="165.0" styleClass="change-city-button" text="Change City" />
+                  <Button layoutX="1.0" layoutY="262.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#changeCityButton" prefHeight="25.0" prefWidth="165.0" styleClass="change-city-button" text="Change City" />
                   <ImageView id="weatherICON" fx:id="weatherIcon" fitHeight="97.0" fitWidth="94.0" layoutX="39.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" />
                   <Label fx:id="time" layoutX="5.0" layoutY="213.0" prefHeight="26.0" prefWidth="163.0" text="Time" textAlignment="CENTER" textFill="WHITE">
                      <font>

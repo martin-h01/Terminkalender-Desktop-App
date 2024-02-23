@@ -5,6 +5,7 @@ import Interface.WeatherOutput;
 import WeatherJSON.JsonObjects;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -19,10 +20,7 @@ import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.net.URI;
 import java.net.URL;
 import java.net.http.HttpClient;
@@ -134,7 +132,22 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
         }
     }
 
-   /*********************************************************** Wetter-API Logik ****************************************************************************/
+    @FXML
+    void playSound(ActionEvent event) {
+        SoundThread soundThread = new SoundThread();
+
+        // laden der Sounddatei
+        InputStream input = getClass().getResourceAsStream("/sounds/mouseclick.wav");
+
+        // starten eines neuen threads und run
+        new Thread(() -> {
+            soundThread.init(input);
+            soundThread.run();
+        }).start();
+    }
+
+
+    /*********************************************************** Wetter-API Logik ****************************************************************************/
 
     public void readCity() throws IOException { //reads the last entered city in weatherlog.txt
 
