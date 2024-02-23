@@ -24,9 +24,9 @@
                   <Image url="@../icons/kalender.png" />
                </image>
             </ImageView>
-            <Button layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Kalender" />
-            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
-            <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
+            <Button fx:id="openCalendar" layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Kalender" />
+            <Button fx:id="openNoteWindow" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
+            <Button fx:id="openChat" layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
             <AnchorPane fx:id="weather" prefHeight="302.0" prefWidth="168.0">
                <children>
                   <Text fx:id="txtregion" fill="WHITE" layoutX="13.0" layoutY="156.0" strokeType="OUTSIDE" strokeWidth="0.0" text="txtregion" textAlignment="CENTER" wrappingWidth="143.13671875">
