@@ -39,14 +39,16 @@ public class CalendarController implements Initializable, CalendarInterface {
     @FXML
     private ComboBox<GermanMonth> monthCombo = new ComboBox<>();
     @FXML
-    private ComboBox<Integer> yearCombo= new ComboBox<>();
+    private ComboBox<Integer> yearCombo = new ComboBox<>();
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        // Load activities map from file during initialization
+        // Lädt die Aktivitäts-Map aus einer Datei während der Initialisierung
         activitiesMap = loadActivitiesFromFile();
-
+        // Initialisiert die Auswahl für den Monat
         initMonthCombo();
+        // Initialisiert die Auswahl für das Jahr
         initYearCombo();
+        // Behandelt die Auswahl des Datums
         handleDateSelection();
     }
 
@@ -54,7 +56,7 @@ public class CalendarController implements Initializable, CalendarInterface {
         monthCombo.getItems().addAll(Arrays.asList(GermanMonth.values()));
         log.info("Populated months in the ComboBox: " + Arrays.asList(GermanMonth.values()));
 
-        // Aktuellen Monat vom System beziegen
+        // Aktuellen Monat vom System beziehen
         LocalDate currentSystemDate = LocalDate.now();
         int currentMonthNumber = currentSystemDate.getMonthValue();
 
@@ -64,6 +66,7 @@ public class CalendarController implements Initializable, CalendarInterface {
         //Setze standardwert in ComboBox
         monthCombo.setValue(currentGermanMonth);
     }
+
     @FXML
     public void handleDateSelection() {
         // Hole den passenden Monat und Jahr
@@ -123,7 +126,7 @@ public class CalendarController implements Initializable, CalendarInterface {
         createCalendarGrid(calendarWidth, calendarHeight, dateOffset, monthMaxDate, startDayOfWeek, calendarActivities);
     }
 
-   //Methode zum Löschen des existierenden Kalenderinhalts
+    //Methode zum Löschen des existierenden Kalenderinhalts
     private void clearExistingContent() {
         calendar.getChildren().clear();
         log.info("cleared calendar");
@@ -132,11 +135,11 @@ public class CalendarController implements Initializable, CalendarInterface {
     /**
      * Erstellt das Raster für den Kalender mit den angegebenen Parametern.
      *
-     * @param calendarWidth       Die Breite des Kalenders.
-     * @param calendarHeight      Die Höhe des Kalenders.
-     * @param dateOffset          Der Offset des ersten Tages im Monat.
-     * @param monthMaxDate        Die maximale Anzahl von Tagen im Monat.
-     * @param startDayOfWeek      Der Wochentag, an dem der Monat beginnt.
+     * @param calendarWidth      Die Breite des Kalenders.
+     * @param calendarHeight     Die Höhe des Kalenders.
+     * @param dateOffset         Der Offset des ersten Tages im Monat.
+     * @param monthMaxDate       Die maximale Anzahl von Tagen im Monat.
+     * @param startDayOfWeek     Der Wochentag, an dem der Monat beginnt.
      * @param calendarActivities Die Liste der Kalenderaktivitäten.
      */
     private void createCalendarGrid(double calendarWidth, double calendarHeight, int dateOffset, int monthMaxDate, int startDayOfWeek, List<CalendarActivity> calendarActivities) {
@@ -222,10 +225,10 @@ public class CalendarController implements Initializable, CalendarInterface {
     /**
      * Verarbeitet das gültige Datum und fügt es dem StackPane hinzu.
      *
-     * @param stackPane         Der StackPane, zu dem das Datum hinzugefügt wird.
-     * @param calculatedDate    Das berechnete Datum.
-     * @param dateOffset        Der Offset des ersten Tages im Monat.
-     * @param monthMaxDate      Die maximale Anzahl von Tagen im Monat.
+     * @param stackPane          Der StackPane, zu dem das Datum hinzugefügt wird.
+     * @param calculatedDate     Das berechnete Datum.
+     * @param dateOffset         Der Offset des ersten Tages im Monat.
+     * @param monthMaxDate       Die maximale Anzahl von Tagen im Monat.
      * @param calendarActivities Die Liste der Kalenderaktivitäten.
      */
     private void processValidDate(StackPane stackPane, int calculatedDate, int dateOffset, int monthMaxDate, List<CalendarActivity> calendarActivities) {
@@ -377,7 +380,6 @@ public class CalendarController implements Initializable, CalendarInterface {
     }
 
 
-
     /**
      * Zeigt ein Dialogfenster mit allen Aktivitäten für den Tag an.
      *
@@ -428,8 +430,8 @@ public class CalendarController implements Initializable, CalendarInterface {
     /**
      * Behandelt das Löschen ausgewählter Aktivitäten.
      *
-     * @param checkBoxes          Die Liste der CheckBoxes, die die Aktivitäten repräsentieren.
-     * @param calendarActivities  Die Liste der Kalenderaktivitäten.
+     * @param checkBoxes         Die Liste der CheckBoxes, die die Aktivitäten repräsentieren.
+     * @param calendarActivities Die Liste der Kalenderaktivitäten.
      */
     private void handleDeleteActivities(List<CheckBox> checkBoxes, List<CalendarActivity> calendarActivities) {
         // Iterator für CheckBoxes und Aktivitäten erstellen
@@ -490,8 +492,6 @@ public class CalendarController implements Initializable, CalendarInterface {
 
         return activitiesMap.getOrDefault(selectedMonth, new ArrayList<>());
     }
-
-
 
 
     /**
@@ -578,7 +578,6 @@ public class CalendarController implements Initializable, CalendarInterface {
     }
 
 
-
     /**
      * Fügt eine Aktivität der Aktivitätskarte hinzu und aktualisiert dann den Kalender.
      *
@@ -611,7 +610,7 @@ public class CalendarController implements Initializable, CalendarInterface {
     }
 
     public GridPane getCalendar() {
-        return  calendar;
+        return calendar;
     }
 
     public ZonedDateTime getDateFocus() {

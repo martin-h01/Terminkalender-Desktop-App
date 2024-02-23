@@ -1,6 +1,5 @@
 package terminkalender;
 
-import Controller.NoteController;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -11,15 +10,11 @@ import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.testfx.api.FxAssert.verifyThat;
 import static org.testfx.util.NodeQueryUtils.isVisible;
 
 public class PrimaryControllerTest extends ApplicationTest {
     PrimaryController primaryController = new PrimaryController();
-    NoteController noteController = new NoteController();
-
-
     @Override
     public void start(Stage stage) throws Exception {
         // Lade die Haupt-FXML-Datei und erhalte den Controller
