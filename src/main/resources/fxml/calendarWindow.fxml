@@ -1,36 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.Glow?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.FlowPane?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="525.0" prefWidth="811.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.CalendarController">
-    <FlowPane fx:id="calendar" layoutX="14.0" layoutY="112.0" prefHeight="403.0" prefWidth="790.0" />
-    <Label fx:id="CalendarLabel" alignment="CENTER" layoutX="19.0" layoutY="11.0" prefHeight="36.0" prefWidth="781.0" text="#### ####">
+<AnchorPane fx:id="calendarWindow" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="525.0" prefWidth="811.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.CalendarController">
+    <Label fx:id="calendarLabel" alignment="CENTER" layoutX="19.0" layoutY="-8.0" prefHeight="36.0" prefWidth="781.0" text="#### ####">
         <font>
             <Font size="25.0" />
         </font>
     </Label>
-    <ComboBox fx:id="monthCombo" layoutX="298.0" layoutY="47.0" onAction="#handleDateSelection" prefHeight="25.0" prefWidth="111.0" />
-    <ComboBox fx:id="yearCombo" layoutX="422.0" layoutY="47.0" onAction="#handleDateSelection" prefHeight="25.0" prefWidth="81.0" />
-    <HBox fx:id="Hbox" alignment="CENTER" layoutX="48.0" layoutY="75.0" prefHeight="44.0" prefWidth="716.0" spacing="88.75">
-        <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Su" textAlignment="CENTER" />
-            <Text layoutX="213.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Mo" textAlignment="CENTER" />
-            <Text layoutX="222.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tu" textAlignment="CENTER" />
-            <Text layoutX="232.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="We" textAlignment="CENTER" />
-            <Text layoutX="241.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Th" textAlignment="CENTER" />
-            <Text layoutX="251.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Fr" textAlignment="CENTER" />
-            <Text layoutX="266.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sa" textAlignment="CENTER" />
-        </children>
-        <padding>
-            <Insets right="9.0" />
-        </padding>
-    </HBox>
+    <ComboBox fx:id="monthCombo" layoutX="298.0" layoutY="35.0" onAction="#handleDateSelection" prefHeight="25.0" prefWidth="111.0" />
+    <ComboBox fx:id="yearCombo" layoutX="422.0" layoutY="35.0" onAction="#handleDateSelection" prefHeight="25.0" prefWidth="81.0" />
+   <GridPane fx:id="calendar" gridLinesVisible="true" layoutX="50.0" layoutY="110.0" prefHeight="400.0" prefWidth="700.0" styleClass="kalender">
+     <columnConstraints>
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+     </columnConstraints>
+     <rowConstraints>
+         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+     </rowConstraints>
+      <opaqueInsets>
+         <Insets />
+      </opaqueInsets>
+   </GridPane>
+   <Button fx:id="ActivityButton" ellipsisString="" layoutX="746.0" layoutY="16.0" mnemonicParsing="false" onAction="#addCalendarActivity" prefHeight="25.0" prefWidth="35.0" text="+" textOverrun="CLIP">
+      <effect>
+         <Glow />
+      </effect>
+   </Button>
+   <GridPane alignment="CENTER" layoutX="50.0" layoutY="73.0" prefHeight="17.0" prefWidth="700.0">
+     <columnConstraints>
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+     </columnConstraints>
+     <rowConstraints>
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+     </rowConstraints>
+      <children>
+         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Su" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Mo" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+         <Text layoutX="49.0" layoutY="23.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tu" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+         <Text layoutX="10.0" layoutY="23.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Wed" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+         <Text layoutX="10.0" layoutY="23.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Thu" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+         <Text layoutX="410.0" layoutY="23.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Fr" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+         <Text layoutX="10.0" layoutY="23.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sa" GridPane.columnIndex="6" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+      </children>
+   </GridPane>
 
 </AnchorPane>
