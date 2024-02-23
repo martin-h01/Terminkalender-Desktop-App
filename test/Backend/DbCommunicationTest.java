@@ -1,6 +1,7 @@
 package Backend;
 
 import org.junit.jupiter.api.Test;
+import org.testfx.framework.junit5.ApplicationTest;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -8,7 +9,7 @@ import java.sql.SQLException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class DbCommunicationTest {
+class DbCommunicationTest extends ApplicationTest {
     private static final String DB_NAME = "your_db_name";
     private static final String DB_USER = "your_db_user";
     private static final String DB_PASS = "your_db_password";

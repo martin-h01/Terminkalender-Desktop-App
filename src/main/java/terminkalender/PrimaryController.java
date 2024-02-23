@@ -37,7 +37,7 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
 
     ObjectMapper jsonMapper = new ObjectMapper();
     Key key = new Key();
-    private Logger log = LogManager.getLogger(PrimaryController.class);
+    private static Logger log = LogManager.getLogger(PrimaryController.class);
 
     @FXML protected ImageView closeButton;
     @FXML protected ImageView weatherIcon;
