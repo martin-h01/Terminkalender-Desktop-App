@@ -26,12 +26,9 @@ public class NoteController implements Initializable, NoteControllerInterface {
     static FileChooser fileChooser = new FileChooser();
     protected String selectedFileName;
 
-    @FXML
-    protected Button saveButton;
-    @FXML
-    protected ListView<String> listNotes;
-    @FXML
-    protected TextArea textArea;
+    @FXML protected Button saveButton;
+    @FXML protected ListView<String> listNotes;
+    @FXML protected TextArea textArea;
     @FXML private Label counter;
 
     @FXML
