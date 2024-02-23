@@ -175,9 +175,6 @@ public class PrimaryController implements Initializable {
             log.info("Ausgelesene Stadt aus der weatherlog.txt: " + defaultCity);
         }
     }
-    public void cityInfo(String city){
-
-    }
     public void displayCityData() throws IOException { //macht den Abruf zur Wetter API und setzt die Parameter enstsprechend der Stadt
         try {
             HttpRequest request = HttpRequest.newBuilder()
