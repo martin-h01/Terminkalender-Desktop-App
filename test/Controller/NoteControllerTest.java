@@ -26,8 +26,6 @@ class NoteControllerTest {
 
     }
 
-
-
     @Test
     public void testSaveFileWithContent() {
 
@@ -45,8 +43,7 @@ class NoteControllerTest {
         // Test
         noteController.saveFile(null);
 
-        // Verify
-        // Assert your expectations here
+
     }
 
 }

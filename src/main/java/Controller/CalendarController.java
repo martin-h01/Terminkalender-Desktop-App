@@ -31,15 +31,10 @@ public class CalendarController implements Initializable, CalendarInterface {
     ZonedDateTime today = ZonedDateTime.now();
     Map<Integer, List<CalendarActivity>> activitiesMap = new HashMap<>();
 
-
-    @FXML
-    private Label calendarLabel = new Label();
-    @FXML
-    private GridPane calendar = new GridPane();
-    @FXML
-    private ComboBox<GermanMonth> monthCombo = new ComboBox<>();
-    @FXML
-    private ComboBox<Integer> yearCombo = new ComboBox<>();
+    @FXML private Label calendarLabel = new Label();
+    @FXML private GridPane calendar = new GridPane();
+    @FXML private ComboBox<GermanMonth> monthCombo = new ComboBox<>();
+    @FXML private ComboBox<Integer> yearCombo = new ComboBox<>();
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
         // Lädt die Aktivitäts-Map aus einer Datei während der Initialisierung
