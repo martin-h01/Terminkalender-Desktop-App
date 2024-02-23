@@ -14,7 +14,7 @@
 
 <BorderPane id="change-city-button" fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseDragged="#borderpane_dragged" onMousePressed="#borderpane_pressed" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
    <left>
-      <VBox prefHeight="551.0" prefWidth="148.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+      <VBox id="TopLeft" prefHeight="551.0" prefWidth="148.0" BorderPane.alignment="CENTER">
          <children>
             <ImageView fitHeight="130.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true">
                <VBox.margin>
@@ -24,10 +24,10 @@
                   <Image url="@../icons/kalender.png" />
                </image>
             </ImageView>
-            <Button fx:id="openCalendar" layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Kalender" />
-            <Button fx:id="openNoteWindow" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onMouseClicked="#openNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
-            <Button fx:id="openChat" layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
-            <AnchorPane prefHeight="302.0" prefWidth="168.0" style="-fx-background-color: #07465C;">
+            <Button fx:id="openCalendar" layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Kalender" />
+            <Button fx:id="openNoteWindow" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
+            <Button fx:id="openChat" layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
+            <AnchorPane fx:id="weather" prefHeight="302.0" prefWidth="168.0">
                <children>
                   <Text fx:id="txtregion" fill="WHITE" layoutX="13.0" layoutY="156.0" strokeType="OUTSIDE" strokeWidth="0.0" text="txtregion" textAlignment="CENTER" wrappingWidth="143.13671875">
                      <font>
@@ -44,7 +44,7 @@
                         <Font size="14.0" />
                      </font>
                   </Text>
-                  <Button layoutX="1.0" layoutY="262.0" mnemonicParsing="false" onMouseClicked="#changeCityButton" prefHeight="25.0" prefWidth="165.0" styleClass="change-city-button" text="Change City" />
+                  <Button layoutX="1.0" layoutY="257.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#changeCityButton" prefHeight="25.0" prefWidth="165.0" styleClass="change-city-button" text="Stadt wechseln" />
                   <ImageView id="weatherICON" fx:id="weatherIcon" fitHeight="97.0" fitWidth="94.0" layoutX="39.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" />
                   <Label fx:id="time" layoutX="5.0" layoutY="213.0" prefHeight="26.0" prefWidth="163.0" text="Time" textAlignment="CENTER" textFill="WHITE">
                      <font>
@@ -57,7 +57,7 @@
       </VBox>
    </left>
    <top>
-      <Pane prefHeight="74.0" prefWidth="1022.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+      <Pane fx:id="TopPane" prefHeight="74.0" prefWidth="1022.0" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="428.0" layoutY="8.0" text="Terminkalender" textFill="WHITE">
                <font>
@@ -74,6 +74,7 @@
                   <Image url="@../icons/minimieren.png" />
                </image>
             </ImageView>
+            <Button fx:id="darkModeButton" layoutX="946.0" layoutY="37.0" mnemonicParsing="false" onAction="#toggleDarkMode" text="DarkMode" />
          </children>
       </Pane>
    </top>
