@@ -5,10 +5,10 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="551.0" prefWidth="859.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.ChatController">
+<AnchorPane prefHeight="551.0" prefWidth="859.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.ChatController">
    <children>
       <TextArea fx:id="txtArea" layoutX="44.0" layoutY="14.0" prefHeight="467.0" prefWidth="782.0" />
-      <TextField fx:id="txtfield" layoutX="44.0" layoutY="491.0" prefHeight="25.0" prefWidth="782.0" />
-      <Button layoutX="770.0" layoutY="491.0" mnemonicParsing="false" onMouseClicked="#sendmessage" text="Senden" />
+      <TextField fx:id="txtfield" layoutX="44.0" layoutY="491.0" prefHeight="25.0" prefWidth="773.0" />
+      <Button id="chat-button" layoutX="771.0" layoutY="491.0" mnemonicParsing="false" onMouseClicked="#sendmessage" prefHeight="0.0" prefWidth="56.0" text="Senden" />
    </children>
 </AnchorPane>

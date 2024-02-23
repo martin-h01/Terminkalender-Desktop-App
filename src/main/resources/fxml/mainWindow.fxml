@@ -74,7 +74,7 @@
                   <Image url="@../icons/minimieren.png" />
                </image>
             </ImageView>
-            <Button fx:id="darkModeButton" layoutX="937.0" layoutY="37.0" mnemonicParsing="false" onAction="#toggleDarkMode" text="DarkMode" />
+            <Button fx:id="darkModeButton" layoutX="946.0" layoutY="37.0" mnemonicParsing="false" onAction="#toggleDarkMode" text="DarkMode" />
          </children>
       </Pane>
    </top>

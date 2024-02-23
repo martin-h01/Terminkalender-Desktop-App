@@ -13,6 +13,11 @@
 
    }
 
+   #chat-button{
+       -fx-text-fill:white;
+       -fx-font-size: 12px;
+   }
+
 
 .change-city-button:hover{
     -fx-border-color: white;
