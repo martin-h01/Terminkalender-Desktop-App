@@ -12,9 +12,9 @@ terminkalender/src/main/terminkalender/start_application
 
 Falls imports nicht gefunden werden:
 
-- [  ] Neuladen der pom.xml
-- [  ] Neuladen der module-info
-- [  ] Unter IntelliJ ProjektStructure alle verfügbaren imports markieren und bestätigen
+[ ] Neuladen der pom.xml
+[ ] Neuladen der module-info
+[ ] Unter IntelliJ ProjektStructure alle verfügbaren imports markieren und bestätigen
 
 
 
