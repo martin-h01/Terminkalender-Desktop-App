@@ -50,7 +50,7 @@ public class WeatherChange implements Initializable, WeatherService {
 
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
 
-            String cleanedResponse = response.body(); //String cleanedResponse = response.body().toString().replaceAll("[{}\\\",:/]", " " );
+            String cleanedResponse = response.body();
 
             if(cleanedResponse.contains("error")){
                 cleanedResponse = "City not found, please make sure you have not mistyped";
@@ -91,8 +91,8 @@ public class WeatherChange implements Initializable, WeatherService {
         try
         {
             String filename= "src/main/resources/weatherlog/weatherlog.txt";
-            FileWriter fw = new FileWriter(filename,true); //the true will append the new data
-            fw.write("\n" + city + "\n");//appends the string to the file
+            FileWriter fw = new FileWriter(filename,true); //"true" erlaubt es neue Daten hinzuzufügen
+            fw.write("\n" + city + "\n");//hängt den String an das file Ende ran
             fw.close();
         }
         catch(IOException ioe)

@@ -91,14 +91,12 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
     }
 
     @FXML
-    public void closeApp(MouseEvent event) {
-
-        log.info("Anwendung wurde geschlossen.");
+    public void closeApp(MouseEvent event) { //durch drücken des roten "Schließen" Button oben rechts in der Applikation, wird diese geschlossen
         Platform.exit();
+        log.info("Anwendung wurde geschlossen.");
     }
     @FXML
-    public void minimizeApp(MouseEvent event) {
-
+    public void minimizeApp(MouseEvent event) { //durch drücken des gelben "Minimieren" Button oben rechts in der Applikation, wird diese geschlossen
         Stage stage = (Stage) minimizeIcon.getScene().getWindow();
         stage.setIconified(true);
         log.info("Anwendung wurde minimiert.");
@@ -146,7 +144,6 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
         }
     }
 
-
     @FXML
     void playSound(ActionEvent event) {
         SoundThread soundThread = new SoundThread();
@@ -161,15 +158,14 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
         }).start();
     }
 
-
     /*********************************************************** Wetter-API Logik ****************************************************************************/
 
-    public void readCity() throws IOException { // Ließt die letzte Region aus weahter.log
+    public void readCity() throws IOException { //liest den letzten Eintrag/Zeile in der weatherlog.txt
 
         Random generator = new Random();
-        String[] randomCityList = {"berlin", "paris", "amsterdam", "barcelona", "lissabon", "brüssel", "tirana", "sofia"
-                , "kopenhagen", "athen", "istanbul", "helsinki", "stockholm", "london"}; //Liste einiger Hauptstädte Europas
-        int randomCity = generator.nextInt(randomCityList.length); // ermöglicht Auswahl eines Zufallsindexes aus dem randomCityList array
+        String[] randomCityList = {"berlin", "paris", "amsterdam", "barcelona", "lissabon", "brüssel", "tirana", "sofia", "kopenhagen", "athen", "istanbul", "helsinki", "stockholm", "london"};
+        //Liste einiger Hauptstädte Europas aus den zufällig ausgewählt wird, wenn die Applikation zum ersten Mal ausgeführt wird/die weatherog.txt leer ist
+        int randomCity = generator.nextInt(randomCityList.length); //ermöglicht Auswahl eines Zufallsindexes aus dem randomCityList array
 
         List<String> listOfStrings = new ArrayList<>();
         String filename = "src/main/resources/weatherlog/weatherlog.txt";
@@ -184,21 +180,22 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
         String[] lastCityInTxt = listOfStrings.toArray(new String[0]);
         if(listOfStrings.size() == 0){
             defaultCity = randomCityList[randomCity];
-            //wenn die weatherlog.txt leer ist, dann soll zufällig eine Stadt für die Wetterinformation ausgewählt und angezeigt werden
+            log.info("Zufällig ausgewählte Stadt: " + defaultCity);
+            //wenn die weatherlog.txt leer ist, dann soll zufällig eine Stadt für die Wetterinformation ausgewählt und der Variable defaultCity zugewiesen werden
             try
             {
-                FileWriter fw = new FileWriter("src/main/resources/weatherlog/weatherlog.txt",true); //the true will append the new data
+                FileWriter fw = new FileWriter("src/main/resources/weatherlog/weatherlog.txt",true); //"true" ermöglicht es neue Daten anzuhängen
                 fw.write("\n" + defaultCity + "\n");
                 fw.close();
             }
             catch(IOException ioe)
             {   System.err.println("IOException: " + ioe.getMessage()); }
         }else{
-            defaultCity = lastCityInTxt[lastCityInTxt.length - 1]; //ansonsten letzten Wert in der weatherlog.txt auslesen und anzeigen
+            defaultCity = lastCityInTxt[lastCityInTxt.length - 1]; //falls weatherlog.txt nicht leer ist, letzten Wert in der weatherlog.txt auslesen und anzeigen
+            log.info("Ausgelesene Stadt aus der weatherlog.txt: " + defaultCity);
         }
     }
-
-    public void displayCityData() throws IOException {
+    public void displayCityData() throws IOException { //macht den Abruf zur Wetter API und setzt die Parameter enstsprechend der Stadt
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create("https://weatherapi-com.p.rapidapi.com/current.json?q=" + defaultCity))
@@ -208,42 +205,39 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
                     .build();
 
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+            log.info("Alle über die API erhaltenen Stadtinformationen: " + response.body());
 
             var jsonresp = jsonMapper.readValue(response.body(), JsonObjects.class);
-            System.out.println(response.body());
 
-            log.info("All city information provided by API request" + response.body());
-            txtregion.setText(jsonresp.getLocation().getName());
-            txtcountry.setText(jsonresp.getLocation().getCountry());
+            txtregion.setText(jsonresp.getLocation().getName()); //die labels,die mit den Daten aus der API Response
+            txtcountry.setText(jsonresp.getLocation().getCountry()); //aktualisiert werden und links in der Applikation angezeigt werden
             txttemp.setText(jsonresp.getCurrent().getTempC() + "°C");
             time.setText(jsonresp.getLocation().getLocaltime());
 
             String weatherCondition = jsonresp.getCurrent().getCondition().getText();
-            System.out.println(weatherCondition);
-                    if(weatherCondition.contains("rain")){
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/rainy.gif"));
-                    }else if(weatherCondition.contains("Clear")){
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/clear.gif"));
-                    }else if(weatherCondition.contains("Cloudy")){
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/partlyCloudy.gif"));
-                    }else if(weatherCondition.contains("thunder")) {
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/thunder.gif"));
-                    }else if(weatherCondition.contains("snow")) {
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/snowy.gif"));
-                    }else if(weatherCondition.contains("Sunny")) {
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/sunny.gif"));
-                    }else if(weatherCondition.contains("overcast")) {
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/overcast.gif"));
-                    }else if(weatherCondition.contains("wind")) {
-                        weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/windy.gif"));
-                    }else{weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/forecast.gif"));}
+            log.info("Wetterzustand für Gifanzeige: " + weatherCondition);
+            if(weatherCondition.contains("rain")){
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/rainy.gif"));
+            }else if(weatherCondition.contains("Clear")){
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/clear.gif"));
+            }else if(weatherCondition.contains("Cloudy")){
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/partlyCloudy.gif"));
+            }else if(weatherCondition.contains("thunder")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/thunder.gif"));
+            }else if(weatherCondition.contains("snow")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/snowy.gif"));
+            }else if(weatherCondition.contains("Sunny")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/sunny.gif"));
+            }else if(weatherCondition.contains("overcast")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/overcast.gif"));
+            }else if(weatherCondition.contains("wind")) {
+                weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/windy.gif"));
+            }else{weatherIcon.setImage(new Image("file:src/main/resources/weatherIcons/forecast.gif"));}
 
         } catch (InterruptedException e) {
-            log.error("Ausgabe der Wetterdaten fehlgeschlagen!",e);
+            System.err.println("Error");
         }
     }
-
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
@@ -255,7 +249,6 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
             throw new RuntimeException(e);
         }
         view.setCenter(page2);
-
 
         try {
             readCity();

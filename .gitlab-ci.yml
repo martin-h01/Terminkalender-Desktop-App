@@ -1,0 +1,31 @@
+---
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build
+  script:
+    - mvn clean compile
+
+test:
+  stage: test
+  script:
+    - mvn test
+
+deploy:
+  stage: deploy
+  script:
+    - mvn deploy
+
+weather:
+  stage: deploy
+  script:
+    - mvn exec:java -Dexec.mainClass="com.example.WeatherChange"
+
+scenes:
+  stage: deploy
+  script:
+    - mvn exec:java -Dexec.mainClass="com.example.PrimaryClass"
+...
