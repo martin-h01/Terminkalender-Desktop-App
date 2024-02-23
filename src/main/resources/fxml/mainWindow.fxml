@@ -14,7 +14,7 @@
 
 <BorderPane id="change-city-button" fx:id="view" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseDragged="#borderpane_dragged" onMousePressed="#borderpane_pressed" prefHeight="625.0" prefWidth="1022.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="terminkalender.PrimaryController">
    <left>
-      <VBox prefHeight="551.0" prefWidth="148.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+      <VBox fx:id="weather" prefHeight="551.0" prefWidth="148.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
          <children>
             <ImageView fitHeight="130.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true">
                <VBox.margin>
@@ -27,7 +27,7 @@
             <Button layoutX="10.0" layoutY="88.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openCalendar" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Kalender" />
             <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openNote" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Notiz" />
             <Button layoutX="10.0" layoutY="49.0" mnemonicParsing="false" onAction="#playSound" onMouseClicked="#openChat" prefHeight="39.0" prefWidth="163.0" styleClass="menu-buttons" text="Chat" />
-            <AnchorPane prefHeight="302.0" prefWidth="168.0" style="-fx-background-color: #07465C;">
+            <AnchorPane fx:id="weather" prefHeight="302.0" prefWidth="168.0" style="-fx-background-color: #07465C;">
                <children>
                   <Text fx:id="txtregion" fill="WHITE" layoutX="13.0" layoutY="156.0" strokeType="OUTSIDE" strokeWidth="0.0" text="txtregion" textAlignment="CENTER" wrappingWidth="143.13671875">
                      <font>
@@ -57,7 +57,7 @@
       </VBox>
    </left>
    <top>
-      <Pane prefHeight="74.0" prefWidth="1022.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
+      <Pane fx:id="TopPane" prefHeight="74.0" prefWidth="1022.0" style="-fx-background-color: #002d40;" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="428.0" layoutY="8.0" text="Terminkalender" textFill="WHITE">
                <font>
@@ -74,6 +74,7 @@
                   <Image url="@../icons/minimieren.png" />
                </image>
             </ImageView>
+            <Button fx:id="darkModeButton" layoutX="6.0" layoutY="4.0" mnemonicParsing="false" onAction="#toggleDarkMode" text="DarkMode" />
          </children>
       </Pane>
    </top>

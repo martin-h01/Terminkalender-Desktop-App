@@ -43,6 +43,7 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
     @FXML protected Text txtcountry, txttemp, txtregion;
     @FXML protected BorderPane view;
     @FXML protected Label time;
+    protected boolean isDarkMode = false;
 
     protected String defaultCity;
     protected double ScreenPositionX;
@@ -131,6 +132,20 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
             log.error("Ändern der Stadt fehlgeschlagen!",e);
         }
     }
+
+    @FXML
+    void toggleDarkMode(ActionEvent event) {
+        isDarkMode = !isDarkMode; // Wechsel zwischen Darkmode und Lightmode
+
+        if (isDarkMode) {
+            view.getStylesheets().clear(); // Delete previous Stylesheets
+            view.getStylesheets().add(getClass().getResource("/styles/Darkmode.css").toExternalForm());
+        } else {
+            view.getStylesheets().clear(); // Delete previous Stylesheets
+            view.getStylesheets().add(getClass().getResource("/styles/Lightmode.css").toExternalForm());
+        }
+    }
+
 
     @FXML
     void playSound(ActionEvent event) {
