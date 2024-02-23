@@ -47,3 +47,5 @@ lissabon
 valencia
 
 berlin
+
+stuttgart
