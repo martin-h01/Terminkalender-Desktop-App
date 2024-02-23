@@ -18,13 +18,13 @@ Falls imports nicht gefunden werden:
 
 ## Testing
 
+- Für das Testen der Kalender Klasse muss in der startapplication Klasse Zeile 16 auskommentiert werden
+- Bei Fehlermeldung von fehlenden maven dependecies, Maven neuladen innerhalb von IntelliJ
+
+
 - 1. Um Tests durchzuführen test Verzeichnis als Test Verzeichnis markieren
 - 2. Ordner markeiren, rechtklick --> Mark Directory as Test Root
 - 3. Zeile 16 in start_application auskommentieren, damit Tests funktionieren
 
 
-## Testing
-
-- Für das Testen der Kalender Klasse muss in der startapplication Klasse Zeile xy auskommentiert werden
-- Bei Fehlermeldung von fehlenden maven dependecies, Maven neuladen innerhalb von IntelliJ
 
