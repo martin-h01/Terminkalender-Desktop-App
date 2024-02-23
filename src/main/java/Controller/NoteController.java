@@ -24,11 +24,14 @@ import java.util.*;
 public class NoteController implements Initializable, NoteControllerInterface {
     private static Logger log = LogManager.getLogger(NoteController.class);
     static FileChooser fileChooser = new FileChooser();
-    private String selectedFileName;
+    protected String selectedFileName;
 
-    @FXML private Button saveButton;
-    @FXML private ListView<String> listNotes;
-    @FXML private TextArea textArea;
+    @FXML
+    protected Button saveButton;
+    @FXML
+    protected ListView<String> listNotes;
+    @FXML
+    protected TextArea textArea;
     @FXML private Label counter;
 
     @FXML
@@ -49,7 +52,7 @@ public class NoteController implements Initializable, NoteControllerInterface {
                 new FileChooser.ExtensionFilter("TXT files (*.txt)", "*.txt");
         fileChooser.getExtensionFilters().add(extFilter);
 
-        //Show save file dialog
+        // Anzeige des Speichers Dialogfensters
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {
@@ -74,7 +77,7 @@ public class NoteController implements Initializable, NoteControllerInterface {
                 new FileChooser.ExtensionFilter("TXT files (*.txt)", "*.txt");
         fileChooser.getExtensionFilters().add(extFilter);
 
-        //Show save file dialog
+        // Anzeige des Speichers Dialogfensters
         File file = fileChooser.showSaveDialog(null);
 
         if (file != null) {
@@ -147,8 +150,26 @@ public class NoteController implements Initializable, NoteControllerInterface {
     }
 
 
+    protected void deleteSelectedFile() {
+        if (selectedFileName != null) {
+            String filePath = "src/main/resources/notes/" + selectedFileName;
+            Path path = Paths.get(filePath);
 
-    @Override
+            try {
+                Files.delete(path);
+                // ListView aktualisieren, um die gelöschte Datei zu entfernen
+                listNotes.getItems().remove(selectedFileName);
+                textArea.clear();
+                saveButton.setText("Speichern");
+                log.info(selectedFileName + " Textdatei erfolgreich gelöscht");
+            } catch (IOException ex) {
+                ex.printStackTrace();
+
+            }
+        }
+    }
+
+
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         File notesFolder = new File("src/main/resources/notes");
@@ -196,24 +217,7 @@ public class NoteController implements Initializable, NoteControllerInterface {
 
 
 
-    private void deleteSelectedFile() {
-        if (selectedFileName != null) {
-            String filePath = "src/main/resources/notes/" + selectedFileName;
-            Path path = Paths.get(filePath);
 
-            try {
-                Files.delete(path);
-                // ListView aktualisieren, um die gelöschte Datei zu entfernen
-                listNotes.getItems().remove(selectedFileName);
-                textArea.clear();
-                saveButton.setText("Speichern");
-                log.info(selectedFileName + " Textdatei erfolgreich gelöscht");
-            } catch (IOException ex) {
-                ex.printStackTrace();
-
-            }
-        }
-    }
 
 
 
