@@ -195,7 +195,7 @@ public class CalendarController implements Initializable, CalendarInterface {
     }
 
 
-    private Map<Integer, List<CalendarActivity>> loadActivitiesFromFile() {
+    Map<Integer, List<CalendarActivity>> loadActivitiesFromFile() {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("src/main/java/terminkalender/activities.dat"))) {
 
             log.info("Loaded activities from file");
@@ -406,9 +406,10 @@ public class CalendarController implements Initializable, CalendarInterface {
         Button okButton = (Button) dialogPane.lookupButton(ButtonType.OK);
 
         okButton.addEventFilter(ActionEvent.ACTION, event -> {
+            // Handle OK button click
             String activityName = textField.getText().trim();
             if (activityName.isEmpty()) {
-                // Show an alert or message indicating that the activity name cannot be empty
+                // Show warning message if activity name is empty
                 Alert alert = new Alert(Alert.AlertType.WARNING);
                 alert.setTitle("Warning");
                 alert.setHeaderText(null);
@@ -419,31 +420,17 @@ public class CalendarController implements Initializable, CalendarInterface {
                 // Proceed with handling the OK button click
                 LocalDate date = datePicker.getValue();
                 LocalTime time = LocalTime.of(hourCombo.getValue(), minuteCombo.getValue());
-
                 LocalDateTime localDateTime = LocalDateTime.of(date, time);
                 ZonedDateTime dateTime = ZonedDateTime.of(localDateTime, ZoneId.systemDefault());
-
                 CalendarActivity activity = new CalendarActivity(dateTime, activityName);
-
-                // Add the activity to the map
                 addActivityToMap(activity);
-
                 log.info("Added activity: " + activity);
-
-                log.info(activity);
             }
         });
 
         Optional<ButtonType> result = dialog.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            String activityName = textField.getText().trim();
-            LocalDate date = datePicker.getValue();
-            LocalTime time = LocalTime.of(hourCombo.getValue(), minuteCombo.getValue());
-            LocalDateTime localDateTime = LocalDateTime.of(date, time);
-            ZonedDateTime dateTime = ZonedDateTime.of(localDateTime, ZoneId.systemDefault());
-            CalendarActivity activity = new CalendarActivity(dateTime, activityName);
-            addActivityToMap(activity);
-            log.info("Added activity: " + activity);
+            // The activity is already added inside the event filter if OK button is clicked
         }
     }
 
