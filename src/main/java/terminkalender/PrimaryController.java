@@ -125,7 +125,7 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
             Node page = loader.load();
             view.setCenter(page);
 
-            WeatherChange controller = loader.getController(); //var controller = (WeatherChange)loader.getController();
+            WeatherChange controller = loader.getController();
             controller.cityInfo(txtcountry, txttemp, txtregion, time, weatherIcon, controller.weatherCondition);
 
         } catch (IOException e) {
@@ -151,10 +151,10 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
     void playSound(ActionEvent event) {
         SoundThread soundThread = new SoundThread();
 
-        // laden der Sounddatei
+        // Laden der Sounddatei
         InputStream input = getClass().getResourceAsStream("/sounds/mouseclick.wav");
 
-        // starten eines neuen threads und run
+        // Starten eines neuen threads und run
         new Thread(() -> {
             soundThread.init(input);
             soundThread.run();
@@ -164,12 +164,12 @@ public class PrimaryController implements Initializable, WeatherOutput, Navigati
 
     /*********************************************************** Wetter-API Logik ****************************************************************************/
 
-    public void readCity() throws IOException { //reads the last entered city in weatherlog.txt
+    public void readCity() throws IOException { // Ließt die letzte Region aus weahter.log
 
         Random generator = new Random();
         String[] randomCityList = {"berlin", "paris", "amsterdam", "barcelona", "lissabon", "brüssel", "tirana", "sofia"
                 , "kopenhagen", "athen", "istanbul", "helsinki", "stockholm", "london"}; //Liste einiger Hauptstädte Europas
-        int randomCity = generator.nextInt(randomCityList.length); //ermöglicht Auswahl eines Zufallsindexes aus dem randomCityList array
+        int randomCity = generator.nextInt(randomCityList.length); // ermöglicht Auswahl eines Zufallsindexes aus dem randomCityList array
 
         List<String> listOfStrings = new ArrayList<>();
         String filename = "src/main/resources/weatherlog/weatherlog.txt";

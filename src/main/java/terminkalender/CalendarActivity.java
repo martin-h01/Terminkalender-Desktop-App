@@ -8,8 +8,6 @@ public class CalendarActivity implements Serializable {
     private String name;
 
 
-
-
     public CalendarActivity(ZonedDateTime date, String name) {
         this.date = date;
         this.name = name;
@@ -24,15 +22,12 @@ public class CalendarActivity implements Serializable {
     public ZonedDateTime getDate() {
         return date;
     }
-
     public void setDate(ZonedDateTime date) {
         this.date = date;
     }
-
     public String getName() {
         return name;
     }
-
 
     @Override
     public String toString() {
