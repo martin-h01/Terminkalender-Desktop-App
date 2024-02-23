@@ -1,44 +1,12 @@
-main INFO  Controller.CalendarController - Loaded activities from file
-main INFO  Controller.CalendarController - Populated months in the ComboBox: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
-main INFO  Controller.CalendarController - Set default year value
-main INFO  Controller.CalendarController - dateFocus:2024-02-01T00:00+01:00[Europe/Berlin]
-main INFO  Controller.CalendarController - cleared calendar
-main INFO  Controller.CalendarController - Calendar Activities for FEBRUARY
-main INFO  Controller.CalendarController - [CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity]
-main INFO  Controller.CalendarController - daysInMonth:29
-main INFO  Controller.CalendarController - startDayOfWeek:4
-main INFO  Controller.CalendarController - cleared calendar
-main INFO  Controller.CalendarController - Clicked on text activity window
-JavaFX Application Thread INFO  Controller.CalendarController - Loaded activities from file
+JavaFX Application Thread INFO  Controller.CalendarController - Aktivitäten aus der Datei geladen
 JavaFX Application Thread INFO  Controller.CalendarController - Populated months in the ComboBox: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
 JavaFX Application Thread INFO  Controller.CalendarController - Set default year value
 JavaFX Application Thread INFO  Controller.CalendarController - dateFocus:2024-02-01T00:00+01:00[Europe/Berlin]
 JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  Controller.CalendarController - Calendar Activities for FEBRUARY
-JavaFX Application Thread INFO  Controller.CalendarController - [CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity]
-JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:29
-JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:4
+JavaFX Application Thread INFO  Controller.CalendarController - Kalenderaktivitäten für FEBRUARY
+JavaFX Application Thread INFO  Controller.CalendarController - []
+JavaFX Application Thread INFO  Controller.CalendarController - Tage im Monat:29
+JavaFX Application Thread INFO  Controller.CalendarController - Starttag der Woche:4
 JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  Controller.CalendarController - Clicked on text activity window
-JavaFX Application Thread INFO  terminkalender.PrimaryController - All city information provided by API request{"location":{"name":"Coari Amazonas","region":"Amazonas","country":"Brazil","lat":-4.11,"lon":-63.14,"tz_id":"America/Manaus","localtime_epoch":1708622987,"localtime":"2024-02-22 13:29"},"current":{"last_updated_epoch":1708622100,"last_updated":"2024-02-22 13:15","temp_c":35.4,"temp_f":95.7,"is_day":1,"condition":{"text":"Sunny","icon":"//cdn.weatherapi.com/weather/64x64/day/113.png","code":1000},"wind_mph":4.9,"wind_kph":7.9,"wind_degree":56,"wind_dir":"ENE","pressure_mb":1007.0,"pressure_in":29.73,"precip_mm":0.0,"precip_in":0.0,"humidity":37,"cloud":22,"feelslike_c":37.9,"feelslike_f":100.2,"vis_km":10.0,"vis_miles":6.0,"uv":12.0,"gust_mph":5.7,"gust_kph":9.1}}
-JavaFX Application Thread INFO  Controller.CalendarController - Saved activities to file
-JavaFX Application Thread INFO  Controller.CalendarController - {2=[CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity]}
-JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  Controller.CalendarController - Calendar Activities for FEBRUARY
-JavaFX Application Thread INFO  Controller.CalendarController - [CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity]
-JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:29
-JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:4
-JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  Controller.CalendarController - Clicked on text activity window
-JavaFX Application Thread INFO  Controller.CalendarController - Added activity: CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity
-JavaFX Application Thread INFO  Controller.CalendarController - CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity
-JavaFX Application Thread INFO  Controller.CalendarController - Saved activities to file
-JavaFX Application Thread INFO  Controller.CalendarController - {2=[CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity]}
-JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  Controller.CalendarController - Calendar Activities for FEBRUARY
-JavaFX Application Thread INFO  Controller.CalendarController - [CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity, CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity]
-JavaFX Application Thread INFO  Controller.CalendarController - daysInMonth:29
-JavaFX Application Thread INFO  Controller.CalendarController - startDayOfWeek:4
-JavaFX Application Thread INFO  Controller.CalendarController - cleared calendar
-JavaFX Application Thread INFO  Controller.CalendarController - Clicked on text activity window
-JavaFX Application Thread INFO  Controller.CalendarController - Added activity: CalendarActivitiy{date= 22,FEBRUARY,2024 Name= Test Activity
+JavaFX Application Thread INFO  terminkalender.PrimaryController - All city information provided by API request{"location":{"name":"Coari Amazonas","region":"Amazonas","country":"Brazil","lat":-4.11,"lon":-63.14,"tz_id":"America/Manaus","localtime_epoch":1708706202,"localtime":"2024-02-23 12:36"},"current":{"last_updated_epoch":1708705800,"last_updated":"2024-02-23 12:30","temp_c":34.9,"temp_f":94.9,"is_day":1,"condition":{"text":"Sunny","icon":"//cdn.weatherapi.com/weather/64x64/day/113.png","code":1000},"wind_mph":5.6,"wind_kph":9.0,"wind_degree":64,"wind_dir":"ENE","pressure_mb":1009.0,"pressure_in":29.81,"precip_mm":0.0,"precip_in":0.0,"humidity":38,"cloud":18,"feelslike_c":37.2,"feelslike_f":99.0,"vis_km":10.0,"vis_miles":6.0,"uv":11.0,"gust_mph":6.4,"gust_kph":10.4}}
+JavaFX Application Thread INFO  terminkalender.PrimaryController - Anwendung wurde geschlossen.
