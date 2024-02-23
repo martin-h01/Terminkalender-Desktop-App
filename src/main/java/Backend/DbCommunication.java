@@ -38,7 +38,6 @@ public class DbCommunication implements ChatInterface {
         StringBuilder tableContent = new StringBuilder();
 
         try {
-
             // SQL-Query zum Abrufen des Inhalts der Tabelle
             String selectQuery = "SELECT *\n" + "FROM test_chat\n" +
                     "WHERE datum >= NOW() - INTERVAL '24 hours'\n" +
@@ -55,7 +54,6 @@ public class DbCommunication implements ChatInterface {
                         tableContent.append(String.format("%-15s                      ", rs.getString(i)));
                     }
                     tableContent.append("\n\n");
-
                 }
             }
         } catch (Exception e) {
@@ -76,14 +74,10 @@ public class DbCommunication implements ChatInterface {
                 preparedStatement.setTimestamp(2, new Timestamp(System.currentTimeMillis()));
                 preparedStatement.executeUpdate();
             }
-
             // Nach dem Einfügen einer Nachricht aktualisiere die TextArea direkt
-            //updateTextArea(dbname, user, pass);
         } catch (Exception e) {
             log.error(e);
         }
-
-
     }
 
 
